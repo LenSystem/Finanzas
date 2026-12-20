@@ -5,47 +5,48 @@
 <title>Mis finanzas</title>
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icono-512.png"><link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-title" content="Mis finanzas"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#152238">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<meta name="theme-color" content="#f4f5f7">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#eef2ee;--card:#fbfdfb;--ink:#152238;--muted:#566275;--line:#cfd8d1;--jade:#0b7a5c;--on:#fff;--coral:#b8402b;--coral-soft:#f8e2dc;--hero:#152238;--hero-ink:#f2f6f3;--hero-muted:#a9b6c9;--hero-track:#33415b;--mint:#4fd6a6;--jade-soft:color-mix(in srgb,var(--jade) 16%,var(--card));--coral-soft:#f8e2dc;
---display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Figtree",system-ui,sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){html:not([data-theme="light"]){--bg:#0e1420;--card:#172031;--ink:#e9eef6;--muted:#9fabbf;--line:#2c3850;--jade:#4fd6a6;--on:#0e1420;--coral:#ff8d75;--coral-soft:#43221e;--hero:#1d2940;color-scheme:dark}}
-html[data-theme="dark"]{--bg:#0e1420;--card:#172031;--ink:#e9eef6;--muted:#9fabbf;--line:#2c3850;--jade:#4fd6a6;--on:#0e1420;--coral:#ff8d75;--coral-soft:#43221e;--hero:#1d2940;color-scheme:dark}
+:root{--bg:#f4f5f7;--card:#ffffff;--field:#f7f8fa;--ink:#18212d;--muted:#66717f;--line:#e2e5ea;--jade:#2b59c3;--on:#fff;--coral:#b4412f;--coral-soft:#f7e9e6;--jade-soft:color-mix(in srgb,var(--jade) 10%,var(--card));
+--display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]){--bg:#0f1319;--card:#171c24;--field:#1c222c;--ink:#e7ebf1;--muted:#8f9bac;--line:#272f3b;--jade:#7ea3f2;--on:#0f1319;--coral:#f0907c;--coral-soft:#33211f;color-scheme:dark}}
+html[data-theme="dark"]{--bg:#0f1319;--card:#171c24;--field:#1c222c;--ink:#e7ebf1;--muted:#8f9bac;--line:#272f3b;--jade:#7ea3f2;--on:#0f1319;--coral:#f0907c;--coral-soft:#33211f;color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--body)}
-.wrap{max-width:780px;margin:0 auto;padding-block:calc(20px + env(safe-area-inset-top,0px)) calc(60px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
-.wrap.narrow{max-width:380px;margin-top:6vh}
-h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.15}
-h1{font-size:1.7rem;font-weight:800;overflow-wrap:anywhere}h2{font-size:1.2rem}h3{font-size:1rem}
+[hidden]{display:none!important}
+.wrap{max-width:720px;margin:0 auto;padding-block:calc(18px + env(safe-area-inset-top,0px)) calc(104px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.wrap.narrow{max-width:380px;margin-top:5vh;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.2;font-weight:600}
+h1{font-size:1.5rem;overflow-wrap:anywhere}h2{font-size:1.1rem}h3{font-size:1rem}
 button,input,select,textarea{font:inherit;color:inherit}
-input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;min-width:0}
+input,select,textarea{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-width:0}
 input[type=checkbox]{width:22px;height:22px;accent-color:var(--jade);flex:none;padding:0}
-input[type=color]{padding:2px;height:40px;width:56px}
+input[type=color]{padding:2px;height:36px;width:48px}
 input[type=file]{padding:8px}
-button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 14px;font-weight:600}
-button.pri{background:var(--jade);border-color:var(--jade);color:var(--on)}
-button.link{border:0;background:none;padding:4px 6px;color:var(--muted);text-decoration:underline}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 14px;font-weight:500}
+button.pri{background:var(--jade);border-color:var(--jade);color:var(--on);font-weight:600}
+button.link{border:0;background:none;padding:4px 6px;color:var(--muted);text-decoration:underline;font-weight:400}
 button.link.danger{color:var(--coral)}
 button:disabled{opacity:.5;cursor:default}
-:focus-visible{outline:3px solid var(--jade);outline-offset:2px}
+:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.top>div:first-child{min-width:0}
-.iconbtn{width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center;flex:none}
-.iconbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
-.iconbtn.acc{background:var(--jade);border-color:var(--jade);color:var(--on)}
-.iconbtn.acc[aria-expanded=true] svg{transform:rotate(45deg)}
-.hero{background:var(--hero);color:var(--hero-ink);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px}
-.hero small{color:var(--hero-muted)}
-.big{font:800 clamp(2.1rem,9vw,3.2rem)/1 var(--display);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.track{height:18px;background:var(--hero-track);border-radius:99px;overflow:hidden}
-.fill{height:100%;width:0;background:var(--mint);transition:width .7s ease}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.stats b{display:block;font-size:1.05rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-nav.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
-nav.tabs button{border:0;background:none;padding:8px 2px;font-size:.88rem}
-nav.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.who{display:flex;align-items:center;gap:12px;min-width:0}
+.who h1{font-size:1.3rem}
+.iconbtn{width:42px;height:42px;padding:0;border-radius:50%;display:grid;place-items:center;flex:none}
+.iconbtn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.hero small{color:var(--muted)}
+.big{font:600 clamp(2rem,8.5vw,2.7rem)/1.05 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.track{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--jade);border-radius:99px;transition:width .7s ease}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.stats small{display:block}
+.stats b{display:block;font-size:1rem;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+nav.tabs{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line)}
+nav.tabs button{border:0;background:none;border-radius:0;padding:10px 2px;font-size:.9rem;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--jade);font-weight:600}
 section.tab{display:flex;flex-direction:column;gap:14px}
 form.card,.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -54,78 +55,102 @@ label input,label select,label textarea{color:var(--ink);font-size:1rem}
 .wide{grid-column:1/-1}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .between{justify-content:space-between}
-.seg{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
-.seg button{flex:1;border:0;background:none;padding:8px 6px;font-size:.9rem}
-.seg button[aria-pressed=true]{background:var(--jade);color:var(--on)}
+.seg{display:flex;gap:3px;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{flex:1;border:0;background:none;padding:8px 6px;font-size:.9rem;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 0 0 1px var(--line)}
+.chips button{font-size:.9rem;padding:7px 12px;color:var(--muted)}
 .chips button[aria-pressed=true]{background:var(--jade-soft);border-color:var(--jade);color:var(--jade)}
 .item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
-.item .name{font-weight:700;font-size:1.05rem;overflow-wrap:anywhere}
-.amt{font:600 1.25rem var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.item .name{font-weight:600;font-size:1.02rem;overflow-wrap:anywhere}
+.amt{font:600 1.15rem var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
 .sub{color:var(--muted);font-size:.85rem;overflow-wrap:anywhere}
-.mini{height:8px;background:var(--line);border-radius:99px;overflow:hidden}.mini i{display:block;height:100%;background:var(--jade)}
-.tag{font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--coral-soft);color:var(--coral);white-space:nowrap}
+.mini{height:6px;background:var(--line);border-radius:99px;overflow:hidden}.mini i{display:block;height:100%;background:var(--jade);border-radius:99px}
+.tag{font-size:.75rem;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--coral-soft);color:var(--coral);white-space:nowrap}
 .tag.ok{background:var(--jade-soft);color:var(--jade)}
-.stamp{font:800 .95rem var(--display);letter-spacing:.12em;color:var(--jade);border:3px double var(--jade);border-radius:6px;padding:1px 10px;transform:rotate(-7deg);display:inline-block}
-.stamp.new{animation:stamp .45s ease-out}
-@keyframes stamp{from{transform:rotate(-7deg) scale(2.2);opacity:0}}
+.stamp{font:600 .8rem var(--body);color:var(--jade);border:1px solid var(--jade);border-radius:99px;padding:2px 11px;display:inline-block}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-10deg)}50%{transform:rotate(8deg)}}
+.wave{display:inline-block;transform-origin:70% 70%;animation:wave 2s ease-in-out 1}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .check{flex-direction:row;align-items:center;gap:8px;color:var(--ink);font-size:.95rem;cursor:pointer}
-.empty{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--muted)}
+.empty{border:1px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--muted)}
 .note{background:var(--coral-soft);border-radius:10px;padding:10px 14px;font-size:.9rem}
 .alert{background:var(--coral-soft);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
-.tip{background:var(--jade-soft);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
-.tip b{color:var(--jade);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
 details.det{border-top:1px solid var(--line);padding-top:8px}
-details.det summary{cursor:pointer;font-weight:600;color:var(--muted)}
+details.det summary{cursor:pointer;font-weight:500;color:var(--muted)}
 details.det .inner{display:flex;flex-direction:column;gap:10px;padding-top:10px}
 .subrow{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:.92rem}
-.bars{display:flex;flex-direction:column;gap:6px}
-.bar{display:grid;grid-template-columns:minmax(64px,26%) 1fr auto;gap:8px;align-items:center;font-size:.85rem;font-variant-numeric:tabular-nums}
-.bar span{overflow-wrap:anywhere}
 .donutbox{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .donut{width:160px;height:160px;flex:none}
-.donut text{fill:var(--ink);font:700 4.2px var(--display);text-anchor:middle}
+.donut text{fill:var(--ink);font:600 4.2px var(--display);text-anchor:middle}
 .donut text.s{fill:var(--muted);font:400 2.6px var(--body)}
 .legend{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;flex:1;min-width:150px;font-size:.88rem}
 .legend li{display:flex;gap:8px;align-items:center;justify-content:space-between}
-.legend i{width:11px;height:11px;border-radius:3px;flex:none}
+.legend i{width:10px;height:10px;border-radius:3px;flex:none}
 .legend span:first-of-type{flex:1;overflow-wrap:anywhere}
 .tablewrap{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:.85rem;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
 td.n,th.n{text-align:right;white-space:nowrap}
-.avatar{width:52px;height:52px;border-radius:50%;background:var(--jade-soft);color:var(--jade);display:grid;place-items:center;font:800 1.3rem var(--display);overflow:hidden;flex:none}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--jade-soft);color:var(--jade);display:grid;place-items:center;font:600 1.1rem var(--display);overflow:hidden;flex:none}
+.avatar.sm{width:40px;height:40px;font-size:1rem}
+.avatar.big{width:64px;height:64px;font-size:1.5rem}
 .avatar img{width:100%;height:100%;object-fit:cover}
-footer.pie{border-top:2px solid var(--line);padding-top:16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
-footer.pie img{width:30px;height:30px;border-radius:8px}
+footer.pie{border-top:1px solid var(--line);padding-top:16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+footer.pie img{width:28px;height:28px;border-radius:7px}
+#login{text-align:center}
+#login label{text-align:left}
+#login img.lg{align-self:center;width:96px;height:96px;border-radius:22px}
+#login .sub{margin:0}
 .ov{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;padding-block:calc(20px + env(safe-area-inset-top,0px)) calc(30px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .ov .in{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 .ov.center .in{min-height:80vh;justify-content:center;text-align:center;align-items:center}
-.ov.center img.logo{width:96px;height:96px;border-radius:24px}
+.ov.center img.logo{width:96px;height:96px;border-radius:22px}
 .sw{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.sw button{width:36px;height:36px;border-radius:50%;padding:0;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line)}
-.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
-.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;border-radius:99px;background:var(--ink);color:var(--bg);border:0;padding:12px 18px;display:flex;gap:8px;align-items:center;box-shadow:0 6px 20px #0004}
+.sw button{width:34px;height:34px;border-radius:50%;padding:0;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line)}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.sg{display:flex;flex-direction:column;gap:8px}
+.sgt{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0 4px}
+.card.list{padding:4px 16px;display:flex;flex-direction:column}
+.line{flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);color:var(--ink);font-size:1rem}
+.line:first-child{border-top:0}
+.line>span{flex:none}
+.line input,.line select{width:56%;text-align:right}
+.line.col{flex-direction:column;align-items:stretch;gap:10px}
+.line.col>span{color:var(--muted);font-size:.85rem}
+.line.col input,.line.col select,.line.col textarea{width:100%;text-align:left}
+.line.cb{justify-content:flex-start}
+.prof{display:flex;gap:14px;align-items:center;padding:14px 0}
+.prof .stack{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.btn{flex-direction:row;display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;font-weight:500;color:var(--ink);cursor:pointer;font-size:.95rem}
+.navrow{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 16px;border-radius:14px;font-size:1rem;text-align:left}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;border-radius:99px;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:12px 18px;display:flex;gap:8px;align-items:center;box-shadow:0 4px 16px #0002;font-weight:600}
 .fab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-[hidden]{display:none!important}
-.chat{position:fixed;inset:auto 0 0 0;z-index:45;max-width:560px;margin:0 auto;height:min(78vh,620px);background:var(--card);border:1px solid var(--line);border-radius:18px 18px 0 0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -8px 30px #0005}
+.fab.plus{right:auto;left:max(16px,env(safe-area-inset-left,0px));width:56px;height:56px;padding:0;justify-content:center;background:var(--jade);border-color:var(--jade);color:var(--on)}
+.fab.plus svg{width:26px;height:26px;transition:transform .2s}
+.fab.plus[aria-expanded=true] svg{transform:rotate(45deg)}
+.tease{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:31;max-width:min(260px,70vw);text-align:left;background:var(--ink);color:var(--bg);border:0;border-radius:14px 14px 4px 14px;padding:10px 14px;font-weight:500;box-shadow:0 4px 16px #0003}
+.chat{position:fixed;inset:auto 0 0 0;z-index:45;max-width:560px;margin:0 auto;height:min(78vh,620px);background:var(--card);border:1px solid var(--line);border-radius:18px 18px 0 0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -8px 30px #0004}
 .chat header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
 .log{flex:1;overflow:auto;padding:12px 16px;display:flex;flex-direction:column;gap:10px}
 .msg{max-width:88%;padding:9px 12px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.95rem}
 .msg.u{align-self:flex-end;background:var(--jade);color:var(--on)}
-.msg.a{align-self:flex-start;background:var(--jade-soft)}
+.msg.a{align-self:flex-start;background:var(--field);border:1px solid var(--line)}
+.msg .diag{margin-top:8px;font-size:.75rem;color:var(--muted)}
 .chat form{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;max-width:90%;z-index:60}
-@media (max-width:520px){.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}nav.tabs button{font-size:.8rem}}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;max-width:90%;z-index:60}
+@media (max-width:520px){.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}nav.tabs button{font-size:.8rem}.donutbox{flex-direction:column;align-items:stretch}.donut{align-self:center}.legend{min-width:0;width:100%}}
+.sw input[type=color]{width:48px!important;flex:none}
 </style></head>
 <body>
 
 <form id="login" class="wrap narrow" hidden>
-  <img src="icono-512.png" alt="" width="72" height="72" style="border-radius:18px">
+  <img class="lg" src="icono-512.png" alt="" width="96" height="96">
   <h1 data-t="app_name"></h1>
-  <p class="sub" style="margin:0" data-t="login_intro"></p>
-  <label><span data-t="email"></span><input id="correo" type="email" autocomplete="email" required></label>
-  <label><span data-t="pass"></span><input id="clave" type="password" autocomplete="current-password" minlength="6" required></label>
+  <p class="sub" data-t="login_intro"></p>
+  <label><span data-t="email"></span><input id="correo" name="username" type="email" autocomplete="username" autocapitalize="none" required></label>
+  <label><span data-t="pass"></span><input id="clave" name="password" type="password" autocomplete="current-password" minlength="6" required></label>
+  <label class="check"><input type="checkbox" id="keep" checked><span data-t="keep_login"></span></label>
   <button class="pri" data-t="enter"></button>
   <button type="button" id="crear" data-t="create_acc"></button>
   <button type="button" class="link" id="olvide" data-t="forgot"></button>
@@ -135,12 +160,11 @@ footer.pie img{width:30px;height:30px;border-radius:8px}
 
 <div id="app" class="wrap" hidden>
   <header class="top">
-    <div><h1 id="titulo"></h1><div class="sub" id="sesion" role="status"></div></div>
-    <div class="row" style="flex-wrap:nowrap">
-      <button class="iconbtn acc" id="plus" aria-expanded="false" data-ta="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-      <button class="iconbtn" id="gear" data-ta="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
-    </div>
+    <div class="who"><div class="avatar sm" id="hdAvatar"></div><h1 id="titulo"></h1></div>
+    <button class="iconbtn" id="gear" data-ta="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </header>
+  <div class="sub" id="sesion" hidden></div>
+  <div class="note upd" id="updBar" hidden><span id="updTxt"></span> <button class="pri" id="updGo" data-t="upd_go"></button></div>
   <div class="note" id="warn" hidden></div>
   <div class="note" id="demo" hidden><span data-t="demo_note"></span> <button id="exitdemo" data-t="exit_demo"></button></div>
 
@@ -166,8 +190,6 @@ footer.pie img{width:30px;height:30px;border-radius:8px}
   </nav>
 
   <section class="tab" id="home">
-    <div class="row" id="homeHi"></div>
-    <div class="tip" id="tipCard"><b data-t="tip_title"></b><div id="tipText"></div><div><button class="link" id="tipNext" data-t="tip_next"></button></div></div>
     <div id="alertBox"></div>
     <div class="card" style="display:flex;flex-direction:column;gap:12px"><h2 data-t="home_chart"></h2><div id="homeChart"></div></div>
     <div id="goalsHome"></div>
@@ -276,7 +298,6 @@ footer.pie img{width:30px;height:30px;border-radius:8px}
   <img class="logo" src="icono-512.png" alt="">
   <h1 id="wlHi"></h1>
   <div id="wlAsk" style="width:100%;display:flex;flex-direction:column;gap:8px"><label><span data-t="wl_ask"></span><input id="wlName" maxlength="30"></label></div>
-  <div class="tip" style="text-align:left;width:100%"><b data-t="tip_title"></b><div id="wlTip"></div></div>
   <button class="pri" id="wlGo" style="font-size:1.1rem;padding:12px 28px" data-t="wl_go"></button>
 </div></div>
 
@@ -289,41 +310,63 @@ footer.pie img{width:30px;height:30px;border-radius:8px}
 <!-- Configuración -->
 <div class="ov" id="ovSettings" hidden><div class="in">
   <div class="row between"><h1 data-t="set_title"></h1><button id="stClose" data-t="close"></button></div>
-  <div class="card"><button id="stHome" class="pri" data-t="set_home"></button></div>
-  <div class="card" style="display:flex;flex-direction:column;gap:12px"><h2 data-t="set_profile"></h2>
-    <div class="row"><div class="avatar" id="stAvatar"></div><div class="row"><label class="check" style="cursor:pointer"><input type="file" id="stFoto" accept="image/*" style="display:none"><span class="pri" style="padding:8px 14px;border-radius:8px;background:var(--jade);color:var(--on);font-weight:600" data-t="set_photo"></span></label><button id="stQuitar" class="link danger" data-t="set_photo_rm"></button></div></div>
-    <label><span data-t="set_name"></span><input id="stNombre" maxlength="30"></label>
-    <label><span data-t="set_cur"></span><select id="stMoneda"><option value="L">L (lempira)</option><option value="$">$ (dólar)</option><option value="Q">Q (quetzal)</option><option value="€">€ (euro)</option></select></label>
-  </div>
-  <div class="card" style="display:flex;flex-direction:column;gap:12px"><h2 data-t="set_look"></h2>
-    <div><small class="sub" data-t="set_theme"></small><div class="seg" id="stTema"><button data-v="light" aria-pressed="false" data-t="th_light"></button><button data-v="dark" aria-pressed="false" data-t="th_dark"></button><button data-v="system" aria-pressed="true" data-t="th_auto"></button></div></div>
-    <div><small class="sub" data-t="set_color"></small><div class="sw" id="stColors"></div></div>
-    <div><small class="sub" data-t="set_lang"></small><div class="seg" id="stIdioma"><button data-v="es" aria-pressed="true">Español</button><button data-v="en" aria-pressed="false">English</button></div></div>
-  </div>
-  <div class="card" style="display:flex;flex-direction:column;gap:12px"><h2 data-t="set_sec"></h2>
-    <p class="sub" style="margin:0" data-t="sec_help"></p>
-    <label><span data-t="sec_mode"></span><select id="stLock"><option value="none" data-t="sec_none"></option><option value="face" data-t="sec_face"></option><option value="pin" data-t="sec_pin"></option></select></label>
-    <label id="stPinBox"><span data-t="sec_pin_new"></span><input id="stPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label>
-    <div><button class="pri" id="stLockSave" data-t="sec_save"></button></div>
-  </div>
-  <div class="card" style="display:flex;flex-direction:column;gap:10px"><h2 data-t="set_ai"></h2>
-    <label class="check"><input type="checkbox" id="stAiCtx"><span data-t="ai_ctx"></span></label>
-    <p class="sub" style="margin:0" data-t="ai_note"></p>
-  </div>
-  <div class="card" style="display:flex;flex-direction:column;gap:10px"><h2 data-t="set_fb"></h2>
-    <textarea id="stFbText" rows="3" maxlength="600" data-tp="fb_ph"></textarea>
-    <div><button class="pri" id="stFbSend" data-t="fb_send"></button></div>
-    <div id="stFbList" style="display:flex;flex-direction:column;gap:8px"></div>
-  </div>
-  <div class="card" style="display:flex;flex-direction:column;gap:10px"><h2 data-t="set_info"></h2>
-    <p style="margin:0" id="stInfo"></p>
-    <div class="row"><button id="bkOut" data-t="bk_out"></button><button id="bkIn" data-t="bk_in"></button><button id="demoBtn" data-t="see_demo"></button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
-  </div>
-  <div class="card"><button id="stLogout" class="link danger" data-t="logout" style="font-size:1rem"></button></div>
+  <button id="stHome" class="navrow"><span data-t="set_home"></span><span aria-hidden="true">›</span></button>
+
+  <section class="sg"><h3 class="sgt" data-t="set_profile"></h3>
+    <div class="card list">
+      <div class="prof"><div class="avatar big" id="stAvatar"></div>
+        <div class="stack"><label class="btn"><input type="file" id="stFoto" accept="image/*" style="display:none"><span data-t="set_photo"></span></label><button id="stQuitar" class="link danger" data-t="set_photo_rm"></button></div></div>
+      <label class="line"><span data-t="set_name"></span><input id="stNombre" maxlength="30"></label>
+      <label class="line"><span data-t="set_cur"></span><select id="stMoneda"><option value="L">L (lempira)</option><option value="$">$ (dólar)</option><option value="Q">Q (quetzal)</option><option value="€">€ (euro)</option></select></label>
+    </div>
+  </section>
+
+  <section class="sg"><h3 class="sgt" data-t="set_look"></h3>
+    <div class="card list">
+      <div class="line col"><span data-t="set_theme"></span><div class="seg" id="stTema"><button data-v="light" aria-pressed="false" data-t="th_light"></button><button data-v="dark" aria-pressed="false" data-t="th_dark"></button><button data-v="system" aria-pressed="true" data-t="th_auto"></button></div></div>
+      <div class="line col"><span data-t="set_color"></span><div class="sw" id="stColors"></div></div>
+      <div class="line col"><span data-t="set_lang"></span><div class="seg" id="stIdioma"><button data-v="es" aria-pressed="true">Español</button><button data-v="en" aria-pressed="false">English</button></div></div>
+    </div>
+  </section>
+
+  <section class="sg"><h3 class="sgt" data-t="set_sec"></h3>
+    <div class="card list">
+      <div class="line col"><span data-t="sec_help"></span></div>
+      <label class="line"><span data-t="sec_mode"></span><select id="stLock"><option value="none" data-t="sec_none"></option><option value="face" data-t="sec_face"></option><option value="pin" data-t="sec_pin"></option></select></label>
+      <label class="line" id="stPinBox"><span data-t="sec_pin_new"></span><input id="stPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+      <div class="line"><button class="pri" id="stLockSave" data-t="sec_save"></button></div>
+    </div>
+  </section>
+
+  <section class="sg"><h3 class="sgt" data-t="set_ai"></h3>
+    <div class="card list">
+      <label class="line cb check"><input type="checkbox" id="stAiCtx"><span data-t="ai_ctx"></span></label>
+      <div class="line col"><span data-t="ai_note"></span></div>
+    </div>
+  </section>
+
+  <section class="sg"><h3 class="sgt" data-t="set_fb"></h3>
+    <div class="card list">
+      <div class="line col"><textarea id="stFbText" rows="3" maxlength="600" data-tp="fb_ph"></textarea><div><button class="pri" id="stFbSend" data-t="fb_send"></button></div></div>
+      <div class="line col" id="stFbList" style="padding-top:0"></div>
+    </div>
+  </section>
+
+  <section class="sg"><h3 class="sgt" data-t="set_info"></h3>
+    <div class="card list">
+      <div class="line col"><span id="stInfo"></span></div>
+      <div class="line"><span id="stVer"></span><button id="stUpd" data-t="upd_check"></button></div>
+      <div class="line col"><div class="row"><button id="bkOut" data-t="bk_out"></button><button id="bkIn" data-t="bk_in"></button><button id="demoBtn" data-t="see_demo"></button><input type="file" id="bkFile" accept=".json,application/json" hidden></div></div>
+    </div>
+  </section>
+
+  <button id="stLogout" class="navrow" style="color:var(--coral);justify-content:center;font-weight:600"><span data-t="logout"></span></button>
 </div></div>
 
 <!-- Asistente -->
+<button class="fab plus" id="plus" aria-expanded="false" data-ta="add" hidden><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
 <button class="fab" id="aiFab" hidden><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.5 7.2L3 21l1.8-5.5A8 8 0 1 1 21 12z"/></svg><span data-t="ai_btn"></span></button>
+<button class="tease" id="aiTease" hidden></button>
 <div class="chat" id="aiPanel" hidden role="dialog" aria-label="Asistente">
   <header><h3 data-t="ai_title"></h3><button id="aiClose" data-t="close"></button></header>
   <div class="log" id="aiLog" aria-live="polite"></div>
@@ -336,19 +379,20 @@ footer.pie img{width:30px;height:30px;border-radius:8px}
 "use strict";
 const $ = id => document.getElementById(id);
 const CONFIG = {apiKey: "AIzaSyAnx5nB7obhyIFGuV6bozTnqUqXRVw5--M", authDomain: "mis-finanzas-dcfd4.firebaseapp.com", projectId: "mis-finanzas-dcfd4", storageBucket: "mis-finanzas-dcfd4.firebasestorage.app", messagingSenderId: "1063117188487", appId: "1:1063117188487:web:7d69b58ee7c1ade71b7722"};
+const VERSION = "3.0";
 const FB = "https://www.gstatic.com/firebasejs/11.10.0/firebase-";
 const AI_MODELS = ["gemini-4-hydrogen", "gemini-2.5-flash", "gemini-2.5-flash-lite"];
 const LIBS = {xlsx: "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js", pdf: "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js", atable: "https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"};
 const KEY = "mis-cuentas-claras-v1";
 const CATS = ["Comida","Vivienda","Transporte","Servicios","Salud","Educación","Ropa","Diversión","Otros"];
-const COLORS = ["#0b9d73","#3b82c4","#e0a526","#c9553d","#8a63c9","#d9658f","#4aa3a8","#7a8b99","#a3a03a"];
-const SWATCH = ["", "#2563eb", "#7c3aed", "#db2777", "#ea580c", "#0d9488"];
+const COLORS = ["#3d5f9c","#6b8fc7","#9db8dd","#5f7388","#98a6b6","#b39b72","#7c9b8b","#a28b9d","#c3c9d2"];
+const SWATCH = ["", "#0f766e", "#6d28d9", "#be185d", "#b45309", "#334155"];
 const MES = {es:["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"], en:["January","February","March","April","May","June","July","August","September","October","November","December"]};
 
 /* ---------- textos ---------- */
 const T = {
 es: {
-app_name:"Mis finanzas", title_of:"Las cuentas de {0}", login_intro:"Entra para ver tus cuentas.", email:"Correo", pass:"Contraseña (mínimo 6 caracteres)", enter:"Entrar", create_acc:"Crear mi cuenta", forgot:"Olvidé mi contraseña", rights:"Todos los derechos reservados.",
+app_name:"Mis finanzas", upd_new:"Hay una versión nueva de la app.", upd_go:"Actualizar", upd_check:"Buscar actualización", upd_ver:"Versión {0}", upd_none:"Ya tienes la última versión.", upd_fail:"No se pudo buscar. Revisa tu internet.", total_lbl:"Total", greet_am:"¡Buenos días, {0}!", greet_pm:"¡Buenas tardes, {0}!", greet_nt:"¡Buenas noches, {0}!", greet_am0:"¡Buenos días!", greet_pm0:"¡Buenas tardes!", greet_nt0:"¡Buenas noches!", keep_login:"Mantener sesión iniciada", face_unavail:"Este navegador no permite Face ID. Ábrela en Safari o agrégala a tu pantalla de inicio. Se guardó solo el PIN.", ai_diag:"Detalle técnico", title_of:"Las cuentas de {0}", login_intro:"Entra para ver tus cuentas.", email:"Correo", pass:"Contraseña (mínimo 6 caracteres)", enter:"Entrar", create_acc:"Crear mi cuenta", forgot:"Olvidé mi contraseña", rights:"Todos los derechos reservados.",
 tab_home:"Inicio", tab_debts:"Deudas", tab_exp:"Gastos", tab_save:"Ahorro", tab_rep:"Reporte", add:"Agregar", settings:"Configuración", prev:"Anterior", next:"Siguiente",
 hero_pending:"Dinero pendiente por pagar", hero_none:"Agrega tu primera deuda para empezar la barra.", hero_done:"¡Libre de deudas! 100 % pagado", hero_pct:"Llevas {0} % pagado.", hero_half:" Ya pasaste la mitad.",
 st_debts:"Deudas", st_total:"Total en deudas", st_paid:"Pagado", st_left:"Por pagar", active:"activas",
@@ -356,11 +400,11 @@ demo_note:"Estás viendo datos de ejemplo. No se guardan.", exit_demo:"Salir del
 tip_title:"Consejo del momento", tip_next:"Otro consejo", home_chart:"Gastos del mes por categoría", hi:"Hola, {0}", hi_anon:"Hola",
 alert_title:"Pagos por vencer", alert_late:"Vencida hace {0} día(s)", alert_today:"Vence hoy", alert_soon:"Vence en {0} día(s)", alert_none:"No tienes pagos por vencer en los próximos 7 días.",
 f_type:"Tipo", f_who:"Persona o empresa", f_amount:"Monto", f_date_debt:"Fecha de la deuda", f_due:"Fecha límite de pago (opcional)", f_note:"Nota (opcional)", f_all:"Todas", f_personal:"Personales", f_service:"Servicios",
-tipo_Personal:"Personal", tipo_Servicio:"Servicio", add_debt:"Agregar deuda", edit_debt:"Editar deuda", save_debt:"Guardar deuda", cancel:"Cancelar", has_subs:"Esta cuenta tiene subcuentas: el monto es la suma de todas.",
+tipo_Personal:"Personal", tipo_Servicio:"Servicio", add_debt:"Agregar deuda", edit_debt:"Editar deuda", save_debt:"Guardar deuda", cancel:"Cancelar", has_subs:"Esta deuda tiene varias cuentas: el monto es la suma de todas.",
 seg_pend:"Pendientes ({0}) · {1}", seg_ok:"Pagadas ({0}) · {1}", no_debts:"No hay deudas en esta sección.", no_debts_all:"Aún no tienes deudas. Toca el botón + de arriba para agregar a quién le debes y cuánto.",
 late:"Vencida", since:"Desde {0}", limit:" · Límite {0}", paid_on:" · Pagada {0}", paid_amt:"Pagado {0}", left_amt:"Pendiente {0}", i_paid:"Ya la pagué", pay_btn:"Abonar", pay_ph:"Abono", stamp:"PAGADA",
-edit:"Editar", del:"Eliminar", del_confirm:"Toca otra vez para eliminar", undo_pay:"Deshacer último pago", details:"Detalles: subcuentas y datos de pago",
-subs_title:"Subcuentas", sub_name:"Nombre", sub_amt:"Monto", sub_add:"Agregar subcuenta", subs_total:"Total de subcuentas: {0}", pay_title:"Datos de pago (a dónde pagar)", pay_bank:"Banco o servicio", pay_acc:"Número de cuenta o referencia", pay_holder:"Titular", pay_note:"Nota", pay_save:"Guardar datos de pago", pay_copy:"Copiar cuenta", copied:"Copiado", cal_btn:"Agregar recordatorio al calendario", need_due:"Primero ponle una fecha límite a esta deuda.", saved_ok:"Guardado",
+edit:"Editar", del:"Eliminar", del_confirm:"Toca otra vez para eliminar", undo_pay:"Deshacer último pago", details:"Más cuentas con esta persona o servicio",
+main_acct:"Cuenta principal", sub_name:"Concepto", sub_amt:"Monto", sub_add:"Agregar cuenta", subs_total:"Total de cuentas: {0}", x_sum:"Otros gastos en esta cuenta", x_name:"Descripción", x_add:"Agregar gasto", x_total:"Total de la cuenta: {0}", main_exp:"Gasto principal", copied:"Copiado", cal_btn:"Agregar recordatorio al calendario", need_due:"Primero ponle una fecha límite a esta deuda.", saved_ok:"Guardado",
 t_amount_zero:"Escribe un monto mayor que cero.", t_name_amt:"Escribe el nombre y un monto mayor que cero.", t_over:"El abono es mayor que lo pendiente ({0}).", t_min:"El monto no puede ser menor que lo ya pagado ({0}).", debt_saved:"Deuda guardada", exp_saved:"Gasto guardado",
 sub_exp:"Gastos", sub_fixed:"Gastos fijos", f_desc:"Descripción", f_date:"Fecha (día, mes, año)", f_cat:"Categoría", f_state:"Estado", st_paid_opt:"Ya pagado", st_unpaid_opt:"Por pagar", add_exp:"Agregar gasto", edit_exp:"Editar gasto", save_exp:"Guardar gasto",
 m_day:"Día", m_month:"Mes", m_year:"Año", exp_count:"{0} gasto(s) · Pagado {1} · Por pagar {2}", no_exp:"No hay gastos en este período.", paid_lbl:"Pagado", fixed_tag:"Fijo", day_n:"Día {0}",
@@ -377,14 +421,14 @@ set_title:"Configuración", close:"Cerrar", set_home:"Ir al inicio", set_profile
 set_sec:"Seguridad", sec_help:"Bloquea la app en este teléfono. El PIN es el respaldo si Face ID falla.", sec_mode:"Bloqueo", sec_none:"Sin bloqueo", sec_face:"Face ID (con PIN de respaldo)", sec_pin:"Solo PIN", sec_pin_new:"PIN de 4 dígitos", sec_save:"Guardar seguridad", sec_ok:"Seguridad guardada", sec_pin_bad:"El PIN debe tener 4 números.", sec_face_fail:"No se pudo activar Face ID en este dispositivo. Se guardó solo el PIN.", sec_off:"Bloqueo desactivado",
 set_ai:"Asistente", ai_ctx:"Permitir que el asistente vea mis totales (sin nombres)", ai_note:"El asistente usa inteligencia artificial de Google (Gemini). Por defecto no recibe tus datos.",
 set_fb:"Comentarios", fb_ph:"Cuéntanos qué mejorarías o qué no te funciona…", fb_send:"Enviar comentario", fb_sent:"¡Gracias por tu comentario!", fb_empty:"Escribe un comentario primero.",
-set_info:"Información de la app", info_txt:"Mis finanzas · versión 2.0. Creada por Lenin Vasquez. Tus datos se guardan en tu cuenta y solo tú puedes verlos.", bk_out:"Guardar copia de seguridad", bk_in:"Restaurar copia", see_demo:"Ver un ejemplo", bk_demo:"Sal del ejemplo primero.", restored:"{0} registro(s) restaurados", restore_bad:"Ese archivo no es una copia de esta app.", restore_read:"No se pudo leer el archivo.", logout:"Cerrar sesión",
-ai_btn:"Asistente", ai_title:"Asistente de ayuda", ai_ph:"Escribe tu duda…", send:"Enviar", ai_hello:"Hola, soy tu asistente. Puedo ayudarte a usar la app y con dudas básicas de finanzas personales. ¿Qué necesitas?", ai_wait:"Pensando…", ai_off:"El asistente de IA no está disponible ahora. Esto es lo que encontré:", ai_nofind:"No encontré esa respuesta. Prueba preguntar: «¿cómo agrego una deuda?», «¿cómo hago un reporte?» o «¿cómo cambio el color?».",
+set_info:"Información de la app", info_txt:"Mis finanzas. Creada por Lenin Vasquez. Tus datos se guardan en tu cuenta y solo tú puedes verlos.", bk_out:"Guardar copia de seguridad", bk_in:"Restaurar copia", see_demo:"Ver un ejemplo", bk_demo:"Sal del ejemplo primero.", restored:"{0} registro(s) restaurados", restore_bad:"Ese archivo no es una copia de esta app.", restore_read:"No se pudo leer el archivo.", logout:"Cerrar sesión",
+ai_btn:"Asistente", ai_title:"Asistente de ayuda", ai_ph:"Escribe tu duda…", send:"Enviar", ai_hello:"¡Hola, {0}! ¿En qué te puedo ayudar?", ai_hello0:"¡Hola! ¿En qué te puedo ayudar?", ai_wait:"Pensando…", ai_off:"El asistente de IA no está disponible ahora. Esto es lo que encontré:", ai_nofind:"No encontré esa respuesta. Prueba preguntar: «¿cómo agrego una deuda?», «¿cómo hago un reporte?» o «¿cómo cambio el color?».",
 tips:["Paga primero las deudas más caras; así liberas dinero cada mes.","Anota cada gasto el mismo día. Lo que no se anota se olvida.","Intenta ahorrar al menos el 10 % de lo que ingresas.","Un fondo de emergencia de tres meses de gastos te da tranquilidad.","Revisa tus gastos fijos cada mes: a veces pagas servicios que ya no usas.","Divide una deuda grande en abonos pequeños y constantes.","Antes de una compra grande, espera 24 horas.","Ponle fecha límite a cada deuda y agrega el recordatorio al calendario.","Separa lo que necesitas de lo que deseas.","Celebra cada deuda pagada: la constancia vale más que la velocidad.","Evita pedir prestado para pagar otra deuda.","Compara precios en las compras grandes del mes.","Revisa tu reporte una vez por semana; cinco minutos bastan.","Dale nombre a tus metas: ahorrar con un propósito es más fácil.","Págate primero: aparta el ahorro apenas cobres.","Si no puedes pagar completo, avisa antes y negocia un plan de pagos."],
 cat_Comida:"Comida",cat_Vivienda:"Vivienda",cat_Transporte:"Transporte",cat_Servicios:"Servicios",cat_Salud:"Salud",cat_Educación:"Educación",cat_Ropa:"Ropa",cat_Diversión:"Diversión",cat_Otros:"Otros",
-faq:[[["deuda","debt","agrego","agregar","add"],"Toca el botón + de arriba (en la pestaña Deudas), escribe a quién le debes y el monto, y guarda."],[["pagu","pagada","paid","abon"],"En la ficha de la deuda marca «Ya la pagué» o escribe un abono. Al completarla pasa sola a la lista de Pagadas."],[["subcuenta","sub"],"Abre «Detalles» en una deuda y agrega subcuentas. El total de la deuda es la suma de todas."],[["banco","cuenta","donde pagar","a donde"],"En «Detalles» de cada deuda guardas el banco, número de cuenta y titular a quien debes pagar."],[["reporte","excel","pdf","report"],"Ve a la pestaña Reporte, elige filtros, toca Generar reporte y luego Descargar Excel o PDF."],[["fijo","mensual","recurrente","fixed"],"En Gastos toca la pestaña «Gastos fijos» y agrega luz, internet, etc. Se agregan solos cada mes."],[["meta","ahorro","goal","saving"],"En la pestaña Ahorro toca + para crear una meta y ve abonando; verás la barra de progreso."],[["color","tema","oscuro","theme","dark"],"Toca el engranaje (configuración) y en Apariencia elige tema, color e idioma."],[["pin","face","seguridad","bloque","lock"],"En Configuración > Seguridad activa Face ID o un PIN de 4 dígitos para bloquear la app."],[["copia","respaldo","backup"],"En Configuración > Información de la app encuentras guardar y restaurar copia de seguridad."],[["recordatorio","calendario","notific","aviso","vence"],"En «Detalles» de la deuda toca «Agregar recordatorio al calendario». También verás avisos de pagos por vencer en Inicio."]]
+faq:[[["deuda","debt"],"Toca el botón + de abajo (en la pestaña Deudas), escribe a quién le debes y el monto, y guarda."],[["gasto","gastar","presupuesto"],"En la pestaña Gastos toca + y anota cada gasto el mismo día. El gráfico por categoría te muestra a dónde se va tu dinero."],[["pagu","pagada","paid","abon"],"En la ficha de la deuda marca «Ya la pagué» o escribe un abono. Al completarla pasa sola a la lista de Pagadas."],[["subcuenta","otra cuenta","varias cuentas","sub-gasto","subgasto","otro gasto"],"En una deuda abre «Más cuentas con esta persona o servicio» y agrega otra cuenta. En un gasto abre «Otros gastos en esta cuenta». El total siempre es la suma."],[["ahorrar","mejoro","mejorar","tip","consejo","recomend"],"Algunas ideas: aparta el ahorro apenas cobres (al menos el 10 %), anota cada gasto el mismo día, revisa tus gastos fijos cada mes y crea una meta en la pestaña Ahorro para ahorrar con un propósito."],[["reporte","excel","pdf","report"],"Ve a la pestaña Reporte, elige filtros, toca Generar reporte y luego Descargar Excel o PDF."],[["fijo","mensual","recurrente","fixed"],"En Gastos toca la pestaña «Gastos fijos» y agrega luz, internet, etc. Se agregan solos cada mes."],[["meta","ahorro","goal","saving"],"En la pestaña Ahorro toca + para crear una meta y ve abonando; verás la barra de progreso."],[["color","tema","oscuro","theme","dark"],"Toca el engranaje (configuración) y en Apariencia elige tema, color e idioma."],[["pin","face","seguridad","bloque","lock"],"En Configuración > Seguridad activa Face ID o un PIN de 4 dígitos para bloquear la app."],[["copia","respaldo","backup"],"En Configuración > Información de la app encuentras guardar y restaurar copia de seguridad."],[["recordatorio","calendario","notific","aviso","vence"],"En la ficha de la deuda toca «Agregar recordatorio al calendario». También verás avisos de pagos por vencer en Inicio."]]
 },
 en: {
-app_name:"My finances", title_of:"{0}'s accounts", login_intro:"Sign in to see your accounts.", email:"Email", pass:"Password (min. 6 characters)", enter:"Sign in", create_acc:"Create my account", forgot:"Forgot my password", rights:"All rights reserved.",
+app_name:"My finances", upd_new:"There is a new version of the app.", upd_go:"Update", upd_check:"Check for updates", upd_ver:"Version {0}", upd_none:"You have the latest version.", upd_fail:"Could not check. Check your internet.", total_lbl:"Total", greet_am:"Good morning, {0}!", greet_pm:"Good afternoon, {0}!", greet_nt:"Good evening, {0}!", greet_am0:"Good morning!", greet_pm0:"Good afternoon!", greet_nt0:"Good evening!", keep_login:"Keep me signed in", face_unavail:"This browser does not support Face ID. Open the app in Safari or add it to your home screen. Only the PIN was saved.", ai_diag:"Technical detail", title_of:"{0}'s accounts", login_intro:"Sign in to see your accounts.", email:"Email", pass:"Password (min. 6 characters)", enter:"Sign in", create_acc:"Create my account", forgot:"Forgot my password", rights:"All rights reserved.",
 tab_home:"Home", tab_debts:"Debts", tab_exp:"Expenses", tab_save:"Savings", tab_rep:"Report", add:"Add", settings:"Settings", prev:"Previous", next:"Next",
 hero_pending:"Money still to pay", hero_none:"Add your first debt to start the bar.", hero_done:"Debt free! 100% paid", hero_pct:"You have paid {0}%.", hero_half:" You are past halfway.",
 st_debts:"Debts", st_total:"Total debts", st_paid:"Paid", st_left:"To pay", active:"active",
@@ -392,11 +436,11 @@ demo_note:"You are viewing sample data. It is not saved.", exit_demo:"Exit sampl
 tip_title:"Tip of the moment", tip_next:"Another tip", home_chart:"This month's expenses by category", hi:"Hi, {0}", hi_anon:"Hi",
 alert_title:"Payments due soon", alert_late:"Overdue by {0} day(s)", alert_today:"Due today", alert_soon:"Due in {0} day(s)", alert_none:"You have no payments due in the next 7 days.",
 f_type:"Type", f_who:"Person or company", f_amount:"Amount", f_date_debt:"Debt date", f_due:"Payment due date (optional)", f_note:"Note (optional)", f_all:"All", f_personal:"Personal", f_service:"Services",
-tipo_Personal:"Personal", tipo_Servicio:"Service", add_debt:"Add debt", edit_debt:"Edit debt", save_debt:"Save debt", cancel:"Cancel", has_subs:"This account has sub-accounts: the amount is their sum.",
+tipo_Personal:"Personal", tipo_Servicio:"Service", add_debt:"Add debt", edit_debt:"Edit debt", save_debt:"Save debt", cancel:"Cancel", has_subs:"This debt has several accounts: the amount is their sum.",
 seg_pend:"Pending ({0}) · {1}", seg_ok:"Paid ({0}) · {1}", no_debts:"There are no debts in this section.", no_debts_all:"You have no debts yet. Tap the + button above to add who you owe and how much.",
 late:"Overdue", since:"Since {0}", limit:" · Due {0}", paid_on:" · Paid {0}", paid_amt:"Paid {0}", left_amt:"Left {0}", i_paid:"I paid it", pay_btn:"Pay", pay_ph:"Payment", stamp:"PAID",
-edit:"Edit", del:"Delete", del_confirm:"Tap again to delete", undo_pay:"Undo last payment", details:"Details: sub-accounts and payment info",
-subs_title:"Sub-accounts", sub_name:"Name", sub_amt:"Amount", sub_add:"Add sub-account", subs_total:"Sub-accounts total: {0}", pay_title:"Payment info (where to pay)", pay_bank:"Bank or service", pay_acc:"Account number or reference", pay_holder:"Account holder", pay_note:"Note", pay_save:"Save payment info", pay_copy:"Copy account", copied:"Copied", cal_btn:"Add reminder to calendar", need_due:"Set a due date for this debt first.", saved_ok:"Saved",
+edit:"Edit", del:"Delete", del_confirm:"Tap again to delete", undo_pay:"Undo last payment", details:"More accounts with this person or service",
+main_acct:"Main account", sub_name:"Concept", sub_amt:"Amount", sub_add:"Add account", subs_total:"Accounts total: {0}", x_sum:"Other expenses in this account", x_name:"Description", x_add:"Add expense", x_total:"Account total: {0}", main_exp:"Main expense", copied:"Copied", cal_btn:"Add reminder to calendar", need_due:"Set a due date for this debt first.", saved_ok:"Saved",
 t_amount_zero:"Enter an amount greater than zero.", t_name_amt:"Enter a name and an amount greater than zero.", t_over:"The payment is higher than what is left ({0}).", t_min:"The amount cannot be lower than what is already paid ({0}).", debt_saved:"Debt saved", exp_saved:"Expense saved",
 sub_exp:"Expenses", sub_fixed:"Fixed expenses", f_desc:"Description", f_date:"Date (day, month, year)", f_cat:"Category", f_state:"Status", st_paid_opt:"Already paid", st_unpaid_opt:"To pay", add_exp:"Add expense", edit_exp:"Edit expense", save_exp:"Save expense",
 m_day:"Day", m_month:"Month", m_year:"Year", exp_count:"{0} expense(s) · Paid {1} · To pay {2}", no_exp:"No expenses in this period.", paid_lbl:"Paid", fixed_tag:"Fixed", day_n:"Day {0}",
@@ -413,11 +457,11 @@ set_title:"Settings", close:"Close", set_home:"Go to home", set_profile:"Profile
 set_sec:"Security", sec_help:"Locks the app on this phone. The PIN is the backup if Face ID fails.", sec_mode:"Lock", sec_none:"No lock", sec_face:"Face ID (with PIN backup)", sec_pin:"PIN only", sec_pin_new:"4-digit PIN", sec_save:"Save security", sec_ok:"Security saved", sec_pin_bad:"The PIN must have 4 digits.", sec_face_fail:"Face ID could not be enabled on this device. Only the PIN was saved.", sec_off:"Lock turned off",
 set_ai:"Assistant", ai_ctx:"Let the assistant see my totals (no names)", ai_note:"The assistant uses Google's artificial intelligence (Gemini). By default it does not receive your data.",
 set_fb:"Feedback", fb_ph:"Tell us what you would improve or what is not working…", fb_send:"Send feedback", fb_sent:"Thanks for your feedback!", fb_empty:"Write a comment first.",
-set_info:"About the app", info_txt:"My finances · version 2.0. Created by Lenin Vasquez. Your data is saved in your account and only you can see it.", bk_out:"Save backup", bk_in:"Restore backup", see_demo:"See a sample", bk_demo:"Exit the sample first.", restored:"{0} record(s) restored", restore_bad:"That file is not a backup of this app.", restore_read:"The file could not be read.", logout:"Sign out",
-ai_btn:"Assistant", ai_title:"Help assistant", ai_ph:"Type your question…", send:"Send", ai_hello:"Hi, I am your assistant. I can help you use the app and answer basic personal finance questions. What do you need?", ai_wait:"Thinking…", ai_off:"The AI assistant is not available right now. Here is what I found:", ai_nofind:"I could not find that. Try asking: “how do I add a debt?”, “how do I make a report?” or “how do I change the color?”.",
+set_info:"About the app", info_txt:"My finances. Created by Lenin Vasquez. Your data is saved in your account and only you can see it.", bk_out:"Save backup", bk_in:"Restore backup", see_demo:"See a sample", bk_demo:"Exit the sample first.", restored:"{0} record(s) restored", restore_bad:"That file is not a backup of this app.", restore_read:"The file could not be read.", logout:"Sign out",
+ai_btn:"Assistant", ai_title:"Help assistant", ai_ph:"Type your question…", send:"Send", ai_hello:"Hi, {0}! How can I help you?", ai_hello0:"Hi! How can I help you?", ai_wait:"Thinking…", ai_off:"The AI assistant is not available right now. Here is what I found:", ai_nofind:"I could not find that. Try asking: “how do I add a debt?”, “how do I make a report?” or “how do I change the color?”.",
 tips:["Pay the most expensive debts first; you free up money every month.","Record every expense the same day. What is not written down is forgotten.","Try to save at least 10% of what you earn.","An emergency fund of three months of expenses gives you peace of mind.","Review your fixed expenses every month: sometimes you pay for services you no longer use.","Split a big debt into small, steady payments.","Before a big purchase, wait 24 hours.","Give every debt a due date and add the calendar reminder.","Separate what you need from what you want.","Celebrate every debt you pay off: consistency beats speed.","Avoid borrowing to pay another debt.","Compare prices on the big purchases of the month.","Check your report once a week; five minutes is enough.","Name your goals: saving with a purpose is easier.","Pay yourself first: set the savings aside as soon as you get paid.","If you cannot pay in full, tell them early and negotiate a payment plan."],
 cat_Comida:"Food",cat_Vivienda:"Housing",cat_Transporte:"Transport",cat_Servicios:"Utilities",cat_Salud:"Health",cat_Educación:"Education",cat_Ropa:"Clothing",cat_Diversión:"Fun",cat_Otros:"Other",
-faq:[[["debt","deuda","add"],"Tap the + button above (on the Debts tab), enter who you owe and the amount, and save."],[["paid","pay","abon"],"On the debt card check “I paid it” or enter a payment. When it is complete it moves to the Paid list by itself."],[["sub"],"Open “Details” on a debt and add sub-accounts. The debt total is the sum of all of them."],[["bank","account","where"],"In each debt’s “Details” you can save the bank, account number and holder you need to pay."],[["report","excel","pdf"],"Go to the Report tab, choose filters, tap Generate report and then Download Excel or PDF."],[["fixed","monthly","recurring"],"In Expenses tap the “Fixed expenses” tab and add electricity, internet, etc. They are added every month."],[["goal","saving","meta"],"On the Savings tab tap + to create a goal and keep adding; you will see the progress bar."],[["color","theme","dark"],"Tap the gear (settings) and under Look choose theme, color and language."],[["pin","face","security","lock"],"In Settings > Security turn on Face ID or a 4-digit PIN to lock the app."],[["backup","copy"],"In Settings > About the app you can save and restore a backup."],[["reminder","calendar","notif","due"],"In the debt’s “Details” tap “Add reminder to calendar”. You will also see payments due soon on Home."]]
+faq:[[["debt","deuda"],"Tap the + button below (on the Debts tab), enter who you owe and the amount, and save."],[["expense","spend","budget"],"On the Expenses tab tap + and record each expense the same day. The category chart shows where your money goes."],[["paid","pay","abon"],"On the debt card check “I paid it” or enter a payment. When it is complete it moves to the Paid list by itself."],[["sub","another account","more accounts"],"On a debt open “More accounts with this person or service” and add another account. On an expense open “Other expenses in this account”. The total is always the sum."],[["improve","save more","tip","advice"],"Some ideas: set your savings aside as soon as you get paid (at least 10%), record every expense the same day, review your fixed expenses every month, and create a goal on the Savings tab to save with a purpose."],[["report","excel","pdf"],"Go to the Report tab, choose filters, tap Generate report and then Download Excel or PDF."],[["fixed","monthly","recurring"],"In Expenses tap the “Fixed expenses” tab and add electricity, internet, etc. They are added every month."],[["goal","saving","meta"],"On the Savings tab tap + to create a goal and keep adding; you will see the progress bar."],[["color","theme","dark"],"Tap the gear (settings) and under Look choose theme, color and language."],[["pin","face","security","lock"],"In Settings > Security turn on Face ID or a 4-digit PIN to lock the app."],[["backup","copy"],"In Settings > About the app you can save and restore a backup."],[["reminder","calendar","notif","due"],"On the debt card tap “Add reminder to calendar”. You will also see payments due soon on Home."]]
 }};
 let lang = "es";
 const t = (k, ...a) => { let s = (T[lang] && T[lang][k]); if (s === undefined) { s = T.es[k]; if (s === undefined) { (window.__missing = window.__missing || []).push(k); return k; } } return typeof s === "string" ? a.reduce((x, v, i) => x.replace("{" + i + "}", v), s) : s; };
@@ -460,9 +504,11 @@ const loadScript = src => new Promise((ok, no) => { const s = document.createEle
 
 /* ---------- estado ---------- */
 let data = {}, real = null, demo = false, ready = false, col = null, stop = null, fbApp = null, userEmail = "", authApi = null;
+let loggedIn = false, teased = false;
 let tab = "home", dSeg = "pend", dFil = "todas", gSub = "g", gMode = "mes", ref = today();
 let editD = null, editG = null, reportOn = false, started = false, unlocked = false, fixedDone = false, tipIdx = Math.floor(Math.random() * 16), hiddenAt = 0;
 const openDet = new Set();
+const greeting = nm => { const h = new Date().getHours(), k = h >= 5 && h < 12 ? "am" : h >= 12 && h < 19 ? "pm" : "nt"; return nm ? t("greet_" + k, nm) : t("greet_" + k + "0"); };
 
 /* ---------- apariencia e idioma ---------- */
 function applyStatic() {
@@ -470,7 +516,7 @@ function applyStatic() {
   document.querySelectorAll("[data-tp]").forEach(e => e.placeholder = t(e.dataset.tp));
   document.querySelectorAll("[data-ta]").forEach(e => e.setAttribute("aria-label", t(e.dataset.ta)));
   ["gCat", "fCat"].forEach(id => { const s = $(id), v = s.value; s.replaceChildren(...CATS.map(c => el("option", {value: c}, t("cat_" + c)))); if (v) s.value = v; });
-  $("stInfo").textContent = t("info_txt");
+  $("stInfo").textContent = t("info_txt"); $("stVer").textContent = t("upd_ver", VERSION);
   $("fdTitle").textContent = editD ? t("edit_debt") : t("add_debt");
   $("fgTitle").textContent = editG ? t("edit_exp") : t("add_exp");
   document.documentElement.lang = lang;
@@ -508,7 +554,8 @@ function write(id, val) {
 }
 const setCfg = patch => write("cfg", {...C(), kind: "cfg", ...patch});
 function warn(m) { $("warn").textContent = m; $("warn").hidden = !m; }
-function show(logged) { $("app").hidden = !logged; $("login").hidden = logged; $("aiFab").hidden = !logged; if (!logged) { $("aiPanel").hidden = true; $("ovSettings").hidden = true; } }
+function fabs() { $("plus").hidden = !loggedIn || tab === "reporte"; $("aiFab").hidden = !loggedIn; if (!loggedIn) $("aiTease").hidden = true; }
+function show(logged) { loggedIn = logged; $("app").hidden = !logged; $("login").hidden = logged; if (!logged) { $("aiPanel").hidden = true; $("ovSettings").hidden = true; } fabs(); }
 function lmsg(m) { $("lmsg").textContent = m; $("lmsg").hidden = !m; }
 
 async function init() {
@@ -517,11 +564,12 @@ async function init() {
   show(false);
   try {
     const [A, U, F] = await Promise.all(["app", "auth", "firestore"].map(m => import(FB + m + ".js")));
-    fbApp = A.initializeApp(CONFIG); const auth = U.getAuth(fbApp), db = F.getFirestore(fbApp); authApi = {U, auth};
+    fbApp = A.initializeApp(CONFIG); const auth = U.initializeAuth ? U.initializeAuth(fbApp, {persistence: [U.indexedDBLocalPersistence, U.browserLocalPersistence]}) : U.getAuth(fbApp), db = F.getFirestore(fbApp); authApi = {U, auth};
     const errs = {"auth/invalid-credential": "Correo o contraseña incorrectos. / Wrong email or password.", "auth/email-already-in-use": "Ese correo ya tiene cuenta. / That email already has an account.", "auth/weak-password": "La contraseña necesita al menos 6 caracteres. / At least 6 characters.", "auth/invalid-email": "Revisa el correo. / Check the email.", "auth/network-request-failed": "No hay conexión a internet. / No internet connection.", "auth/too-many-requests": "Demasiados intentos. Espera unos minutos. / Too many attempts. Wait a few minutes."};
     const run = p => { lmsg(""); p.catch(e => lmsg(errs[e.code] || "Error (" + e.code + ")")); };
-    $("login").onsubmit = e => { e.preventDefault(); run(U.signInWithEmailAndPassword(auth, $("correo").value, $("clave").value)); };
-    $("crear").onclick = () => { if ($("login").reportValidity()) run(U.createUserWithEmailAndPassword(auth, $("correo").value, $("clave").value)); };
+    const persist = async () => { try { if (U.setPersistence) await U.setPersistence(auth, $("keep").checked ? U.browserLocalPersistence : U.browserSessionPersistence); } catch {} };
+    $("login").onsubmit = async e => { e.preventDefault(); await persist(); run(U.signInWithEmailAndPassword(auth, $("correo").value, $("clave").value)); };
+    $("crear").onclick = async () => { if ($("login").reportValidity()) { await persist(); run(U.createUserWithEmailAndPassword(auth, $("correo").value, $("clave").value)); } };
     $("olvide").onclick = () => { if (!$("correo").value) return lmsg("Escribe tu correo arriba. / Type your email above."); run(U.sendPasswordResetEmail(auth, $("correo").value).then(() => lmsg("Si ese correo tiene cuenta, recibirás un enlace. / If that email has an account, you will get a link."))); };
     U.onAuthStateChanged(auth, user => {
       stop?.(); stop = null; col = null; data = {}; real = null; demo = false; ready = false; started = false; fixedDone = false; reportOn = false; userEmail = "";
@@ -547,12 +595,21 @@ async function init() {
 }
 function afterReady() {
   if (started) return; started = true;
-  applyCfg(); genFixed(); render();
+  applyCfg(); genFixed(); render(); checkUpdate(false);
   if (!lockCfg().mode || unlocked) welcome(); else $("ovWelcome").dataset.wait = "1";
 }
 
 /* ---------- cálculos ---------- */
-const total = d => d.subs && d.subs.length ? sum(d.subs, s => s.monto) : d.monto;
+const subsum = d => sum(d.subs || [], s => s.monto);
+const legacy = d => !!(d.subs && d.subs.length) && d.sv !== 2;
+const total = d => legacy(d) ? subsum(d) : d.monto + subsum(d);
+const gt = g => g.monto + subsum(g);
+function keeper(box) {
+  const keep = {}, act = document.activeElement?.dataset?.keep;
+  document.querySelectorAll("#" + box + " [data-keep]").forEach(i => keep[i.dataset.keep] = i.value);
+  const K = (id, f, attrs) => { const i = el("input", {...attrs, "data-keep": id + ":" + f}); if (keep[id + ":" + f] !== undefined) i.value = keep[id + ":" + f]; return i; };
+  return {K, restore: () => { if (act) document.querySelector("#" + box + ' [data-keep="' + act + '"]')?.focus(); }};
+}
 const paidOf = d => Math.min(total(d), (d.abonos || []).reduce((s, a) => s + a.monto, 0));
 const isPaid = d => total(d) > 0 && paidOf(d) >= total(d);
 const lastPay = d => (d.abonos || []).map(a => a.fecha).sort().pop();
@@ -562,11 +619,12 @@ const daysTo = s => Math.round((new Date(s + "T00:00:00") - new Date(today() + "
 
 /* ---------- render general ---------- */
 function render() {
-  const nm = C().nombre;
-  $("titulo").textContent = nm ? t("title_of", nm) : t("app_name");
+  const nm = C().nombre, foto = C().foto;
+  $("titulo").textContent = greeting(nm);
+  $("hdAvatar").replaceChildren(foto ? el("img", {src: foto, alt: ""}) : (nm ? document.createTextNode(nm.charAt(0).toUpperCase()) : el("img", {src: "icono-512.png", alt: ""})));
   $("demo").hidden = !demo;
   $("heroBox").hidden = !(tab === "home" || tab === "deudas");
-  $("plus").hidden = tab === "reporte";
+  fabs();
   if (!ready) return;
   renderHero();
   if (tab === "home") renderHome();
@@ -604,9 +662,6 @@ document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => setTab(b.
 
 /* ---------- inicio ---------- */
 function renderHome() {
-  const nm = C().nombre, foto = C().foto;
-  $("homeHi").replaceChildren(el("div", {class: "avatar"}, foto ? el("img", {src: foto, alt: ""}) : (nm || "?").charAt(0).toUpperCase()), el("h2", null, nm ? t("hi", nm) : t("hi_anon")));
-  $("tipText").textContent = T[lang].tips[tipIdx % T[lang].tips.length];
   const due = all("d").filter(d => !isPaid(d) && d.vence).map(d => ({d, n: daysTo(d.vence)})).filter(x => x.n <= 7).sort((a, b) => a.n - b.n);
   $("alertBox").replaceChildren(due.length ? el("div", {class: "alert"}, el("h3", null, t("alert_title")), ...due.map(({d, n}) => el("div", {class: "subrow"}, el("span", null, d.nombre + " · " + money(total(d) - paidOf(d))), el("span", {class: "tag"}, n < 0 ? t("alert_late", -n) : n === 0 ? t("alert_today") : t("alert_soon", n))))) : el("div", {class: "sub"}, t("alert_none")));
   const ym = today().slice(0, 7);
@@ -614,10 +669,9 @@ function renderHome() {
   const gs = all("m");
   $("goalsHome").replaceChildren(...(gs.length ? [el("div", {class: "card", style: "display:flex;flex-direction:column;gap:10px"}, el("h2", null, t("goals_home")), ...gs.slice(0, 3).map(goalBar))] : []));
 }
-$("tipNext").onclick = () => { tipIdx++; renderHome(); };
 
 function donut(list) {
-  const by = {}; list.forEach(g => by[g.categoria] = (by[g.categoria] || 0) + g.monto);
+  const by = {}; list.forEach(g => by[g.categoria] = (by[g.categoria] || 0) + gt(g));
   const ent = Object.entries(by).sort((a, b) => b[1] - a[1]), tot = sum(ent, e => e[1]);
   if (!tot) return el("div", {class: "empty"}, t("no_exp"));
   const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
@@ -631,7 +685,7 @@ function donut(list) {
     ul.append(el("li", null, el("i", {style: "background:" + color}), el("span", null, t("cat_" + k)), el("span", {class: "sub"}, Math.round(pct) + " %"), el("b", null, money(v))));
   });
   const tx = (y, cls, s) => { const x = document.createElementNS(NS, "text"); x.setAttribute("x", 21); x.setAttribute("y", y); if (cls) x.setAttribute("class", cls); x.textContent = s; return x; };
-  svg.append(tx(21.5, "", money(tot).replace(/\.00$/, "")), tx(26, "s", t("st_total")));
+  svg.append(tx(21.5, "", money(tot).replace(/\.00$/, "")), tx(26, "s", t("total_lbl")));
   return el("div", {class: "donutbox"}, svg, ul);
 }
 
@@ -647,17 +701,17 @@ function resetD() { editD = null; $("fd").reset(); $("dFec").value = today(); $(
 function resetG() { editG = null; $("fg").reset(); $("gFec").value = today(); $("fgTitle").textContent = t("add_exp"); }
 function editDebt(d) {
   editD = d.id; $("fdTitle").textContent = t("edit_debt");
-  $("dTipo").value = d.tipo; $("dNom").value = d.nombre; $("dMon").value = (total(d) / 100).toFixed(2);
-  const hs = d.subs && d.subs.length; $("dMon").disabled = !!hs; $("dSubNote").hidden = !hs;
+  $("dTipo").value = d.tipo; $("dNom").value = d.nombre; $("dMon").value = ((legacy(d) ? total(d) : d.monto) / 100).toFixed(2);
+  const hs = legacy(d); $("dMon").disabled = hs; $("dSubNote").hidden = !hs;
   $("dFec").value = d.fecha; $("dVen").value = d.vence || ""; $("dNota").value = d.nota || "";
   openForm("fd");
 }
 $("fd").onsubmit = e => {
   e.preventDefault(); if (!ready) return;
-  const old = editD ? data[editD] : null, hs = old && old.subs && old.subs.length;
+  const old = editD ? data[editD] : null, hs = old && legacy(old);
   const monto = hs ? old.monto : cents($("dMon").value), nombre = $("dNom").value.trim();
   if (!monto || !nombre) return toast(t("t_name_amt"));
-  if (old && !hs && monto < paidOf(old)) return toast(t("t_min", money(paidOf(old))));
+  if (old && !hs && monto + subsum(old) < paidOf(old)) return toast(t("t_min", money(paidOf(old))));
   const id = editD || uid("d");
   write(id, {...(old || {}), kind: "d", tipo: $("dTipo").value, nombre, monto, fecha: $("dFec").value, vence: $("dVen").value, nota: $("dNota").value.trim(), abonos: old?.abonos || []});
   resetD(); hideForms(); toast(t("debt_saved"));
@@ -675,7 +729,7 @@ function icsFor(d) {
   const e = s => String(s).replace(/[\\;,]/g, m => "\\" + m).replace(/\n/g, "\\n");
   const day = d.vence.replace(/-/g, ""), stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
   return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Mis finanzas//ES", "BEGIN:VEVENT", "UID:" + d.id + "@mis-finanzas", "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + day,
-    "SUMMARY:" + e("Pagar: " + d.nombre + " (" + money(total(d) - paidOf(d)) + ")"), "DESCRIPTION:" + e(d.pago?.cuenta ? "Cuenta: " + d.pago.cuenta : "Mis finanzas"),
+    "SUMMARY:" + e("Pagar: " + d.nombre + " (" + money(total(d) - paidOf(d)) + ")"), "DESCRIPTION:" + e("Mis finanzas"),
     "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:" + e("Mañana vence: " + d.nombre), "END:VALARM",
     "BEGIN:VALARM", "TRIGGER:PT9H", "ACTION:DISPLAY", "DESCRIPTION:" + e("Hoy vence: " + d.nombre), "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
 }
@@ -701,22 +755,14 @@ function renderDebts() {
     inp.onkeydown = e => { if (e.key === "Enter") abonar(); };
     const chk = el("input", {type: "checkbox"}); chk.checked = done;
     chk.onchange = () => { const ab = [...(d.abonos || [])]; if (chk.checked) ab.push({monto: left, fecha: today(), total: true}); else ab.pop(); write(d.id, {...strip(d), abonos: ab}); };
-    const subs = d.subs || [], pg = d.pago || {};
+    const subs = d.subs || [], leg = legacy(d);
     const sn = K(d.id, "sn", {placeholder: t("sub_name"), maxlength: 60}), sa = K(d.id, "sa", {placeholder: t("sub_amt"), inputmode: "decimal"});
-    const addSub = () => { const m = cents(sa.value), n = sn.value.trim(); if (!m || !n) return toast(t("t_name_amt")); sn.value = ""; sa.value = ""; const ns = [...subs, {id: uid("s"), nombre: n, monto: m}]; write(d.id, {...strip(d), subs: ns, monto: sum(ns, s => s.monto)}); };
-    const pf = {banco: K(d.id, "banco", {maxlength: 60}), cuenta: K(d.id, "cuenta", {maxlength: 60}), titular: K(d.id, "titular", {maxlength: 60}), nota: K(d.id, "pnota", {maxlength: 100})};
-    Object.keys(pf).forEach(k => { if (keep[d.id + ":" + (k === "nota" ? "pnota" : k)] === undefined) pf[k].value = pg[k] || ""; });
-    const det = el("details", {class: "det"}, el("summary", null, t("details")), el("div", {class: "inner"},
-      el("h3", null, t("subs_title")),
-      ...subs.map(s => el("div", {class: "subrow"}, el("span", null, s.nombre), el("span", {class: "row"}, el("b", null, money(s.monto)), el("button", {class: "link danger", type: "button", "aria-label": t("del"), onclick: () => { const ns = subs.filter(x => x.id !== s.id); write(d.id, {...strip(d), subs: ns, monto: ns.length ? sum(ns, x => x.monto) : d.monto}); }}, "✕")))),
-      subs.length ? el("div", {class: "sub"}, t("subs_total", money(sum(subs, s => s.monto)))) : null,
-      el("div", {class: "row"}, el("div", {style: "flex:1;min-width:120px"}, sn), el("div", {style: "width:120px"}, sa), el("button", {type: "button", onclick: addSub}, t("sub_add"))),
-      el("h3", null, t("pay_title")),
-      el("div", {class: "grid"}, el("label", null, t("pay_bank"), pf.banco), el("label", null, t("pay_acc"), pf.cuenta), el("label", null, t("pay_holder"), pf.titular), el("label", null, t("pay_note"), pf.nota)),
-      el("div", {class: "row"},
-        el("button", {type: "button", onclick: () => { write(d.id, {...strip(d), pago: {banco: pf.banco.value.trim(), cuenta: pf.cuenta.value.trim(), titular: pf.titular.value.trim(), nota: pf.nota.value.trim()}}); toast(t("saved_ok")); }}, t("pay_save")),
-        pg.cuenta ? el("button", {type: "button", onclick: () => { (navigator.clipboard ? navigator.clipboard.writeText(pg.cuenta) : Promise.reject()).then(() => toast(t("copied")), () => toast(pg.cuenta)); }}, t("pay_copy")) : null),
-      el("button", {type: "button", onclick: () => d.vence ? saveBlob("pago-" + d.nombre.replace(/[^\w-]+/g, "_") + ".ics", new Blob([icsFor(d)], {type: "text/calendar"})) : toast(t("need_due"))}, t("cal_btn"))));
+    const addSub = () => { const m = cents(sa.value), n = sn.value.trim(); if (!m || !n) return toast(t("t_name_amt")); sn.value = ""; sa.value = ""; const ns = [...subs, {id: uid("s"), nombre: n, monto: m}]; write(d.id, {...strip(d), subs: ns, sv: leg ? undefined : 2, monto: leg ? sum(ns, s => s.monto) : d.monto}); };
+    const det = el("details", {class: "det"}, el("summary", null, t("details") + (subs.length ? " (" + subs.length + ")" : "")), el("div", {class: "inner"},
+      !leg && subs.length ? el("div", {class: "subrow"}, el("span", null, t("main_acct")), el("b", null, money(d.monto))) : null,
+      ...subs.map(s => el("div", {class: "subrow"}, el("span", null, s.nombre), el("span", {class: "row"}, el("b", null, money(s.monto)), el("button", {class: "link danger", type: "button", "aria-label": t("del"), onclick: () => { const ns = subs.filter(x => x.id !== s.id); write(d.id, {...strip(d), subs: ns, monto: leg && ns.length ? sum(ns, x => x.monto) : d.monto}); }}, "✕")))),
+      subs.length ? el("div", {class: "sub"}, t("subs_total", money(tot))) : null,
+      el("div", {class: "row"}, el("div", {style: "flex:1;min-width:120px"}, sn), el("div", {style: "width:120px"}, sa), el("button", {type: "button", onclick: addSub}, t("sub_add")))));
     det.open = openDet.has(d.id); det.ontoggle = () => det.open ? openDet.add(d.id) : openDet.delete(d.id);
     return el("article", {class: "item"},
       el("div", {class: "row between"}, el("span", {class: "name"}, d.nombre), el("span", {class: "amt"}, money(tot))),
@@ -728,6 +774,7 @@ function renderDebts() {
         done ? null : el("span", {class: "row"}, inp, el("button", {type: "button", onclick: abonar}, t("pay_btn")))),
       det,
       el("div", {class: "row"}, el("button", {class: "link", type: "button", onclick: () => editDebt(d)}, t("edit")),
+        el("button", {class: "link", type: "button", onclick: () => d.vence ? saveBlob("pago-" + d.nombre.replace(/[^\w-]+/g, "_") + ".ics", new Blob([icsFor(d)], {type: "text/calendar"})) : toast(t("need_due"))}, t("cal_btn")),
         d.abonos?.length ? el("button", {class: "link", type: "button", onclick: () => write(d.id, {...strip(d), abonos: d.abonos.slice(0, -1)})}, t("undo_pay")) : null, delBtn(d.id)));
   }));
   if (!list.length) $("dList").append(el("div", {class: "empty"}, all("d").length ? t("no_debts") : t("no_debts_all")));
@@ -741,19 +788,31 @@ function renderExpenses() {
   const [y, m, d] = ref.split("-").map(Number);
   $("gPer").textContent = gMode === "dia" ? d + " " + MES[lang][m - 1] + " " + y : gMode === "mes" ? MES[lang][m - 1] + " " + y : String(y);
   const list = all("g").filter(g => g.fecha.startsWith(prefix())).sort((a, b) => b.fecha.localeCompare(a.fecha));
-  const tot = sum(list, g => g.monto), pen = sum(list.filter(g => !g.pagado), g => g.monto);
+  const tot = sum(list, gt), pen = sum(list.filter(g => !g.pagado), gt);
   $("gTot").textContent = money(tot); $("gSum").textContent = t("exp_count", list.length, money(tot - pen), money(pen));
   $("gChart").replaceChildren(donut(list));
+  const {K, restore} = keeper("gList");
   $("gList").replaceChildren(...list.map(g => {
+    const subs = g.subs || [], tot = gt(g);
     const chk = el("input", {type: "checkbox"}); chk.checked = g.pagado; chk.onchange = () => write(g.id, {...strip(g), pagado: chk.checked});
+    const sn = K(g.id, "xn", {placeholder: t("x_name"), maxlength: 60}), sa = K(g.id, "xa", {placeholder: t("sub_amt"), inputmode: "decimal"});
+    const addSub = () => { const m = cents(sa.value), n = sn.value.trim(); if (!m || !n) return toast(t("t_name_amt")); sn.value = ""; sa.value = ""; write(g.id, {...strip(g), subs: [...subs, {id: uid("s"), nombre: n, monto: m}]}); };
+    const det = el("details", {class: "det"}, el("summary", null, t("x_sum") + (subs.length ? " (" + subs.length + ")" : "")), el("div", {class: "inner"},
+      subs.length ? el("div", {class: "subrow"}, el("span", null, t("main_exp")), el("b", null, money(g.monto))) : null,
+      ...subs.map(s => el("div", {class: "subrow"}, el("span", null, s.nombre), el("span", {class: "row"}, el("b", null, money(s.monto)), el("button", {class: "link danger", type: "button", "aria-label": t("del"), onclick: () => write(g.id, {...strip(g), subs: subs.filter(x => x.id !== s.id)})}, "✕")))),
+      subs.length ? el("div", {class: "sub"}, t("x_total", money(tot))) : null,
+      el("div", {class: "row"}, el("div", {style: "flex:1;min-width:120px"}, sn), el("div", {style: "width:120px"}, sa), el("button", {type: "button", onclick: addSub}, t("x_add")))));
+    det.open = openDet.has(g.id); det.ontoggle = () => det.open ? openDet.add(g.id) : openDet.delete(g.id);
     return el("article", {class: "item"},
-      el("div", {class: "row between"}, el("span", {class: "name"}, g.nombre), el("span", {class: "amt"}, money(g.monto))),
+      el("div", {class: "row between"}, el("span", {class: "name"}, g.nombre), el("span", {class: "amt"}, money(tot))),
       el("div", {class: "row between"}, el("span", {class: "row"}, el("span", {class: "sub"}, fdate(g.fecha) + " · " + t("cat_" + g.categoria)), g.fijo ? el("span", {class: "tag ok"}, t("fixed_tag")) : null), el("label", {class: "check"}, chk, t("paid_lbl"))),
+      det,
       el("div", {class: "row"}, el("button", {class: "link", type: "button", onclick: () => {
         editG = g.id; $("fgTitle").textContent = t("edit_exp"); $("gNom").value = g.nombre; $("gMon").value = (g.monto / 100).toFixed(2); $("gFec").value = g.fecha; $("gCat").value = g.categoria; $("gEst").value = g.pagado ? "1" : "0"; openForm("fg");
       }}, t("edit")), delBtn(g.id, () => { if (g.fijo && data[g.fijo]) { const f = data[g.fijo]; write(g.fijo, {...f, saltar: [...(f.saltar || []), g.fecha.slice(0, 7)]}); } })));
   }));
   if (!list.length) $("gList").append(el("div", {class: "empty"}, t("no_exp")));
+  restore();
 }
 $("fg").onsubmit = e => {
   e.preventDefault(); if (!ready) return;
@@ -841,7 +900,7 @@ function rows() {
     if (!inR(d.fecha) && !(d.abonos || []).some(a => inR(a.fecha))) return;
     out.push({fecha: d.fecha, nombre: d.nombre, tipo: d.tipo === "Personal" ? t("ty_debt_p") : t("ty_debt_s"), pago: lastPay(d) || "", monto: total(d), pagado: paidOf(d), estado: done ? t("s_cancel") : t("s_pending")});
   });
-  if (q === "todo" || q === "gas") all("g").forEach(g => { if (inR(g.fecha)) out.push({fecha: g.fecha, nombre: g.nombre, tipo: t("ty_exp", t("cat_" + g.categoria).toLowerCase()), pago: g.pagado ? g.fecha : "", monto: g.monto, pagado: g.pagado ? g.monto : 0, estado: g.pagado ? t("s_paid") : t("s_unpaid")}); });
+  if (q === "todo" || q === "gas") all("g").forEach(g => { if (inR(g.fecha)) out.push({fecha: g.fecha, nombre: g.nombre, tipo: t("ty_exp", t("cat_" + g.categoria).toLowerCase()), pago: g.pagado ? g.fecha : "", monto: gt(g), pagado: g.pagado ? gt(g) : 0, estado: g.pagado ? t("s_paid") : t("s_unpaid")}); });
   return out.filter(r => r.nombre.toLowerCase().includes(bus)).sort((a, b) => b.fecha.localeCompare(a.fecha));
 }
 const HK = ["h_date", "h_name", "h_type", "h_state", "h_last", "h_amount", "h_paid", "h_pend"];
@@ -917,7 +976,7 @@ $("lockFace").onclick = async () => {
   try {
     await navigator.credentials.get({publicKey: {challenge: crypto.getRandomValues(new Uint8Array(32)), rpId: location.hostname, allowCredentials: [{type: "public-key", id: unb64(lockCfg().cred), transports: ["internal"]}], userVerification: "required", timeout: 60000}});
     doUnlock();
-  } catch { $("lockErr").textContent = t("lock_face_fail"); $("lockErr").hidden = false; }
+  } catch (e) { $("lockErr").textContent = t("lock_face_fail") + " (" + (e && e.name || "error") + ")"; $("lockErr").hidden = false; }
 };
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) hiddenAt = Date.now();
@@ -927,27 +986,33 @@ $("stLock").onchange = () => { $("stPinBox").hidden = $("stLock").value === "non
 $("stLockSave").onclick = async () => {
   const mode = $("stLock").value;
   if (mode === "none") { try { localStorage.removeItem(LK); } catch {} return toast(t("sec_off")); }
-  const pin = $("stPin").value, L = lockCfg();
+  const pin = $("stPin").value;
   if (!/^\d{4}$/.test(pin)) return toast(t("sec_pin_bad"));
-  const salt = b64(crypto.getRandomValues(new Uint8Array(8))), nl = {mode, salt, pin: await sha(salt + pin)};
-  if (mode === "face") {
+  /* Face ID se pide primero y sin esperas previas: Safari exige que salga directo del toque */
+  let credP = null;
+  if (mode === "face" && window.PublicKeyCredential && navigator.credentials) {
     try {
-      const cred = await navigator.credentials.create({publicKey: {challenge: crypto.getRandomValues(new Uint8Array(32)), rp: {name: "Mis finanzas", id: location.hostname}, user: {id: crypto.getRandomValues(new Uint8Array(16)), name: userEmail || "usuario", displayName: C().nombre || "Usuario"},
+      credP = navigator.credentials.create({publicKey: {challenge: crypto.getRandomValues(new Uint8Array(32)), rp: {name: "Mis finanzas", id: location.hostname}, user: {id: crypto.getRandomValues(new Uint8Array(16)), name: userEmail || "usuario", displayName: C().nombre || "Usuario"},
         pubKeyCredParams: [{type: "public-key", alg: -7}, {type: "public-key", alg: -257}], authenticatorSelection: {authenticatorAttachment: "platform", userVerification: "required", residentKey: "discouraged"}, timeout: 60000, attestation: "none"}});
-      nl.cred = b64(cred.rawId);
-    } catch { nl.mode = "pin"; toast(t("sec_face_fail")); }
+    } catch (e) { credP = Promise.reject(e); }
+  }
+  const salt = b64(crypto.getRandomValues(new Uint8Array(8))), nl = {mode, salt, pin: await sha(salt + pin)};
+  let msg = t("sec_ok");
+  if (mode === "face") {
+    if (!credP) { nl.mode = "pin"; msg = t("face_unavail"); }
+    else { try { nl.cred = b64((await credP).rawId); } catch (e) { nl.mode = "pin"; msg = t("sec_face_fail") + " (" + (e && e.name || "error") + ")"; } }
   }
   try { localStorage.setItem(LK, JSON.stringify(nl)); } catch {}
-  $("stPin").value = ""; if (nl.mode === mode) toast(t("sec_ok")); unlocked = true;
+  $("stPin").value = ""; $("stLock").value = nl.mode; toast(msg); unlocked = true;
 };
 
 /* ---------- bienvenida y despedida ---------- */
 function welcome() {
   const nm = C().nombre; $("wlAsk").hidden = !!nm; $("wlName").value = "";
   $("wlHi").textContent = nm ? t("wl_hi", nm) : t("wl_hi_anon");
-  $("wlTip").textContent = T[lang].tips[tipIdx % T[lang].tips.length]; $("ovWelcome").hidden = false;
+  $("ovWelcome").hidden = false;
 }
-$("wlGo").onclick = () => { const n = $("wlName").value.trim(); if (!C().nombre && n) setCfg({nombre: n}); $("ovWelcome").hidden = true; render(); };
+$("wlGo").onclick = () => { const n = $("wlName").value.trim(); if (!C().nombre && n) setCfg({nombre: n}); $("ovWelcome").hidden = true; render(); setTimeout(tease, 700); };
 $("wlName").oninput = () => { const n = $("wlName").value.trim(); $("wlHi").textContent = n ? t("wl_hi", n) : t("wl_hi_anon"); };
 function logout() {
   const nm = C().nombre; $("byeMsg").textContent = nm ? t("bye", nm) : t("bye_anon"); $("ovSettings").hidden = true; $("aiPanel").hidden = true; $("ovBye").hidden = false;
@@ -956,7 +1021,7 @@ function logout() {
 
 /* ---------- configuración ---------- */
 function initStatic() {
-  $("stColors").replaceChildren(...SWATCH.map(c => el("button", {type: "button", "data-c": c, "aria-label": c || "default", style: "background:" + (c || "linear-gradient(135deg,#0b7a5c,#4fd6a6)"), onclick: () => setCfg({color: c || ""}) || applyCfg()})), el("input", {type: "color", id: "stColor", "aria-label": "color", value: "#0b7a5c"}));
+  $("stColors").replaceChildren(...SWATCH.map(c => el("button", {type: "button", "data-c": c, "aria-label": c || "default", style: "background:" + (c || "#2b59c3")})), el("input", {type: "color", id: "stColor", "aria-label": "color", value: "#2b59c3"}));
   $("stColor").oninput = () => { setCfg({color: $("stColor").value}); applyCfg(); };
   [["stTema", "tema"], ["stIdioma", "idioma"]].forEach(([id, k]) => $(id).onclick = e => { const b = e.target.closest("button"); if (!b) return; setCfg({[k]: b.dataset.v}); applyCfg(); render(); });
   $("stColors").onclick = e => { const b = e.target.closest("button[data-c]"); if (!b) return; setCfg({color: b.dataset.c}); applyCfg(); };
@@ -1026,11 +1091,14 @@ $("bkFile").onchange = async e => {
 /* ---------- asistente ---------- */
 let aiChat = null, aiBusy = false, aiModelIdx = 0;
 function bubble(cls, text) { const b = el("div", {class: "msg " + cls}); b.textContent = text; $("aiLog").append(b); $("aiLog").scrollTop = 1e9; return b; }
-$("aiFab").onclick = () => { $("aiPanel").hidden = false; if (!$("aiLog").children.length) bubble("a", t("ai_hello")); $("aiIn").focus(); };
+const helloTxt = () => C().nombre ? t("ai_hello", C().nombre) : t("ai_hello0");
+$("aiFab").onclick = () => { $("aiTease").hidden = true; $("aiPanel").hidden = false; if (!$("aiLog").children.length) $("aiLog").append(el("div", {class: "msg a"}, el("span", {class: "wave"}, "👋"), " " + helloTxt())); };
+function tease() { if (teased || $("app").hidden || !$("aiPanel").hidden) return; teased = true; const b = $("aiTease"); b.replaceChildren(el("span", {class: "wave"}, "👋"), " " + helloTxt()); b.hidden = false; setTimeout(() => b.hidden = true, 8000); }
+$("aiTease").onclick = () => $("aiFab").click();
 $("aiClose").onclick = () => $("aiPanel").hidden = true;
 function sysPrompt() {
   const ds = all("d"), tot = sum(ds, total), paid = sum(ds, paidOf);
-  let s = "Eres el asistente de ayuda de la app «Mis finanzas» (control de deudas, gastos, gastos fijos, metas de ahorro y reportes). Responde SOLO dudas sobre cómo usar la app y finanzas personales básicas (presupuesto, ahorro, manejo de deudas). Sé breve (máximo 6 líneas), claro y amable. No des asesoría legal, fiscal ni de inversiones; si te piden otra cosa, explica con cortesía que solo puedes ayudar con la app y finanzas personales. Responde en " + (lang === "en" ? "inglés" : "español") + ". Funciones de la app: botón + para agregar; deudas con abonos, subcuentas, datos de pago y recordatorio al calendario; las pagadas pasan a la lista Pagadas; gastos por día/mes/año con gráfico; gastos fijos mensuales; metas de ahorro; reportes en Excel y PDF; configuración con tema, color, idioma, PIN/Face ID y comentarios.";
+  let s = "Eres el asistente de ayuda de la app «Mis finanzas» (control de deudas, gastos, gastos fijos, metas de ahorro y reportes). Responde SOLO dudas sobre cómo usar la app y finanzas personales básicas (presupuesto, ahorro, manejo de deudas). Sé breve (máximo 6 líneas), claro y amable. No des asesoría legal, fiscal ni de inversiones; si te piden otra cosa, explica con cortesía que solo puedes ayudar con la app y finanzas personales. Responde en " + (lang === "en" ? "inglés" : "español") + ". Funciones de la app: botón + (abajo) para agregar; deudas con abonos, otras cuentas con la misma persona o servicio y recordatorio al calendario; las pagadas pasan a la lista Pagadas; gastos por día/mes/año con gráfico y otros gastos dentro de una misma cuenta; gastos fijos mensuales; metas de ahorro; reportes en Excel y PDF; configuración con tema, color, idioma, PIN/Face ID y comentarios.";
   if (C().aiCtx) s += " Datos del usuario (sin nombres): " + ds.length + " deudas, total " + (tot / 100).toFixed(2) + ", pagado " + (paid / 100).toFixed(2) + ", pendiente " + ((tot - paid) / 100).toFixed(2) + " " + cur() + ".";
   return s;
 }
@@ -1056,9 +1124,26 @@ $("aiForm").onsubmit = async e => {
   $("aiIn").value = ""; bubble("u", q); aiBusy = true; $("aiSend").disabled = true;
   const w = bubble("a", t("ai_wait"));
   try { w.textContent = (await askAI(q)).trim() || t("ai_nofind"); }
-  catch { w.textContent = t("ai_off") + "\n" + localAnswer(q); }
+  catch (e) { console.warn("AI error", e); w.textContent = t("ai_off") + "\n" + localAnswer(q); const info = String((e && (e.code ? e.code + ": " : "") + (e && e.message || e)) || "").slice(0, 170); w.append(el("div", {class: "diag"}, t("ai_diag") + ": " + info)); }
   aiBusy = false; $("aiSend").disabled = false; $("aiLog").scrollTop = 1e9;
 };
+
+/* ---------- actualizaciones ---------- */
+async function checkUpdate(manual) {
+  if (!CONFIG) return;
+  try {
+    const r = await fetch("version.json?t=" + Date.now(), {cache: "no-store"}), j = await r.json();
+    if (j && j.version && j.version !== VERSION) { $("updTxt").textContent = t("upd_new"); $("updBar").hidden = false; if (manual) toast(t("upd_new")); }
+    else if (manual) toast(t("upd_none"));
+  } catch { if (manual) toast(t("upd_fail")); }
+}
+$("stUpd").onclick = () => checkUpdate(true);
+$("updGo").onclick = async () => {
+  try { if (window.caches) for (const k of await caches.keys()) await caches.delete(k); } catch {}
+  location.replace(location.pathname + "?v=" + Date.now());
+};
+if (location.search.startsWith("?v=")) { try { history.replaceState(null, "", location.pathname); } catch {} }
+document.addEventListener("visibilitychange", () => { if (!document.hidden && loggedIn) checkUpdate(false); });
 
 /* ---------- arranque ---------- */
 init();
