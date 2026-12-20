@@ -6,13 +6,13 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icono-512.png"><link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-title" content="Mis finanzas"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#f4f5f7">
-<link rel="stylesheet" href="[https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap)">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <style>
 :root{--bg:#f4f5f7;--card:#ffffff;--field:#f7f8fa;--ink:#18212d;--muted:#66717f;--line:#e2e5ea;--jade:#2b59c3;--on:#fff;--coral:#b4412f;--coral-soft:#f7e9e6;--jade-soft:color-mix(in srgb,var(--jade) 10%,var(--card));
 --display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]){--bg:#0f1319;--card:#171c24;--field:#1c222c;--ink:#e7ebf1;--muted:#8f9bac;--line:#272f3b;--jade:#7ea3f2;--on:#0f1319;--coral:#f0907c;--coral-soft:#33211f;color-scheme:dark}}
 html[data-theme="dark"]{--bg:#0f1319;--card:#171c24;--field:#1c222c;--ink:#e7ebf1;--muted:#8f9bac;--line:#272f3b;--jade:#7ea3f2;--on:#0f1319;--coral:#f0907c;--coral-soft:#33211f;color-scheme:dark}
-{box-sizing:border-box}
+*{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--body)}
 [hidden]{display:none!important}
@@ -70,7 +70,7 @@ label input,label select,label textarea{color:var(--ink);font-size:1rem}
 .stamp{font:600 .8rem var(--body);color:var(--jade);border:1px solid var(--jade);border-radius:99px;padding:2px 11px;display:inline-block}
 @keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-10deg)}50%{transform:rotate(8deg)}}
 .wave{display:inline-block;transform-origin:70% 70%;animation:wave 2s ease-in-out 1}
-@media (prefers-reduced-motion:reduce){{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .check{flex-direction:row;align-items:center;gap:8px;color:var(--ink);font-size:.95rem;cursor:pointer}
 .empty{border:1px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--muted)}
 .note{background:var(--coral-soft);border-radius:10px;padding:10px 14px;font-size:.9rem}
@@ -143,217 +143,248 @@ footer.pie img{width:28px;height:28px;border-radius:7px}
 .sw input[type=color]{width:48px!important;flex:none}
 </style></head>
 <body>
+
 <form id="login" class="wrap narrow" hidden>
-<img class="lg" src="icono-512.png" alt="" width="96" height="96">
-<h1 data-t="app_name"></h1>
-<p class="sub" data-t="login_intro"></p>
-<label><span data-t="email"></span><input id="correo" name="username" type="email" autocomplete="username" autocapitalize="none" required></label>
-<label><span data-t="pass"></span><input id="clave" name="password" type="password" autocomplete="current-password" minlength="6" required></label>
-<label class="check"><input type="checkbox" id="keep" checked><span data-t="keep_login"></span></label>
-<button class="pri" data-t="enter"></button>
-<button type="button" id="crear" data-t="create_acc"></button>
-<button type="button" class="link" id="olvide" data-t="forgot"></button>
-<div class="note" id="lmsg" role="alert" hidden></div>
-<footer class="pie"><img src="icono-512.png" alt=""><div>© 2026 Lenin Vasquez</div><small class="sub" data-t="rights"></small></footer>
+  <img class="lg" src="icono-512.png" alt="" width="96" height="96">
+  <h1 data-t="app_name"></h1>
+  <p class="sub" data-t="login_intro"></p>
+  <label><span data-t="email"></span><input id="correo" name="username" type="email" autocomplete="username" autocapitalize="none" required></label>
+  <label><span data-t="pass"></span><input id="clave" name="password" type="password" autocomplete="current-password" minlength="6" required></label>
+  <label class="check"><input type="checkbox" id="keep" checked><span data-t="keep_login"></span></label>
+  <button class="pri" data-t="enter"></button>
+  <button type="button" id="crear" data-t="create_acc"></button>
+  <button type="button" class="link" id="olvide" data-t="forgot"></button>
+  <div class="note" id="lmsg" role="alert" hidden></div>
+  <footer class="pie"><img src="icono-512.png" alt=""><div>© 2026 Lenin Vasquez</div><small class="sub" data-t="rights"></small></footer>
 </form>
+
 <div id="app" class="wrap" hidden>
-<header class="top">
-<div class="who"><div class="avatar sm" id="hdAvatar"></div><h1 id="titulo"></h1></div>
-<button class="iconbtn" id="gear" data-ta="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
-</header>
-<div class="sub" id="sesion" hidden></div>
-<div class="note upd" id="updBar" hidden><span id="updTxt"></span> <button class="pri" id="updGo" data-t="upd_go"></button></div>
-<div class="note" id="warn" hidden></div>
-<div class="note" id="demo" hidden><span data-t="demo_note"></span> <button id="exitdemo" data-t="exit_demo"></button></div>
-<div class="hero" id="heroBox">
-<small data-t="hero_pending"></small>
-<div class="big" id="pend">—</div>
-<div class="track" role="progressbar" id="prog" aria-valuemin="0" aria-valuemax="100"><div class="fill" id="fill"></div></div>
-<div id="msg"></div>
-<div class="stats">
-<div><small data-t="st_debts"></small><b id="sN">—</b></div>
-<div><small data-t="st_total"></small><b id="sT">—</b></div>
-<div><small data-t="st_paid"></small><b id="sP">—</b></div>
-<div><small data-t="st_left"></small><b id="sQ">—</b></div>
+  <header class="top">
+    <div class="who"><div class="avatar sm" id="hdAvatar"></div><h1 id="titulo"></h1></div>
+    <button class="iconbtn" id="gear" data-ta="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </header>
+  <div class="sub" id="sesion" hidden></div>
+  <div class="note upd" id="updBar" hidden><span id="updTxt"></span> <button class="pri" id="updGo" data-t="upd_go"></button></div>
+  <div class="note" id="warn" hidden></div>
+  <div class="note" id="demo" hidden><span data-t="demo_note"></span> <button id="exitdemo" data-t="exit_demo"></button></div>
+
+  <div class="hero" id="heroBox">
+    <small data-t="hero_pending"></small>
+    <div class="big" id="pend">—</div>
+    <div class="track" role="progressbar" id="prog" aria-valuemin="0" aria-valuemax="100"><div class="fill" id="fill"></div></div>
+    <div id="msg"></div>
+    <div class="stats">
+      <div><small data-t="st_debts"></small><b id="sN">—</b></div>
+      <div><small data-t="st_total"></small><b id="sT">—</b></div>
+      <div><small data-t="st_paid"></small><b id="sP">—</b></div>
+      <div><small data-t="st_left"></small><b id="sQ">—</b></div>
+    </div>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="home" aria-selected="true" data-t="tab_home"></button>
+    <button role="tab" data-tab="deudas" aria-selected="false" data-t="tab_debts"></button>
+    <button role="tab" data-tab="gastos" aria-selected="false" data-t="tab_exp"></button>
+    <button role="tab" data-tab="ahorro" aria-selected="false" data-t="tab_save"></button>
+    <button role="tab" data-tab="reporte" aria-selected="false" data-t="tab_rep"></button>
+  </nav>
+
+  <section class="tab" id="home">
+    <div id="alertBox"></div>
+    <div class="card" style="display:flex;flex-direction:column;gap:12px"><h2 data-t="home_chart"></h2><div id="homeChart"></div></div>
+    <div id="goalsHome"></div>
+  </section>
+
+  <section class="tab" id="deudas" hidden>
+    <form id="fd" class="card" autocomplete="off" hidden>
+      <h2 id="fdTitle" style="margin-bottom:10px"></h2>
+      <div class="grid">
+        <label><span data-t="f_type"></span><select id="dTipo"><option value="Personal" data-t="tipo_Personal"></option><option value="Servicio" data-t="tipo_Servicio"></option></select></label>
+        <label><span data-t="f_who"></span><input id="dNom" required maxlength="80"></label>
+        <label><span data-t="f_amount"></span><input id="dMon" inputmode="decimal" placeholder="0.00"></label>
+        <label><span data-t="f_date_debt"></span><input id="dFec" type="date" required></label>
+        <label><span data-t="f_due"></span><input id="dVen" type="date"></label>
+        <label><span data-t="f_note"></span><input id="dNota" maxlength="120"></label>
+      </div>
+      <p class="sub" id="dSubNote" hidden data-t="has_subs"></p>
+      <div class="row" style="margin-top:12px"><button class="pri" id="dSave" data-t="save_debt"></button><button type="button" id="dCancel" data-t="cancel"></button></div>
+    </form>
+    <div class="seg" id="dSeg"><button data-s="pend" aria-pressed="true"></button><button data-s="ok" aria-pressed="false"></button></div>
+    <div class="row chips" id="dFil">
+      <button data-f="todas" aria-pressed="true" data-t="f_all"></button><button data-f="Personal" aria-pressed="false" data-t="f_personal"></button><button data-f="Servicio" aria-pressed="false" data-t="f_service"></button>
+    </div>
+    <section class="tab" id="dList"></section>
+  </section>
+
+  <section class="tab" id="gastos" hidden>
+    <div class="seg" id="gSubSeg"><button data-g="g" aria-pressed="true" data-t="sub_exp"></button><button data-g="f" aria-pressed="false" data-t="sub_fixed"></button></div>
+    <div id="gBlock" class="tab" style="display:flex;flex-direction:column;gap:14px">
+      <form id="fg" class="card" autocomplete="off" hidden>
+        <h2 id="fgTitle" style="margin-bottom:10px"></h2>
+        <div class="grid">
+          <label><span data-t="f_desc"></span><input id="gNom" required maxlength="80"></label>
+          <label><span data-t="f_amount"></span><input id="gMon" inputmode="decimal" placeholder="0.00"></label>
+          <label><span data-t="f_date"></span><input id="gFec" type="date" required></label>
+          <label><span data-t="f_cat"></span><select id="gCat"></select></label>
+          <label class="wide"><span data-t="f_state"></span><select id="gEst"><option value="1" data-t="st_paid_opt"></option><option value="0" data-t="st_unpaid_opt"></option></select></label>
+        </div>
+        <div class="row" style="margin-top:12px"><button class="pri" id="gSave" data-t="save_exp"></button><button type="button" id="gCancel" data-t="cancel"></button></div>
+      </form>
+      <div class="card" style="display:flex;flex-direction:column;gap:12px">
+        <div class="row chips" id="gMode"><button data-m="dia" aria-pressed="false" data-t="m_day"></button><button data-m="mes" aria-pressed="true" data-t="m_month"></button><button data-m="anio" aria-pressed="false" data-t="m_year"></button></div>
+        <div class="row between"><button id="gPrev" data-ta="prev">‹</button><h2 id="gPer"></h2><button id="gNext" data-ta="next">›</button></div>
+        <div class="row between"><span class="sub" id="gSum"></span><span class="amt" id="gTot"></span></div>
+        <div id="gChart"></div>
+      </div>
+      <section class="tab" id="gList"></section>
+    </div>
+    <div id="fBlock" class="tab" style="display:flex;flex-direction:column;gap:14px" hidden>
+      <form id="ff" class="card" autocomplete="off" hidden>
+        <h2 style="margin-bottom:6px" data-t="fixed_new"></h2>
+        <p class="sub" style="margin:0 0 10px" data-t="fixed_help"></p>
+        <div class="grid">
+          <label><span data-t="f_desc"></span><input id="fNom" required maxlength="80"></label>
+          <label><span data-t="f_amount"></span><input id="fMon" inputmode="decimal" placeholder="0.00"></label>
+          <label><span data-t="f_day"></span><input id="fDia" type="number" min="1" max="28" value="1" required></label>
+          <label><span data-t="f_cat"></span><select id="fCat"></select></label>
+        </div>
+        <div class="row" style="margin-top:12px"><button class="pri" data-t="save_fixed"></button><button type="button" id="fCancel" data-t="cancel"></button></div>
+      </form>
+      <section class="tab" id="fList"></section>
+    </div>
+  </section>
+
+  <section class="tab" id="ahorro" hidden>
+    <form id="fm" class="card" autocomplete="off" hidden>
+      <h2 style="margin-bottom:10px" data-t="goal_new"></h2>
+      <div class="grid">
+        <label><span data-t="goal_name"></span><input id="mNom" required maxlength="60"></label>
+        <label><span data-t="goal_target"></span><input id="mObj" inputmode="decimal" placeholder="0.00"></label>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="pri" data-t="goal_save"></button><button type="button" id="mCancel" data-t="cancel"></button></div>
+    </form>
+    <section class="tab" id="mList"></section>
+  </section>
+
+  <section class="tab" id="reporte" hidden>
+    <form id="fr" class="card">
+      <h2 style="margin-bottom:10px" data-t="rep_ask"></h2>
+      <div class="grid">
+        <label><span data-t="rep_what"></span><select id="rQue"><option value="todo" data-t="rq_all"></option><option value="pend" data-t="rq_pend"></option><option value="ok" data-t="rq_ok"></option><option value="deu" data-t="rq_debts"></option><option value="gas" data-t="rq_exp"></option></select></label>
+        <label><span data-t="rep_search"></span><input id="rBus"></label>
+        <label><span data-t="rep_from"></span><input id="rDe" type="date"></label>
+        <label><span data-t="rep_to"></span><input id="rHa" type="date"></label>
+      </div>
+      <div class="row chips" style="margin-top:10px"><button type="button" data-r="mes" data-t="rep_month"></button><button type="button" data-r="anio" data-t="rep_year"></button><button type="button" data-r="todo" data-t="rep_alldates"></button></div>
+      <button class="pri" style="margin-top:12px" data-t="rep_make"></button>
+    </form>
+    <div id="rOut"></div>
+  </section>
+
+  <footer class="pie"><img src="icono-512.png" alt=""><div>© 2026 Lenin Vasquez</div><small class="sub" data-t="rights"></small></footer>
 </div>
-</div>
-<nav class="tabs" role="tablist">
-<button role="tab" data-tab="home" aria-selected="true" data-t="tab_home"></button>
-<button role="tab" data-tab="deudas" aria-selected="false" data-t="tab_debts"></button>
-<button role="tab" data-tab="gastos" aria-selected="false" data-t="tab_exp"></button>
-<button role="tab" data-tab="ahorro" aria-selected="false" data-t="tab_save"></button>
-<button role="tab" data-tab="reporte" aria-selected="false" data-t="tab_rep"></button>
-</nav>
-<section class="tab" id="home">
-<div id="alertBox"></div>
-<div class="card" style="display:flex;flex-direction:column;gap:12px"><h2 data-t="home_chart"></h2><div id="homeChart"></div></div>
-<div id="goalsHome"></div>
-</section>
-<section class="tab" id="deudas" hidden>
-<form id="fd" class="card" autocomplete="off" hidden>
-<h2 id="fdTitle" style="margin-bottom:10px"></h2>
-<div class="grid">
-<label><span data-t="f_type"></span><select id="dTipo"><option value="Personal" data-t="tipo_Personal"></option><option value="Servicio" data-t="tipo_Servicio"></option></select></label>
-<label><span data-t="f_who"></span><input id="dNom" required maxlength="80"></label>
-<label><span data-t="f_amount"></span><input id="dMon" inputmode="decimal" placeholder="0.00"></label>
-<label><span data-t="f_date_debt"></span><input id="dFec" type="date" required></label>
-<label><span data-t="f_due"></span><input id="dVen" type="date"></label>
-<label><span data-t="f_note"></span><input id="dNota" maxlength="120"></label>
-</div>
-<p class="sub" id="dSubNote" hidden data-t="has_subs"></p>
-<div class="row" style="margin-top:12px"><button class="pri" id="dSave" data-t="save_debt"></button><button type="button" id="dCancel" data-t="cancel"></button></div>
-</form>
-<div class="seg" id="dSeg"><button data-s="pend" aria-pressed="true"></button><button data-s="ok" aria-pressed="false"></button></div>
-<div class="row chips" id="dFil">
-<button data-f="todas" aria-pressed="true" data-t="f_all"></button><button data-f="Personal" aria-pressed="false" data-t="f_personal"></button><button data-f="Servicio" aria-pressed="false" data-t="f_service"></button>
-</div>
-<section class="tab" id="dList"></section>
-</section>
-<section class="tab" id="gastos" hidden>
-<div class="seg" id="gSubSeg"><button data-g="g" aria-pressed="true" data-t="sub_exp"></button><button data-g="f" aria-pressed="false" data-t="sub_fixed"></button></div>
-<div id="gBlock" class="tab" style="display:flex;flex-direction:column;gap:14px">
-<form id="fg" class="card" autocomplete="off" hidden>
-<h2 id="fgTitle" style="margin-bottom:10px"></h2>
-<div class="grid">
-<label><span data-t="f_desc"></span><input id="gNom" required maxlength="80"></label>
-<label><span data-t="f_amount"></span><input id="gMon" inputmode="decimal" placeholder="0.00"></label>
-<label><span data-t="f_date"></span><input id="gFec" type="date" required></label>
-<label><span data-t="f_cat"></span><select id="gCat"></select></label>
-<label class="wide"><span data-t="f_state"></span><select id="gEst"><option value="1" data-t="st_paid_opt"></option><option value="0" data-t="st_unpaid_opt"></option></select></label>
-</div>
-<div class="row" style="margin-top:12px"><button class="pri" id="gSave" data-t="save_exp"></button><button type="button" id="gCancel" data-t="cancel"></button></div>
-</form>
-<div class="card" style="display:flex;flex-direction:column;gap:12px">
-<div class="row chips" id="gMode"><button data-m="dia" aria-pressed="false" data-t="m_day"></button><button data-m="mes" aria-pressed="true" data-t="m_month"></button><button data-m="anio" aria-pressed="false" data-t="m_year"></button></div>
-<div class="row between"><button id="gPrev" data-ta="prev">‹</button><h2 id="gPer"></h2><button id="gNext" data-ta="next">›</button></div>
-<div class="row between"><span class="sub" id="gSum"></span><span class="amt" id="gTot"></span></div>
-<div id="gChart"></div>
-</div>
-<section class="tab" id="gList"></section>
-</div>
-<div id="fBlock" class="tab" style="display:flex;flex-direction:column;gap:14px" hidden>
-<form id="ff" class="card" autocomplete="off" hidden>
-<h2 style="margin-bottom:6px" data-t="fixed_new"></h2>
-<p class="sub" style="margin:0 0 10px" data-t="fixed_help"></p>
-<div class="grid">
-<label><span data-t="f_desc"></span><input id="fNom" required maxlength="80"></label>
-<label><span data-t="f_amount"></span><input id="fMon" inputmode="decimal" placeholder="0.00"></label>
-<label><span data-t="f_day"></span><input id="fDia" type="number" min="1" max="28" value="1" required></label>
-<label><span data-t="f_cat"></span><select id="fCat"></select></label>
-</div>
-<div class="row" style="margin-top:12px"><button class="pri" data-t="save_fixed"></button><button type="button" id="fCancel" data-t="cancel"></button></div>
-</form>
-<section class="tab" id="fList"></section>
-</div>
-</section>
-<section class="tab" id="ahorro" hidden>
-<form id="fm" class="card" autocomplete="off" hidden>
-<h2 style="margin-bottom:10px" data-t="goal_new"></h2>
-<div class="grid">
-<label><span data-t="goal_name"></span><input id="mNom" required maxlength="60"></label>
-<label><span data-t="goal_target"></span><input id="mObj" inputmode="decimal" placeholder="0.00"></label>
-</div>
-<div class="row" style="margin-top:12px"><button class="pri" data-t="goal_save"></button><button type="button" id="mCancel" data-t="cancel"></button></div>
-</form>
-<section class="tab" id="mList"></section>
-</section>
-<section class="tab" id="reporte" hidden>
-<form id="fr" class="card">
-<h2 style="margin-bottom:10px" data-t="rep_ask"></h2>
-<div class="grid">
-<label><span data-t="rep_what"></span><select id="rQue"><option value="todo" data-t="rq_all"></option><option value="pend" data-t="rq_pend"></option><option value="ok" data-t="rq_ok"></option><option value="deu" data-t="rq_debts"></option><option value="gas" data-t="rq_exp"></option></select></label>
-<label><span data-t="rep_search"></span><input id="rBus"></label>
-<label><span data-t="rep_from"></span><input id="rDe" type="date"></label>
-<label><span data-t="rep_to"></span><input id="rHa" type="date"></label>
-</div>
-<div class="row chips" style="margin-top:10px"><button type="button" data-r="mes" data-t="rep_month"></button><button type="button" data-r="anio" data-t="rep_year"></button><button type="button" data-r="todo" data-t="rep_alldates"></button></div>
-<button class="pri" style="margin-top:12px" data-t="rep_make"></button>
-</form>
-<div id="rOut"></div>
-</section>
-<footer class="pie"><img src="icono-512.png" alt=""><div>© 2026 Lenin Vasquez</div><small class="sub" data-t="rights"></small></footer>
-</div>
+
 <!-- Candado -->
 <div class="ov center" id="ovLock" hidden><div class="in">
-<img class="logo" src="icono-512.png" alt="">
-<h2 data-t="lock_title"></h2>
-<button class="pri" id="lockFace" data-t="lock_face" hidden></button>
-<label style="width:100%"><span data-t="lock_pin"></span><input id="lockPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" style="text-align:center;font-size:1.4rem;letter-spacing:.4em"></label>
-<div class="note" id="lockErr" role="alert" hidden></div>
+  <img class="logo" src="icono-512.png" alt="">
+  <h2 data-t="lock_title"></h2>
+  <button class="pri" id="lockFace" data-t="lock_face" hidden></button>
+  <label style="width:100%"><span data-t="lock_pin"></span><input id="lockPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" style="text-align:center;font-size:1.4rem;letter-spacing:.4em"></label>
+  <div class="note" id="lockErr" role="alert" hidden></div>
 </div></div>
+
 <!-- Bienvenida -->
 <div class="ov center" id="ovWelcome" hidden><div class="in">
-<img class="logo" src="icono-512.png" alt="">
-<h1 id="wlHi"></h1>
-<div id="wlAsk" style="width:100%;display:flex;flex-direction:column;gap:8px"><label><span data-t="wl_ask"></span><input id="wlName" maxlength="30"></label></div>
-<button class="pri" id="wlGo" style="font-size:1.1rem;padding:12px 28px" data-t="wl_go"></button>
+  <img class="logo" src="icono-512.png" alt="">
+  <h1 id="wlHi"></h1>
+  <div id="wlAsk" style="width:100%;display:flex;flex-direction:column;gap:8px"><label><span data-t="wl_ask"></span><input id="wlName" maxlength="30"></label></div>
+  <button class="pri" id="wlGo" style="font-size:1.1rem;padding:12px 28px" data-t="wl_go"></button>
 </div></div>
+
 <!-- Despedida -->
 <div class="ov center" id="ovBye" hidden><div class="in">
-<img class="logo" src="icono-512.png" alt="">
-<h1 id="byeMsg"></h1><p class="sub" data-t="bye_sub"></p>
+  <img class="logo" src="icono-512.png" alt="">
+  <h1 id="byeMsg"></h1><p class="sub" data-t="bye_sub"></p>
 </div></div>
+
 <!-- Configuración -->
 <div class="ov" id="ovSettings" hidden><div class="in">
-<div class="row between"><h1 data-t="set_title"></h1><button id="stClose" data-t="close"></button></div>
-<button id="stHome" class="navrow"><span data-t="set_home"></span><span aria-hidden="true">›</span></button>
-<section class="sg"><h3 class="sgt" data-t="set_profile"></h3>
-<div class="card list">
-<div class="prof"><div class="avatar big" id="stAvatar"></div>
-<div class="stack"><label class="btn"><input type="file" id="stFoto" accept="image/*" style="display:none"><span data-t="set_photo"></span></label><button id="stQuitar" class="link danger" data-t="set_photo_rm"></button></div></div>
-<label class="line"><span data-t="set_name"></span><input id="stNombre" maxlength="30"></label>
-<label class="line"><span data-t="set_cur"></span><select id="stMoneda"><option value="L">L (lempira)</option><option value="$">$ (dólar)</option><option value="Q">Q (quetzal)</option><option value="€">€ (euro)</option></select></label>
-</div>
-</section>
-<section class="sg"><h3 class="sgt" data-t="set_look"></h3>
-<div class="card list">
-<div class="line col"><span data-t="set_theme"></span><div class="seg" id="stTema"><button data-v="light" aria-pressed="false" data-t="th_light"></button><button data-v="dark" aria-pressed="false" data-t="th_dark"></button><button data-v="system" aria-pressed="true" data-t="th_auto"></button></div></div>
-<div class="line col"><span data-t="set_color"></span><div class="sw" id="stColors"></div></div>
-<div class="line col"><span data-t="set_lang"></span><div class="seg" id="stIdioma"><button data-v="es" aria-pressed="true">Español</button><button data-v="en" aria-pressed="false">English</button></div></div>
-</div>
-</section>
-<section class="sg"><h3 class="sgt" data-t="set_sec"></h3>
-<div class="card list">
-<div class="line col"><span data-t="sec_help"></span></div>
-<label class="line"><span data-t="sec_mode"></span><select id="stLock"><option value="none" data-t="sec_none"></option><option value="face" data-t="sec_face"></option><option value="pin" data-t="sec_pin"></option></select></label>
-<label class="line" id="stPinBox"><span data-t="sec_pin_new"></span><input id="stPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label>
-<div class="line"><button class="pri" id="stLockSave" data-t="sec_save"></button></div>
-</div>
-</section>
-<section class="sg"><h3 class="sgt" data-t="set_ai"></h3>
-<div class="card list">
-<label class="line cb check"><input type="checkbox" id="stAiCtx"><span data-t="ai_ctx"></span></label>
-<div class="line col"><span data-t="ai_note"></span></div>
-</div>
-</section>
-<section class="sg"><h3 class="sgt" data-t="set_fb"></h3>
-<div class="card list">
-<div class="line col"><textarea id="stFbText" rows="3" maxlength="600" data-tp="fb_ph"></textarea><div><button class="pri" id="stFbSend" data-t="fb_send"></button></div></div>
-<div class="line col" id="stFbList" style="padding-top:0"></div>
-</div>
-</section>
-<section class="sg"><h3 class="sgt" data-t="set_info"></h3>
-<div class="card list">
-<div class="line col"><span id="stInfo"></span></div>
-<div class="line"><span id="stVer"></span><button id="stUpd" data-t="upd_check"></button></div>
-<div class="line col"><div class="row"><button id="bkOut" data-t="bk_out"></button><button id="bkIn" data-t="bk_in"></button><button id="demoBtn" data-t="see_demo"></button><input type="file" id="bkFile" accept=".json,application/json" hidden></div></div>
-</div>
-</section>
-<button id="stLogout" class="navrow" style="color:var(--coral);justify-content:center;font-weight:600"><span data-t="logout"></span></button>
+  <div class="row between"><h1 data-t="set_title"></h1><button id="stClose" data-t="close"></button></div>
+  <button id="stHome" class="navrow"><span data-t="set_home"></span><span aria-hidden="true">›</span></button>
+
+  <section class="sg"><h3 class="sgt" data-t="set_profile"></h3>
+    <div class="card list">
+      <div class="prof"><div class="avatar big" id="stAvatar"></div>
+        <div class="stack"><label class="btn"><input type="file" id="stFoto" accept="image/*" style="display:none"><span data-t="set_photo"></span></label><button id="stQuitar" class="link danger" data-t="set_photo_rm"></button></div></div>
+      <label class="line"><span data-t="set_name"></span><input id="stNombre" maxlength="30"></label>
+      <label class="line"><span data-t="set_cur"></span><select id="stMoneda"><option value="L">L (lempira)</option><option value="$">$ (dólar)</option><option value="Q">Q (quetzal)</option><option value="€">€ (euro)</option></select></label>
+    </div>
+  </section>
+
+  <section class="sg"><h3 class="sgt" data-t="set_look"></h3>
+    <div class="card list">
+      <div class="line col"><span data-t="set_theme"></span><div class="seg" id="stTema"><button data-v="light" aria-pressed="false" data-t="th_light"></button><button data-v="dark" aria-pressed="false" data-t="th_dark"></button><button data-v="system" aria-pressed="true" data-t="th_auto"></button></div></div>
+      <div class="line col"><span data-t="set_color"></span><div class="sw" id="stColors"></div></div>
+      <div class="line col"><span data-t="set_lang"></span><div class="seg" id="stIdioma"><button data-v="es" aria-pressed="true">Español</button><button data-v="en" aria-pressed="false">English</button></div></div>
+    </div>
+  </section>
+
+  <section class="sg"><h3 class="sgt" data-t="set_sec"></h3>
+    <div class="card list">
+      <div class="line col"><span data-t="sec_help"></span></div>
+      <label class="line"><span data-t="sec_mode"></span><select id="stLock"><option value="none" data-t="sec_none"></option><option value="face" data-t="sec_face"></option><option value="pin" data-t="sec_pin"></option></select></label>
+      <label class="line" id="stPinBox"><span data-t="sec_pin_new"></span><input id="stPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+      <div class="line"><button class="pri" id="stLockSave" data-t="sec_save"></button></div>
+    </div>
+  </section>
+
+  <section class="sg"><h3 class="sgt" data-t="set_ai"></h3>
+    <div class="card list">
+      <label class="line cb check"><input type="checkbox" id="stAiCtx"><span data-t="ai_ctx"></span></label>
+      <div class="line col"><span data-t="ai_note"></span></div>
+    </div>
+  </section>
+
+  <section class="sg"><h3 class="sgt" data-t="set_fb"></h3>
+    <div class="card list">
+      <div class="line col"><textarea id="stFbText" rows="3" maxlength="600" data-tp="fb_ph"></textarea><div><button class="pri" id="stFbSend" data-t="fb_send"></button></div></div>
+      <div class="line col" id="stFbList" style="padding-top:0"></div>
+    </div>
+  </section>
+
+  <section class="sg"><h3 class="sgt" data-t="set_info"></h3>
+    <div class="card list">
+      <div class="line col"><span id="stInfo"></span></div>
+      <div class="line"><span id="stVer"></span><button id="stUpd" data-t="upd_check"></button></div>
+      <div class="line col"><div class="row"><button id="bkOut" data-t="bk_out"></button><button id="bkIn" data-t="bk_in"></button><button id="demoBtn" data-t="see_demo"></button><input type="file" id="bkFile" accept=".json,application/json" hidden></div></div>
+    </div>
+  </section>
+
+  <button id="stLogout" class="navrow" style="color:var(--coral);justify-content:center;font-weight:600"><span data-t="logout"></span></button>
 </div></div>
+
 <!-- Asistente -->
 <button class="fab plus" id="plus" aria-expanded="false" data-ta="add" hidden><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
 <button class="fab" id="aiFab" hidden><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.5 7.2L3 21l1.8-5.5A8 8 0 1 1 21 12z"/></svg><span data-t="ai_btn"></span></button>
 <button class="tease" id="aiTease" hidden></button>
 <div class="chat" id="aiPanel" hidden role="dialog" aria-label="Asistente">
-<header><h3 data-t="ai_title"></h3><button id="aiClose" data-t="close"></button></header>
-<div class="log" id="aiLog" aria-live="polite"></div>
-<form id="aiForm"><input id="aiIn" maxlength="500" autocomplete="off" data-tp="ai_ph"><button class="pri" id="aiSend" data-t="send"></button></form>
+  <header><h3 data-t="ai_title"></h3><button id="aiClose" data-t="close"></button></header>
+  <div class="log" id="aiLog" aria-live="polite"></div>
+  <form id="aiForm"><input id="aiIn" maxlength="500" autocomplete="off" data-tp="ai_ph"><button class="pri" id="aiSend" data-t="send"></button></form>
 </div>
 <div id="toast" role="status" hidden></div>
+
 <script>
 (() => {
 "use strict";
+window.addEventListener("error", e => {
+  const b = document.body;
+  if (!b) return;
+  b.innerHTML = "<pre style='padding:16px;white-space:pre-wrap;font-family:monospace'>" + (e.message || "Error") + " (línea " + (e.lineno || 0) + ")</pre>";
+});
+window.addEventListener("unhandledrejection", e => {
+  console.warn("Promise rejection:", e.reason);
+});
 const $ = id => document.getElementById(id);
 const CONFIG = {apiKey: "AIzaSyAnx5nB7obhyIFGuV6bozTnqUqXRVw5--M", authDomain: "mis-finanzas-dcfd4.firebaseapp.com", projectId: "mis-finanzas-dcfd4", storageBucket: "mis-finanzas-dcfd4.firebasestorage.app", messagingSenderId: "1063117188487", appId: "1:1063117188487:web:7d69b58ee7c1ade71b7722"};
 const VERSION = "3.3";
@@ -365,6 +396,7 @@ const CATS = ["Comida","Vivienda","Transporte","Servicios","Salud","Educación",
 const COLORS = ["#3d5f9c","#6b8fc7","#9db8dd","#5f7388","#98a6b6","#b39b72","#7c9b8b","#a28b9d","#c3c9d2"];
 const SWATCH = ["", "#0f766e", "#6d28d9", "#be185d", "#b45309", "#334155"];
 const MES = {es:["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"], en:["January","February","March","April","May","June","July","August","September","October","November","December"]};
+
 /* ---------- textos ---------- */
 const T = {
 es: {
@@ -441,41 +473,43 @@ faq:[[["debt","deuda"],"Tap the + button below (on the Debts tab), enter who you
 }};
 let lang = "es";
 const t = (k, ...a) => { let s = (T[lang] && T[lang][k]); if (s === undefined) { s = T.es[k]; if (s === undefined) { (window.__missing = window.__missing || []).push(k); return k; } } return typeof s === "string" ? a.reduce((x, v, i) => x.replace("{" + i + "}", v), s) : s; };
+
 /* ---------- utilidades ---------- */
 const pad = n => String(n).padStart(2, "0");
 const iso = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
 const today = () => iso(new Date());
 const fdate = s => s ? s.split("-").reverse().join("/") : "—";
-const okDate = s => typeof s === "string" && /^\d{4}-\d{2}-\d{2}/.test(s);
+const okDate = s => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s);
 const uid = p => p + "_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const sum = (a, f) => a.reduce((s, x) => s + f(x), 0);
 const C = () => data.cfg || {};
 const cur = () => C().cur || "L";
 const money = c => cur() + " " + (c / 100).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
 function cents(s) {
-s = String(s).replace(/[^\d.,-]/g, "");
-const c = s.lastIndexOf(","), p = s.lastIndexOf(".");
-if (c > p && (p >= 0 || /,\d{1,2}/.test(s))) s = s.replace(/./g, "").replace(",", ".");
-else s = s.replace(/,/g, "");
-const n = Math.round(Number(s) * 100);
-return Number.isFinite(n) && n > 0 && n < 1e13 ? n : 0;
+  s = String(s).replace(/[^\d.,-]/g, "");
+  const c = s.lastIndexOf(","), p = s.lastIndexOf(".");
+  if (c > p && (p >= 0 || /,\d{1,2}$/.test(s))) s = s.replace(/\./g, "").replace(",", ".");
+  else s = s.replace(/,/g, "");
+  const n = Math.round(Number(s) * 100);
+  return Number.isFinite(n) && n > 0 && n < 1e13 ? n : 0;
 }
 function el(tag, attrs, ...kids) {
-const e = document.createElement(tag);
-for (const k in attrs || {}) {
-if (k.startsWith("on")) e[k] = attrs[k];
-else if (attrs[k] !== false && attrs[k] != null) e.setAttribute(k, attrs[k] === true ? "" : attrs[k]);
-}
-e.append(...kids.filter(k => k != null && k !== false));
-return e;
+  const e = document.createElement(tag);
+  for (const k in attrs || {}) {
+    if (k.startsWith("on")) e[k] = attrs[k];
+    else if (attrs[k] !== false && attrs[k] != null) e.setAttribute(k, attrs[k] === true ? "" : attrs[k]);
+  }
+  e.append(...kids.filter(k => k != null && k !== false));
+  return e;
 }
 let tt;
 function toast(m) { $("toast").textContent = m; $("toast").hidden = false; clearTimeout(tt); tt = setTimeout(() => $("toast").hidden = true, 3500); }
 function saveBlob(name, blob) {
-const a = el("a", {href: URL.createObjectURL(blob), download: name});
-document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  const a = el("a", {href: URL.createObjectURL(blob), download: name});
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
 const loadScript = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => no(new Error("load " + src)); document.head.append(s); });
+
 /* ---------- estado ---------- */
 let data = {}, real = null, demo = false, ready = false, col = null, stop = null, fbApp = null, userEmail = "", authApi = null;
 let loggedIn = false, teased = false;
@@ -483,102 +517,106 @@ let tab = "home", dSeg = "pend", dFil = "todas", gSub = "g", gMode = "mes", ref 
 let editD = null, editG = null, reportOn = false, started = false, unlocked = false, hiddenAt = 0;
 const openDet = new Set();
 const greeting = nm => { const h = new Date().getHours(), k = h >= 5 && h < 12 ? "am" : h >= 12 && h < 19 ? "pm" : "nt"; return nm ? t("greet_" + k, nm) : t("greet_" + k + "0"); };
+
 /* ---------- apariencia e idioma ---------- */
 function applyStatic() {
-document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
-document.querySelectorAll("[data-tp]").forEach(e => e.placeholder = t(e.dataset.tp));
-document.querySelectorAll("[data-ta]").forEach(e => e.setAttribute("aria-label", t(e.dataset.ta)));
-["gCat", "fCat"].forEach(id => { const s = $(id), v = s.value; s.replaceChildren(...CATS.map(c => el("option", {value: c}, t("cat_" + c)))); if (v) s.value = v; });
-$("stInfo").textContent = t("info_txt"); $("stVer").textContent = t("upd_ver", VERSION);
-$("fdTitle").textContent = editD ? t("edit_debt") : t("add_debt");
-("fgTitle").textContent = editG ? t("edit_exp") : t("add_exp");
-document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
+  document.querySelectorAll("[data-tp]").forEach(e => e.placeholder = t(e.dataset.tp));
+  document.querySelectorAll("[data-ta]").forEach(e => e.setAttribute("aria-label", t(e.dataset.ta)));
+  ["gCat", "fCat"].forEach(id => { const s = $(id), v = s.value; s.replaceChildren(...CATS.map(c => el("option", {value: c}, t("cat_" + c)))); if (v) s.value = v; });
+  $("stInfo").textContent = t("info_txt"); $("stVer").textContent = t("upd_ver", VERSION);
+  $("fdTitle").textContent = editD ? t("edit_debt") : t("add_debt");
+  $("fgTitle").textContent = editG ? t("edit_exp") : t("add_exp");
+  document.documentElement.lang = lang;
 }
 function setAccent(c) {
-const s = document.documentElement.style;
-if (!/^#[0-9a-f]{6}/i.test(c || "")) { ["--jade", "--mint", "--on"].forEach(p => s.removeProperty(p)); return; }
-s.setProperty("--jade", c); s.setProperty("--mint", "color-mix(in srgb," + c + " 70%,#fff)");
-const [r, g, b] = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
-s.setProperty("--on", (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? "#10151f" : "#fff");
+  const s = document.documentElement.style;
+  if (!/^#[0-9a-f]{6}$/i.test(c || "")) { ["--jade", "--mint", "--on"].forEach(p => s.removeProperty(p)); return; }
+  s.setProperty("--jade", c); s.setProperty("--mint", "color-mix(in srgb," + c + " 70%,#fff)");
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+  s.setProperty("--on", (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? "#10151f" : "#fff");
 }
 function setTheme(th) { if (th === "light" || th === "dark") document.documentElement.dataset.theme = th; else delete document.documentElement.dataset.theme; }
 function applyCfg() {
-const c = C();
-lang = c.idioma === "en" ? "en" : "es";
-setTheme(c.tema); setAccent(c.color);
-try { localStorage.setItem("mf-ui", JSON.stringify({lang, tema: c.tema || "", color: c.color || ""})); } catch {}
-applyStatic(); syncSettings();
+  const c = C();
+  lang = c.idioma === "en" ? "en" : "es";
+  setTheme(c.tema); setAccent(c.color);
+  try { localStorage.setItem("mf-ui", JSON.stringify({lang, tema: c.tema || "", color: c.color || ""})); } catch {}
+  applyStatic(); syncSettings();
 }
 function earlyUi() {
-try { const u = JSON.parse(localStorage.getItem("mf-ui")); if (u) { lang = u.lang === "en" ? "en" : "es"; setTheme(u.tema); setAccent(u.color); } } catch {}
-applyStatic();
+  try { const u = JSON.parse(localStorage.getItem("mf-ui")); if (u) { lang = u.lang === "en" ? "en" : "es"; setTheme(u.tema); setAccent(u.color); } } catch {}
+  applyStatic();
 }
+
 /* ---------- guardado ---------- */
 function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify({data})); return true; } catch { return false; } }
 function write(id, val) {
-if (val) data[id] = val; else delete data[id];
-render();
-if (demo) return;
-if (col) {
-const d = col.doc(id);
-(val ? d.set(JSON.parse(JSON.stringify(val))) : d.delete()).catch(() => toast("No se pudo guardar el último cambio. / Could not save the last change."));
-} else if (!saveLocal()) toast("This browser does not allow saving.");
+  if (val) data[id] = val; else delete data[id];
+  render();
+  if (demo) return;
+  if (col) {
+    const d = col.doc(id);
+    (val ? d.set(JSON.parse(JSON.stringify(val))) : d.delete()).catch(() => toast("No se pudo guardar el último cambio. / Could not save the last change."));
+  } else if (!saveLocal()) toast("This browser does not allow saving.");
 }
 const setCfg = patch => write("cfg", {...C(), kind: "cfg", ...patch});
 function warn(m) { $("warn").textContent = m; $("warn").hidden = !m; }
 function fabs() { $("plus").hidden = !loggedIn || tab === "reporte"; $("aiFab").hidden = !loggedIn; if (!loggedIn) $("aiTease").hidden = true; }
 function show(logged) { loggedIn = logged; $("app").hidden = !logged; $("login").hidden = logged; if (!logged) { $("aiPanel").hidden = true; $("ovSettings").hidden = true; } fabs(); }
 function lmsg(m) { $("lmsg").textContent = m; $("lmsg").hidden = !m; }
+
 async function init() {
-earlyUi(); initStatic(); render();
-if (!CONFIG) { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) data = s.data || {}; } catch {} $("sesion").textContent = t("local_note"); show(true); ready = true; afterReady(); return; }
-show(false);
-try {
-const [A, U, F] = await Promise.all(["app", "auth", "firestore"].map(m => import(FB + m + ".js")));
-fbApp = A.initializeApp(CONFIG); const auth = U.initializeAuth ? U.initializeAuth(fbApp, {persistence: [U.indexedDBLocalPersistence, U.browserLocalPersistence]}) : U.getAuth(fbApp), db = F.getFirestore(fbApp); authApi = {U, auth};
-const errs = {"auth/invalid-credential": "Correo o contraseña incorrectos. / Wrong email or password.", "auth/email-already-in-use": "Ese correo ya tiene cuenta. / That email already has an account.", "auth/weak-password": "La contraseña necesita al menos 6 caracteres. / At least 6 characters.", "auth/invalid-email": "Revisa el correo. / Check the email.", "auth/network-request-failed": "No hay conexión a internet. / No internet connection.", "auth/too-many-requests": "Demasiados intentos. Espera unos minutos. / Too many attempts. Wait a few minutes."};
-const run = p => { lmsg(""); p.catch(e => lmsg(errs[e.code] || "Error (" + e.code + ")")); };
-const persist = async () => { try { if (U.setPersistence) await U.setPersistence(auth, $("keep").checked ? U.browserLocalPersistence : U.browserSessionPersistence); } catch {} };
-$("login").onsubmit = async e => { e.preventDefault(); await persist(); run(U.signInWithEmailAndPassword(auth, $("correo").value, $("clave").value)); };
-("crear").onclick = async () => { if (("login").reportValidity()) { await persist(); run(U.createUserWithEmailAndPassword(auth, $("correo").value, $("clave").value)); } };
-("olvide").onclick = () => { if (!("correo").value) return lmsg("Escribe tu correo arriba. / Type your email above."); run(U.sendPasswordResetEmail(auth, $("correo").value).then(() => lmsg("Si ese correo tiene cuenta, recibirás un enlace. / If that email has an account, you will get a link."))); };
-U.onAuthStateChanged(auth, user => {
-stop?.(); stop = null; col = null; data = {}; real = null; demo = false; ready = false; started = false; reportOn = false; userEmail = "";
-["rOut", "dList", "gList", "fList", "mList"].forEach(i => $(i).replaceChildren());
-$("login").reset(); resetD(); resetG(); $("ovWelcome").hidden = true; $("ovBye").hidden = true;
-show(!!user);
-if (!user) { unlocked = false; $("ovLock").hidden = true; applyStatic(); return; }
-userEmail = user.email || "";
-if (lockCfg().mode && !unlocked) showLock();
-const ruta = ["usuarios", user.uid, "datos"];
-col = {doc: id => ({set: v => F.setDoc(F.doc(db, ...ruta, id), v), delete: () => F.deleteDoc(F.doc(db, ...ruta, id))})};
-$("sesion").textContent = t("loading"); render();
-stop = F.onSnapshot(F.collection(db, ...ruta), {includeMetadataChanges: true}, snap => {
-if (!ready && snap.metadata.fromCache && !snap.docs.length) return;
-const next = {}; snap.docs.forEach(d => next[d.id] = d.data());
-if (demo) real = {data: next}; else data = next;
-const first = !ready; ready = true; warn("");
-$("sesion").textContent = t("sess", userEmail) + (snap.metadata.hasPendingWrites ? t("saving") : t("saved"));
-if (first) afterReady(); else render();
-}, () => warn("No se pudieron cargar tus datos. / Could not load your data."));
-});
-} catch { show(false); lmsg("No se pudo conectar. Revisa tu internet. / Could not connect."); }
+  earlyUi(); initStatic(); render();
+  if (!CONFIG) { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) data = s.data || {}; } catch {} $("sesion").textContent = t("local_note"); show(true); ready = true; afterReady(); return; }
+  show(false);
+  try {
+    const [A, U, F] = await Promise.all(["app", "auth", "firestore"].map(m => import(FB + m + ".js")));
+    fbApp = A.initializeApp(CONFIG); const auth = U.initializeAuth ? U.initializeAuth(fbApp, {persistence: [U.indexedDBLocalPersistence, U.browserLocalPersistence]}) : U.getAuth(fbApp), db = F.getFirestore(fbApp); authApi = {U, auth};
+    const errs = {"auth/invalid-credential": "Correo o contraseña incorrectos. / Wrong email or password.", "auth/email-already-in-use": "Ese correo ya tiene cuenta. / That email already has an account.", "auth/weak-password": "La contraseña necesita al menos 6 caracteres. / At least 6 characters.", "auth/invalid-email": "Revisa el correo. / Check the email.", "auth/network-request-failed": "No hay conexión a internet. / No internet connection.", "auth/too-many-requests": "Demasiados intentos. Espera unos minutos. / Too many attempts. Wait a few minutes."};
+    const run = p => { lmsg(""); p.catch(e => lmsg(errs[e.code] || "Error (" + e.code + ")")); };
+    const persist = async () => { try { if (U.setPersistence) await U.setPersistence(auth, $("keep").checked ? U.browserLocalPersistence : U.browserSessionPersistence); } catch {} };
+    $("login").onsubmit = async e => { e.preventDefault(); await persist(); run(U.signInWithEmailAndPassword(auth, $("correo").value, $("clave").value)); };
+    $("crear").onclick = async () => { if ($("login").reportValidity()) { await persist(); run(U.createUserWithEmailAndPassword(auth, $("correo").value, $("clave").value)); } };
+    $("olvide").onclick = () => { if (!$("correo").value) return lmsg("Escribe tu correo arriba. / Type your email above."); run(U.sendPasswordResetEmail(auth, $("correo").value).then(() => lmsg("Si ese correo tiene cuenta, recibirás un enlace. / If that email has an account, you will get a link."))); };
+    U.onAuthStateChanged(auth, user => {
+      stop?.(); stop = null; col = null; data = {}; real = null; demo = false; ready = false; started = false; reportOn = false; userEmail = "";
+      ["rOut", "dList", "gList", "fList", "mList"].forEach(i => $(i).replaceChildren());
+      $("login").reset(); resetD(); resetG(); $("ovWelcome").hidden = true; $("ovBye").hidden = true;
+      show(!!user);
+      if (!user) { unlocked = false; $("ovLock").hidden = true; applyStatic(); return; }
+      userEmail = user.email || "";
+      if (lockCfg().mode && !unlocked) showLock();
+      const ruta = ["usuarios", user.uid, "datos"];
+      col = {doc: id => ({set: v => F.setDoc(F.doc(db, ...ruta, id), v), delete: () => F.deleteDoc(F.doc(db, ...ruta, id))})};
+      $("sesion").textContent = t("loading"); render();
+      stop = F.onSnapshot(F.collection(db, ...ruta), {includeMetadataChanges: true}, snap => {
+        if (!ready && snap.metadata.fromCache && !snap.docs.length) return;
+        const next = {}; snap.docs.forEach(d => next[d.id] = d.data());
+        if (demo) real = {data: next}; else data = next;
+        const first = !ready; ready = true; warn("");
+        $("sesion").textContent = t("sess", userEmail) + (snap.metadata.hasPendingWrites ? t("saving") : t("saved"));
+        if (first) afterReady(); else render();
+      }, () => warn("No se pudieron cargar tus datos. / Could not load your data."));
+    });
+  } catch { show(false); lmsg("No se pudo conectar. Revisa tu internet. / Could not connect."); }
 }
 function afterReady() {
-if (started) return; started = true;
-applyCfg(); genFixed(); render(); checkUpdate(false);
-if (!lockCfg().mode || unlocked) welcome(); else $("ovWelcome").dataset.wait = "1";
+  if (started) return; started = true;
+  applyCfg(); genFixed(); render(); checkUpdate(false);
+  if (!lockCfg().mode || unlocked) welcome(); else $("ovWelcome").dataset.wait = "1";
 }
+
 /* ---------- cálculos ---------- */
 const subsum = d => sum(d.subs || [], s => s.monto);
 const legacy = d => !!(d.subs && d.subs.length) && d.sv !== 2;
 const total = d => legacy(d) ? subsum(d) : d.monto + subsum(d);
 const gt = g => g.monto + subsum(g);
 function keeper(box) {
-const keep = {}, act = document.activeElement?.dataset?.keep;
-document.querySelectorAll("#" + box + " [data-keep]").forEach(i => keep[i.dataset.keep] = i.value);
-const K = (id, f, attrs) => { const i = el("input", {...attrs, "data-keep": id + ":" + f}); if (keep[id + ":" + f] !== undefined) i.value = keep[id + ":" + f]; return i; };
-return {K, restore: () => { if (act) document.querySelector("#" + box + ' [data-keep="' + act + '"]')?.focus(); }};
+  const keep = {}, act = document.activeElement?.dataset?.keep;
+  document.querySelectorAll("#" + box + " [data-keep]").forEach(i => keep[i.dataset.keep] = i.value);
+  const K = (id, f, attrs) => { const i = el("input", {...attrs, "data-keep": id + ":" + f}); if (keep[id + ":" + f] !== undefined) i.value = keep[id + ":" + f]; return i; };
+  return {K, restore: () => { if (act) document.querySelector("#" + box + ' [data-keep="' + act + '"]')?.focus(); }};
 }
 const paidOf = d => Math.min(total(d), (d.abonos || []).reduce((s, a) => s + a.monto, 0));
 const isPaid = d => total(d) > 0 && paidOf(d) >= total(d);
@@ -586,335 +624,345 @@ const lastPay = d => (d.abonos || []).map(a => a.fecha).sort().pop();
 const all = k => Object.entries(data).filter(([, v]) => v && v.kind === k).map(([id, v]) => ({...v, id}));
 const strip = ({id, ...v}) => v;
 const daysTo = s => Math.round((new Date(s + "T00:00:00") - new Date(today() + "T00:00:00")) / 864e5);
+
 /* ---------- render general ---------- */
 function render() {
-const nm = C().nombre, foto = C().foto;
-$("titulo").textContent = greeting(nm);
-$("hdAvatar").replaceChildren(foto ? el("img", {src: foto, alt: ""}) : (nm ? document.createTextNode(nm.charAt(0).toUpperCase()) : el("img", {src: "icono-512.png", alt: ""})));
-$("demo").hidden = !demo;
-$("heroBox").hidden = !(tab === "home" || tab === "deudas");
-fabs();
-if (!ready) return;
-renderHero();
-if (tab === "home") renderHome();
-if (tab === "deudas") renderDebts();
-if (tab === "gastos") { renderExpenses(); renderFixed(); }
-if (tab === "ahorro") renderGoals();
-if (tab === "reporte" && reportOn) renderReport();
+  const nm = C().nombre, foto = C().foto;
+  $("titulo").textContent = greeting(nm);
+  $("hdAvatar").replaceChildren(foto ? el("img", {src: foto, alt: ""}) : (nm ? document.createTextNode(nm.charAt(0).toUpperCase()) : el("img", {src: "icono-512.png", alt: ""})));
+  $("demo").hidden = !demo;
+  $("heroBox").hidden = !(tab === "home" || tab === "deudas");
+  fabs();
+  if (!ready) return;
+  renderHero();
+  if (tab === "home") renderHome();
+  if (tab === "deudas") renderDebts();
+  if (tab === "gastos") { renderExpenses(); renderFixed(); }
+  if (tab === "ahorro") renderGoals();
+  if (tab === "reporte" && reportOn) renderReport();
 }
 function renderHero() {
-const ds = all("d"), tot = sum(ds, total), paid = sum(ds, paidOf), pct = tot ? Math.floor(paid / tot * 100) : 0;
-$("pend").textContent = money(tot - paid);
-$("fill").style.width = pct + "%"; $("prog").setAttribute("aria-valuenow", pct);
-$("msg").textContent = !ds.length ? t("hero_none") : pct === 100 ? t("hero_done") : t("hero_pct", pct) + (pct >= 50 ? t("hero_half") : "");
-$("sN").textContent = ds.length + " (" + ds.filter(d => !isPaid(d)).length + " " + t("active") + ")";
-$("sT").textContent = money(tot); $("sP").textContent = money(paid); $("sQ").textContent = money(tot - paid);
+  const ds = all("d"), tot = sum(ds, total), paid = sum(ds, paidOf), pct = tot ? Math.floor(paid / tot * 100) : 0;
+  $("pend").textContent = money(tot - paid);
+  $("fill").style.width = pct + "%"; $("prog").setAttribute("aria-valuenow", pct);
+  $("msg").textContent = !ds.length ? t("hero_none") : pct === 100 ? t("hero_done") : t("hero_pct", pct) + (pct >= 50 ? t("hero_half") : "");
+  $("sN").textContent = ds.length + " (" + ds.filter(d => !isPaid(d)).length + " " + t("active") + ")";
+  $("sT").textContent = money(tot); $("sP").textContent = money(paid); $("sQ").textContent = money(tot - paid);
 }
 function setTab(n) {
-tab = n;
-document.querySelectorAll("[data-tab]").forEach(b => { b.setAttribute("aria-selected", b.dataset.tab === n); $(b.dataset.tab).hidden = b.dataset.tab !== n; });
-hideForms(); render(); window.scrollTo(0, 0);
+  tab = n;
+  document.querySelectorAll("[data-tab]").forEach(b => { b.setAttribute("aria-selected", b.dataset.tab === n); $(b.dataset.tab).hidden = b.dataset.tab !== n; });
+  hideForms(); render(); window.scrollTo(0, 0);
 }
 const FORMS = ["fd", "fg", "ff", "fm"];
 function hideForms() { FORMS.forEach(f => $(f).hidden = true); $("plus").setAttribute("aria-expanded", "false"); }
 function currentForm() { return tab === "deudas" ? "fd" : tab === "gastos" ? (gSub === "g" ? "fg" : "ff") : tab === "ahorro" ? "fm" : null; }
 function openForm(id) {
-hideForms(); const f = $(id); f.hidden = false; $("plus").setAttribute("aria-expanded", "true");
-f.scrollIntoView({behavior: "smooth", block: "start"}); setTimeout(() => f.querySelector("input:not([type=hidden])")?.focus({preventScroll: true}), 300);
+  hideForms(); const f = $(id); f.hidden = false; $("plus").setAttribute("aria-expanded", "true");
+  f.scrollIntoView({behavior: "smooth", block: "start"}); setTimeout(() => f.querySelector("input:not([type=hidden])")?.focus({preventScroll: true}), 300);
 }
-("plus").onclick = () => {
-if (tab === "home") { setTab("deudas"); return openForm("fd"); }
-const id = currentForm(); if (!id) return;
-if ((id).hidden) { if (id === "fd" && !editD) resetD(); if (id === "fg" && !editG) resetG(); openForm(id); } else hideForms();
+$("plus").onclick = () => {
+  if (tab === "home") { setTab("deudas"); return openForm("fd"); }
+  const id = currentForm(); if (!id) return;
+  if ($(id).hidden) { if (id === "fd" && !editD) resetD(); if (id === "fg" && !editG) resetG(); openForm(id); } else hideForms();
 };
 document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => setTab(b.dataset.tab));
+
 /* ---------- inicio ---------- */
 function renderHome() {
-const due = all("d").filter(d => !isPaid(d) && d.vence).map(d => ({d, n: daysTo(d.vence)})).filter(x => x.n <= 7).sort((a, b) => a.n - b.n);
-$("alertBox").replaceChildren(due.length ? el("div", {class: "alert"}, el("h3", null, t("alert_title")), ...due.map(({d, n}) => el("div", {class: "subrow"}, el("span", null, d.nombre + " · " + money(total(d) - paidOf(d))), el("span", {class: "tag"}, n < 0 ? t("alert_late", -n) : n === 0 ? t("alert_today") : t("alert_soon", n))))) : el("div", {class: "sub"}, t("alert_none")));
-const ym = today().slice(0, 7);
-$("homeChart").replaceChildren(donut(all("g").filter(g => g.fecha.startsWith(ym))));
-const gs = all("m");
-$("goalsHome").replaceChildren(...(gs.length ? [el("div", {class: "card", style: "display:flex;flex-direction:column;gap:10px"}, el("h2", null, t("goals_home")), ...gs.slice(0, 3).map(goalBar))] : []));
+  const due = all("d").filter(d => !isPaid(d) && d.vence).map(d => ({d, n: daysTo(d.vence)})).filter(x => x.n <= 7).sort((a, b) => a.n - b.n);
+  $("alertBox").replaceChildren(due.length ? el("div", {class: "alert"}, el("h3", null, t("alert_title")), ...due.map(({d, n}) => el("div", {class: "subrow"}, el("span", null, d.nombre + " · " + money(total(d) - paidOf(d))), el("span", {class: "tag"}, n < 0 ? t("alert_late", -n) : n === 0 ? t("alert_today") : t("alert_soon", n))))) : el("div", {class: "sub"}, t("alert_none")));
+  const ym = today().slice(0, 7);
+  $("homeChart").replaceChildren(donut(all("g").filter(g => g.fecha.startsWith(ym))));
+  const gs = all("m");
+  $("goalsHome").replaceChildren(...(gs.length ? [el("div", {class: "card", style: "display:flex;flex-direction:column;gap:10px"}, el("h2", null, t("goals_home")), ...gs.slice(0, 3).map(goalBar))] : []));
 }
+
 function donut(list) {
-const by = {}; list.forEach(g => by[g.categoria] = (by[g.categoria] || 0) + gt(g));
-const ent = Object.entries(by).sort((a, b) => b[1] - a[1]), tot = sum(ent, e => e[1]);
-if (!tot) return el("div", {class: "empty"}, t("no_exp"));
-const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
-svg.setAttribute("viewBox", "0 0 42 42"); svg.setAttribute("class", "donut"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", t("home_chart"));
-let off = 25; const ul = el("ul", {class: "legend"});
-ent.forEach(([k, v]) => {
-const pct = v / tot * 100, color = COLORS[CATS.indexOf(k) >= 0 ? CATS.indexOf(k) : 8];
-const c = document.createElementNS(NS, "circle");
-[["cx", 21], ["cy", 21], ["r", 15.9155], ["fill", "none"], ["stroke", color], ["stroke-width", 6], ["stroke-dasharray", pct + " " + (100 - pct)], ["stroke-dashoffset", off]].forEach(([a, b]) => c.setAttribute(a, b));
-svg.append(c); off -= pct;
-ul.append(el("li", null, el("i", {style: "background:" + color}), el("span", null, t("cat_" + k)), el("span", {class: "sub"}, Math.round(pct) + " %"), el("b", null, money(v))));
-});
-const tx = (y, cls, s) => { const x = document.createElementNS(NS, "text"); x.setAttribute("x", 21); x.setAttribute("y", y); if (cls) x.setAttribute("class", cls); x.textContent = s; return x; };
-svg.append(tx(21.5, "", money(tot).replace(/.00$/, "")), tx(26, "s", t("total_lbl")));
-return el("div", {class: "donutbox"}, svg, ul);
+  const by = {}; list.forEach(g => by[g.categoria] = (by[g.categoria] || 0) + gt(g));
+  const ent = Object.entries(by).sort((a, b) => b[1] - a[1]), tot = sum(ent, e => e[1]);
+  if (!tot) return el("div", {class: "empty"}, t("no_exp"));
+  const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", "0 0 42 42"); svg.setAttribute("class", "donut"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", t("home_chart"));
+  let off = 25; const ul = el("ul", {class: "legend"});
+  ent.forEach(([k, v]) => {
+    const pct = v / tot * 100, color = COLORS[CATS.indexOf(k) >= 0 ? CATS.indexOf(k) : 8];
+    const c = document.createElementNS(NS, "circle");
+    [["cx", 21], ["cy", 21], ["r", 15.9155], ["fill", "none"], ["stroke", color], ["stroke-width", 6], ["stroke-dasharray", pct + " " + (100 - pct)], ["stroke-dashoffset", off]].forEach(([a, b]) => c.setAttribute(a, b));
+    svg.append(c); off -= pct;
+    ul.append(el("li", null, el("i", {style: "background:" + color}), el("span", null, t("cat_" + k)), el("span", {class: "sub"}, Math.round(pct) + " %"), el("b", null, money(v))));
+  });
+  const tx = (y, cls, s) => { const x = document.createElementNS(NS, "text"); x.setAttribute("x", 21); x.setAttribute("y", y); if (cls) x.setAttribute("class", cls); x.textContent = s; return x; };
+  svg.append(tx(21.5, "", money(tot).replace(/\.00$/, "")), tx(26, "s", t("total_lbl")));
+  return el("div", {class: "donutbox"}, svg, ul);
 }
+
 /* ---------- deudas ---------- */
 function delBtn(id, after) {
-let armed = false;
-return el("button", {class: "link danger", type: "button", onclick: e => {
-if (!armed) { armed = true; e.target.textContent = t("del_confirm"); setTimeout(() => { armed = false; e.target.textContent = t("del"); }, 4000); return; }
-if (after) after(); write(id, null);
-}}, t("del"));
+  let armed = false;
+  return el("button", {class: "link danger", type: "button", onclick: e => {
+    if (!armed) { armed = true; e.target.textContent = t("del_confirm"); setTimeout(() => { armed = false; e.target.textContent = t("del"); }, 4000); return; }
+    if (after) after(); write(id, null);
+  }}, t("del"));
 }
 function resetD() { editD = null; $("fd").reset(); $("dFec").value = today(); $("fdTitle").textContent = t("add_debt"); $("dMon").disabled = false; $("dSubNote").hidden = true; }
 function resetG() { editG = null; $("fg").reset(); $("gFec").value = today(); $("fgTitle").textContent = t("add_exp"); }
 function editDebt(d) {
-editD = d.id; $("fdTitle").textContent = t("edit_debt");
-$("dTipo").value = d.tipo; $("dNom").value = d.nombre; $("dMon").value = ((legacy(d) ? total(d) : d.monto) / 100).toFixed(2);
-const hs = legacy(d); $("dMon").disabled = hs; $("dSubNote").hidden = !hs;
-$("dFec").value = d.fecha; $("dVen").value = d.vence || ""; $("dNota").value = d.nota || "";
-openForm("fd");
+  editD = d.id; $("fdTitle").textContent = t("edit_debt");
+  $("dTipo").value = d.tipo; $("dNom").value = d.nombre; $("dMon").value = ((legacy(d) ? total(d) : d.monto) / 100).toFixed(2);
+  const hs = legacy(d); $("dMon").disabled = hs; $("dSubNote").hidden = !hs;
+  $("dFec").value = d.fecha; $("dVen").value = d.vence || ""; $("dNota").value = d.nota || "";
+  openForm("fd");
 }
-("fd").onsubmit = e => {
-e.preventDefault(); if (!ready) return;
-const old = editD ? data[editD] : null, hs = old && legacy(old);
-const monto = hs ? old.monto : cents(("dMon").value), nombre = $("dNom").value.trim();
-if (!monto || !nombre) return toast(t("t_name_amt"));
-if (old && !hs && monto + subsum(old) < paidOf(old)) return toast(t("t_min", money(paidOf(old))));
-const id = editD || uid("d");
-write(id, {...(old || {}), kind: "d", tipo: $("dTipo").value, nombre, monto, fecha: $("dFec").value, vence: $("dVen").value, nota: $("dNota").value.trim(), abonos: old?.abonos || []});
-resetD(); hideForms(); toast(t("debt_saved"));
+$("fd").onsubmit = e => {
+  e.preventDefault(); if (!ready) return;
+  const old = editD ? data[editD] : null, hs = old && legacy(old);
+  const monto = hs ? old.monto : cents($("dMon").value), nombre = $("dNom").value.trim();
+  if (!monto || !nombre) return toast(t("t_name_amt"));
+  if (old && !hs && monto + subsum(old) < paidOf(old)) return toast(t("t_min", money(paidOf(old))));
+  const id = editD || uid("d");
+  write(id, {...(old || {}), kind: "d", tipo: $("dTipo").value, nombre, monto, fecha: $("dFec").value, vence: $("dVen").value, nota: $("dNota").value.trim(), abonos: old?.abonos || []});
+  resetD(); hideForms(); toast(t("debt_saved"));
 };
 $("dCancel").onclick = () => { resetD(); hideForms(); };
 function chips(box, attr, fn) {
-$(box).onclick = e => { const b = e.target.closest("button"); if (!b) return; $(box).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); fn(b.dataset[attr]); };
+  $(box).onclick = e => { const b = e.target.closest("button"); if (!b) return; $(box).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); fn(b.dataset[attr]); };
 }
 chips("dFil", "f", v => { dFil = v; renderDebts(); });
 chips("dSeg", "s", v => { dSeg = v; renderDebts(); });
 chips("gMode", "m", v => { gMode = v; renderExpenses(); });
 chips("gSubSeg", "g", v => { gSub = v; hideForms(); $("gBlock").hidden = v !== "g"; $("fBlock").hidden = v !== "f"; render(); });
+
 function icsFor(d) {
-const e = s => String(s).replace(/[\;,]/g, m => "\" + m).replace(/\n/g, "\n");
-const day = d.vence.replace(/-/g, ""), stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
-return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Mis finanzas//ES", "BEGIN:VEVENT", "UID:" + d.id + "@mis-finanzas", "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + day,
-"SUMMARY:" + e("Pagar: " + d.nombre + " (" + money(total(d) - paidOf(d)) + ")"), "DESCRIPTION:" + e("Mis finanzas"),
-"BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:" + e("Mañana vence: " + d.nombre), "END:VALARM",
-"BEGIN:VALARM", "TRIGGER:PT9H", "ACTION:DISPLAY", "DESCRIPTION:" + e("Hoy vence: " + d.nombre), "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const e = s => String(s).replace(/[\\;,]/g, m => "\\" + m).replace(/\n/g, "\\n");
+  const day = d.vence.replace(/-/g, ""), stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Mis finanzas//ES", "BEGIN:VEVENT", "UID:" + d.id + "@mis-finanzas", "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + day,
+    "SUMMARY:" + e("Pagar: " + d.nombre + " (" + money(total(d) - paidOf(d)) + ")"), "DESCRIPTION:" + e("Mis finanzas"),
+    "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:" + e("Mañana vence: " + d.nombre), "END:VALARM",
+    "BEGIN:VALARM", "TRIGGER:PT9H", "ACTION:DISPLAY", "DESCRIPTION:" + e("Hoy vence: " + d.nombre), "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
 }
 function renderDebts() {
-if (!ready) return;
-const base = all("d").filter(d => dFil === "todas" || d.tipo === dFil);
-const pend = base.filter(d => !isPaid(d)), okL = base.filter(isPaid);
-const [b1, b2] = $("dSeg").children;
-b1.textContent = t("seg_pend", pend.length, money(sum(pend, d => total(d) - paidOf(d))));
-b2.textContent = t("seg_ok", okL.length, money(sum(okL, total)));
-const list = (dSeg === "pend" ? pend : okL).sort((a, b) => dSeg === "pend" ? (a.vence || "9999").localeCompare(b.vence || "9999") || b.fecha.localeCompare(a.fecha) : (lastPay(b) || "").localeCompare(lastPay(a) || ""));
-const {K, restore} = keeper("dList");
-$("dList").replaceChildren(...list.map(d => {
-const tot = total(d), paid = paidOf(d), done = isPaid(d), left = tot - paid, late = !done && d.vence && d.vence < today();
-const inp = K(d.id, "abono", {inputmode: "decimal", placeholder: t("pay_ph"), "aria-label": t("pay_ph") + " " + d.nombre, style: "width:130px"});
-const abonar = () => {
-const m = cents(inp.value); if (!m) return toast(t("t_amount_zero"));
-if (m > left) return toast(t("t_over", money(left)));
-inp.value = ""; write(d.id, {...strip(d), abonos: [...(d.abonos || []), {monto: m, fecha: today()}]});
-};
-inp.onkeydown = e => { if (e.key === "Enter") abonar(); };
-const chk = el("input", {type: "checkbox"}); chk.checked = done;
-chk.onchange = () => { const ab = [...(d.abonos || [])]; if (chk.checked) ab.push({monto: left, fecha: today(), total: true}); else ab.pop(); write(d.id, {...strip(d), abonos: ab}); };
-const subs = d.subs || [], leg = legacy(d);
-const sn = K(d.id, "sn", {placeholder: t("sub_name"), maxlength: 60}), sa = K(d.id, "sa", {placeholder: t("sub_amt"), inputmode: "decimal"});
-const addSub = () => { const m = cents(sa.value), n = sn.value.trim(); if (!m || !n) return toast(t("t_name_amt")); sn.value = ""; sa.value = ""; const ns = [...subs, {id: uid("s"), nombre: n, monto: m}]; write(d.id, {...strip(d), subs: ns, sv: leg ? undefined : 2, monto: leg ? sum(ns, s => s.monto) : d.monto}); };
-const det = el("details", {class: "det"}, el("summary", null, t("details") + (subs.length ? " (" + subs.length + ")" : "")), el("div", {class: "inner"},
-!leg && subs.length ? el("div", {class: "subrow"}, el("span", null, t("main_acct")), el("b", null, money(d.monto))) : null,
-...subs.map(s => el("div", {class: "subrow"}, el("span", null, s.nombre), el("span", {class: "row"}, el("b", null, money(s.monto)), el("button", {class: "link danger", type: "button", "aria-label": t("del"), onclick: () => { const ns = subs.filter(x => x.id !== s.id); write(d.id, {...strip(d), subs: ns, monto: leg && ns.length ? sum(ns, x => x.monto) : d.monto}); }}, "✕")))),
-subs.length ? el("div", {class: "sub"}, t("subs_total", money(tot))) : null,
-el("div", {class: "row"}, el("div", {style: "flex:1;min-width:120px"}, sn), el("div", {style: "width:120px"}, sa), el("button", {type: "button", onclick: addSub}, t("sub_add")))));
-det.open = openDet.has(d.id); det.ontoggle = () => det.open ? openDet.add(d.id) : openDet.delete(d.id);
-return el("article", {class: "item"},
-el("div", {class: "row between"}, el("span", {class: "name"}, d.nombre), el("span", {class: "amt"}, money(tot))),
-el("div", {class: "row"}, el("span", {class: "tag ok"}, t("tipo_" + d.tipo)), late ? el("span", {class: "tag"}, t("late")) : null,
-el("span", {class: "sub"}, t("since", fdate(d.fecha)) + (d.vence ? t("limit", fdate(d.vence)) : "") + (done && lastPay(d) ? t("paid_on", fdate(lastPay(d))) : "") + (d.nota ? " · " + d.nota : ""))),
-el("div", {class: "mini"}, el("i", {style: "width:" + (tot ? paid / tot * 100 : 0) + "%"})),
-el("div", {class: "row between sub"}, el("span", null, t("paid_amt", money(paid))), el("span", null, t("left_amt", money(left)))),
-el("div", {class: "row between"}, el("label", {class: "check"}, chk, t("i_paid")), done ? el("span", {class: "stamp"}, t("stamp")) : null,
-done ? null : el("span", {class: "row"}, inp, el("button", {type: "button", onclick: abonar}, t("pay_btn")))),
-det,
-el("div", {class: "row"}, el("button", {class: "link", type: "button", onclick: () => editDebt(d)}, t("edit")),
-el("button", {class: "link", type: "button", onclick: () => d.vence ? saveBlob("pago-" + d.nombre.replace(/[^\w-]+/g, "_") + ".ics", new Blob([icsFor(d)], {type: "text/calendar"})) : toast(t("need_due"))}, t("cal_btn")),
-d.abonos?.length ? el("button", {class: "link", type: "button", onclick: () => write(d.id, {...strip(d), abonos: d.abonos.slice(0, -1)})}, t("undo_pay")) : null, delBtn(d.id)));
-}));
-if (!list.length) $("dList").append(el("div", {class: "empty"}, all("d").length ? t("no_debts") : t("no_debts_all")));
-restore();
+  if (!ready) return;
+  const base = all("d").filter(d => dFil === "todas" || d.tipo === dFil);
+  const pend = base.filter(d => !isPaid(d)), okL = base.filter(isPaid);
+  const [b1, b2] = $("dSeg").children;
+  b1.textContent = t("seg_pend", pend.length, money(sum(pend, d => total(d) - paidOf(d))));
+  b2.textContent = t("seg_ok", okL.length, money(sum(okL, total)));
+  const list = (dSeg === "pend" ? pend : okL).sort((a, b) => dSeg === "pend" ? (a.vence || "9999").localeCompare(b.vence || "9999") || b.fecha.localeCompare(a.fecha) : (lastPay(b) || "").localeCompare(lastPay(a) || ""));
+  const {K, restore} = keeper("dList");
+  $("dList").replaceChildren(...list.map(d => {
+    const tot = total(d), paid = paidOf(d), done = isPaid(d), left = tot - paid, late = !done && d.vence && d.vence < today();
+    const inp = K(d.id, "abono", {inputmode: "decimal", placeholder: t("pay_ph"), "aria-label": t("pay_ph") + " " + d.nombre, style: "width:130px"});
+    const abonar = () => {
+      const m = cents(inp.value); if (!m) return toast(t("t_amount_zero"));
+      if (m > left) return toast(t("t_over", money(left)));
+      inp.value = ""; write(d.id, {...strip(d), abonos: [...(d.abonos || []), {monto: m, fecha: today()}]});
+    };
+    inp.onkeydown = e => { if (e.key === "Enter") abonar(); };
+    const chk = el("input", {type: "checkbox"}); chk.checked = done;
+    chk.onchange = () => { const ab = [...(d.abonos || [])]; if (chk.checked) ab.push({monto: left, fecha: today(), total: true}); else ab.pop(); write(d.id, {...strip(d), abonos: ab}); };
+    const subs = d.subs || [], leg = legacy(d);
+    const sn = K(d.id, "sn", {placeholder: t("sub_name"), maxlength: 60}), sa = K(d.id, "sa", {placeholder: t("sub_amt"), inputmode: "decimal"});
+    const addSub = () => { const m = cents(sa.value), n = sn.value.trim(); if (!m || !n) return toast(t("t_name_amt")); sn.value = ""; sa.value = ""; const ns = [...subs, {id: uid("s"), nombre: n, monto: m}]; write(d.id, {...strip(d), subs: ns, sv: leg ? undefined : 2, monto: leg ? sum(ns, s => s.monto) : d.monto}); };
+    const det = el("details", {class: "det"}, el("summary", null, t("details") + (subs.length ? " (" + subs.length + ")" : "")), el("div", {class: "inner"},
+      !leg && subs.length ? el("div", {class: "subrow"}, el("span", null, t("main_acct")), el("b", null, money(d.monto))) : null,
+      ...subs.map(s => el("div", {class: "subrow"}, el("span", null, s.nombre), el("span", {class: "row"}, el("b", null, money(s.monto)), el("button", {class: "link danger", type: "button", "aria-label": t("del"), onclick: () => { const ns = subs.filter(x => x.id !== s.id); write(d.id, {...strip(d), subs: ns, monto: leg && ns.length ? sum(ns, x => x.monto) : d.monto}); }}, "✕")))),
+      subs.length ? el("div", {class: "sub"}, t("subs_total", money(tot))) : null,
+      el("div", {class: "row"}, el("div", {style: "flex:1;min-width:120px"}, sn), el("div", {style: "width:120px"}, sa), el("button", {type: "button", onclick: addSub}, t("sub_add")))));
+    det.open = openDet.has(d.id); det.ontoggle = () => det.open ? openDet.add(d.id) : openDet.delete(d.id);
+    return el("article", {class: "item"},
+      el("div", {class: "row between"}, el("span", {class: "name"}, d.nombre), el("span", {class: "amt"}, money(tot))),
+      el("div", {class: "row"}, el("span", {class: "tag ok"}, t("tipo_" + d.tipo)), late ? el("span", {class: "tag"}, t("late")) : null,
+        el("span", {class: "sub"}, t("since", fdate(d.fecha)) + (d.vence ? t("limit", fdate(d.vence)) : "") + (done && lastPay(d) ? t("paid_on", fdate(lastPay(d))) : "") + (d.nota ? " · " + d.nota : ""))),
+      el("div", {class: "mini"}, el("i", {style: "width:" + (tot ? paid / tot * 100 : 0) + "%"})),
+      el("div", {class: "row between sub"}, el("span", null, t("paid_amt", money(paid))), el("span", null, t("left_amt", money(left)))),
+      el("div", {class: "row between"}, el("label", {class: "check"}, chk, t("i_paid")), done ? el("span", {class: "stamp"}, t("stamp")) : null,
+        done ? null : el("span", {class: "row"}, inp, el("button", {type: "button", onclick: abonar}, t("pay_btn")))),
+      det,
+      el("div", {class: "row"}, el("button", {class: "link", type: "button", onclick: () => editDebt(d)}, t("edit")),
+        el("button", {class: "link", type: "button", onclick: () => d.vence ? saveBlob("pago-" + d.nombre.replace(/[^\w-]+/g, "_") + ".ics", new Blob([icsFor(d)], {type: "text/calendar"})) : toast(t("need_due"))}, t("cal_btn")),
+        d.abonos?.length ? el("button", {class: "link", type: "button", onclick: () => write(d.id, {...strip(d), abonos: d.abonos.slice(0, -1)})}, t("undo_pay")) : null, delBtn(d.id)));
+  }));
+  if (!list.length) $("dList").append(el("div", {class: "empty"}, all("d").length ? t("no_debts") : t("no_debts_all")));
+  restore();
 }
+
 /* ---------- gastos ---------- */
 const prefix = () => ref.slice(0, gMode === "dia" ? 10 : gMode === "mes" ? 7 : 4);
 function renderExpenses() {
-if (!ready) return;
-const [y, m, d] = ref.split("-").map(Number);
-$("gPer").textContent = gMode === "dia" ? d + " " + MES[lang][m - 1] + " " + y : gMode === "mes" ? MES[lang][m - 1] + " " + y : String(y);
-const list = all("g").filter(g => g.fecha.startsWith(prefix())).sort((a, b) => b.fecha.localeCompare(a.fecha));
-const tot = sum(list, gt), pen = sum(list.filter(g => !g.pagado), gt);
-$("gTot").textContent = money(tot); $("gSum").textContent = t("exp_count", list.length, money(tot - pen), money(pen));
-$("gChart").replaceChildren(donut(list));
-const {K, restore} = keeper("gList");
-$("gList").replaceChildren(...list.map(g => {
-const subs = g.subs || [], tot = gt(g);
-const chk = el("input", {type: "checkbox"}); chk.checked = g.pagado; chk.onchange = () => write(g.id, {...strip(g), pagado: chk.checked});
-const sn = K(g.id, "xn", {placeholder: t("x_name"), maxlength: 60}), sa = K(g.id, "xa", {placeholder: t("sub_amt"), inputmode: "decimal"});
-const addSub = () => { const m = cents(sa.value), n = sn.value.trim(); if (!m || !n) return toast(t("t_name_amt")); sn.value = ""; sa.value = ""; write(g.id, {...strip(g), subs: [...subs, {id: uid("s"), nombre: n, monto: m}]}); };
-const det = el("details", {class: "det"}, el("summary", null, t("x_sum") + (subs.length ? " (" + subs.length + ")" : "")), el("div", {class: "inner"},
-subs.length ? el("div", {class: "subrow"}, el("span", null, t("main_exp")), el("b", null, money(g.monto))) : null,
-...subs.map(s => el("div", {class: "subrow"}, el("span", null, s.nombre), el("span", {class: "row"}, el("b", null, money(s.monto)), el("button", {class: "link danger", type: "button", "aria-label": t("del"), onclick: () => write(g.id, {...strip(g), subs: subs.filter(x => x.id !== s.id)})}, "✕")))),
-subs.length ? el("div", {class: "sub"}, t("x_total", money(tot))) : null,
-el("div", {class: "row"}, el("div", {style: "flex:1;min-width:120px"}, sn), el("div", {style: "width:120px"}, sa), el("button", {type: "button", onclick: addSub}, t("x_add")))));
-det.open = openDet.has(g.id); det.ontoggle = () => det.open ? openDet.add(g.id) : openDet.delete(g.id);
-return el("article", {class: "item"},
-el("div", {class: "row between"}, el("span", {class: "name"}, g.nombre), el("span", {class: "amt"}, money(tot))),
-el("div", {class: "row between"}, el("span", {class: "row"}, el("span", {class: "sub"}, fdate(g.fecha) + " · " + t("cat_" + g.categoria)), g.fijo ? el("span", {class: "tag ok"}, t("fixed_tag")) : null), el("label", {class: "check"}, chk, t("paid_lbl"))),
-det,
-el("div", {class: "row"}, el("button", {class: "link", type: "button", onclick: () => {
-editG = g.id; $("fgTitle").textContent = t("edit_exp"); $("gNom").value = g.nombre; $("gMon").value = (g.monto / 100).toFixed(2); $("gFec").value = g.fecha; $("gCat").value = g.categoria; $("gEst").value = g.pagado ? "1" : "0"; openForm("fg");
-}}, t("edit")), delBtn(g.id, () => { if (g.fijo && data[g.fijo]) { const f = data[g.fijo]; write(g.fijo, {...f, saltar: [...(f.saltar || []), g.fecha.slice(0, 7)]}); } })));
-}));
-if (!list.length) $("gList").append(el("div", {class: "empty"}, t("no_exp")));
-restore();
+  if (!ready) return;
+  const [y, m, d] = ref.split("-").map(Number);
+  $("gPer").textContent = gMode === "dia" ? d + " " + MES[lang][m - 1] + " " + y : gMode === "mes" ? MES[lang][m - 1] + " " + y : String(y);
+  const list = all("g").filter(g => g.fecha.startsWith(prefix())).sort((a, b) => b.fecha.localeCompare(a.fecha));
+  const tot = sum(list, gt), pen = sum(list.filter(g => !g.pagado), gt);
+  $("gTot").textContent = money(tot); $("gSum").textContent = t("exp_count", list.length, money(tot - pen), money(pen));
+  $("gChart").replaceChildren(donut(list));
+  const {K, restore} = keeper("gList");
+  $("gList").replaceChildren(...list.map(g => {
+    const subs = g.subs || [], tot = gt(g);
+    const chk = el("input", {type: "checkbox"}); chk.checked = g.pagado; chk.onchange = () => write(g.id, {...strip(g), pagado: chk.checked});
+    const sn = K(g.id, "xn", {placeholder: t("x_name"), maxlength: 60}), sa = K(g.id, "xa", {placeholder: t("sub_amt"), inputmode: "decimal"});
+    const addSub = () => { const m = cents(sa.value), n = sn.value.trim(); if (!m || !n) return toast(t("t_name_amt")); sn.value = ""; sa.value = ""; write(g.id, {...strip(g), subs: [...subs, {id: uid("s"), nombre: n, monto: m}]}); };
+    const det = el("details", {class: "det"}, el("summary", null, t("x_sum") + (subs.length ? " (" + subs.length + ")" : "")), el("div", {class: "inner"},
+      subs.length ? el("div", {class: "subrow"}, el("span", null, t("main_exp")), el("b", null, money(g.monto))) : null,
+      ...subs.map(s => el("div", {class: "subrow"}, el("span", null, s.nombre), el("span", {class: "row"}, el("b", null, money(s.monto)), el("button", {class: "link danger", type: "button", "aria-label": t("del"), onclick: () => write(g.id, {...strip(g), subs: subs.filter(x => x.id !== s.id)})}, "✕")))),
+      subs.length ? el("div", {class: "sub"}, t("x_total", money(tot))) : null,
+      el("div", {class: "row"}, el("div", {style: "flex:1;min-width:120px"}, sn), el("div", {style: "width:120px"}, sa), el("button", {type: "button", onclick: addSub}, t("x_add")))));
+    det.open = openDet.has(g.id); det.ontoggle = () => det.open ? openDet.add(g.id) : openDet.delete(g.id);
+    return el("article", {class: "item"},
+      el("div", {class: "row between"}, el("span", {class: "name"}, g.nombre), el("span", {class: "amt"}, money(tot))),
+      el("div", {class: "row between"}, el("span", {class: "row"}, el("span", {class: "sub"}, fdate(g.fecha) + " · " + t("cat_" + g.categoria)), g.fijo ? el("span", {class: "tag ok"}, t("fixed_tag")) : null), el("label", {class: "check"}, chk, t("paid_lbl"))),
+      det,
+      el("div", {class: "row"}, el("button", {class: "link", type: "button", onclick: () => {
+        editG = g.id; $("fgTitle").textContent = t("edit_exp"); $("gNom").value = g.nombre; $("gMon").value = (g.monto / 100).toFixed(2); $("gFec").value = g.fecha; $("gCat").value = g.categoria; $("gEst").value = g.pagado ? "1" : "0"; openForm("fg");
+      }}, t("edit")), delBtn(g.id, () => { if (g.fijo && data[g.fijo]) { const f = data[g.fijo]; write(g.fijo, {...f, saltar: [...(f.saltar || []), g.fecha.slice(0, 7)]}); } })));
+  }));
+  if (!list.length) $("gList").append(el("div", {class: "empty"}, t("no_exp")));
+  restore();
 }
-("fg").onsubmit = e => {
-e.preventDefault(); if (!ready) return;
-const monto = cents(("gMon").value), nombre = $("gNom").value.trim();
-if (!monto || !nombre) return toast(t("t_name_amt"));
-const old = editG ? data[editG] : null, id = editG || uid("g"), fecha = $("gFec").value;
-write(id, {...(old || {}), kind: "g", nombre, monto, fecha, categoria: $("gCat").value, pagado: $("gEst").value === "1"});
-ref = fecha; resetG(); hideForms(); toast(t("exp_saved"));
+$("fg").onsubmit = e => {
+  e.preventDefault(); if (!ready) return;
+  const monto = cents($("gMon").value), nombre = $("gNom").value.trim();
+  if (!monto || !nombre) return toast(t("t_name_amt"));
+  const old = editG ? data[editG] : null, id = editG || uid("g"), fecha = $("gFec").value;
+  write(id, {...(old || {}), kind: "g", nombre, monto, fecha, categoria: $("gCat").value, pagado: $("gEst").value === "1"});
+  ref = fecha; resetG(); hideForms(); toast(t("exp_saved"));
 };
 $("gCancel").onclick = () => { resetG(); hideForms(); };
 function move(n) {
-const [y, m, d] = ref.split("-").map(Number);
-ref = iso(gMode === "dia" ? new Date(y, m - 1, d + n) : gMode === "mes" ? new Date(y, m - 1 + n, 1) : new Date(y + n, 0, 1)); renderExpenses();
+  const [y, m, d] = ref.split("-").map(Number);
+  ref = iso(gMode === "dia" ? new Date(y, m - 1, d + n) : gMode === "mes" ? new Date(y, m - 1 + n, 1) : new Date(y + n, 0, 1)); renderExpenses();
 }
 $("gPrev").onclick = () => move(-1); $("gNext").onclick = () => move(1);
+
 /* ---------- gastos fijos ---------- */
 function renderFixed() {
-const list = all("f");
-$("fList").replaceChildren(...list.map(f => el("article", {class: "item"},
-el("div", {class: "row between"}, el("span", {class: "name"}, f.nombre), el("span", {class: "amt"}, money(f.monto))),
-el("div", {class: "row"}, el("span", {class: "tag " + (f.activo === false ? "" : "ok")}, f.activo === false ? t("fixed_off") : t("fixed_on")), el("span", {class: "sub"}, t("fixed_every", f.dia) + " · " + t("cat_" + f.categoria))),
-el("div", {class: "row"}, el("button", {class: "link", type: "button", onclick: () => { write(f.id, {...strip(f), activo: f.activo === false}); if (f.activo === false) setTimeout(genFixed, 0); }}, f.activo === false ? t("fixed_resume") : t("fixed_pause")), delBtn(f.id)))));
-if (!list.length) $("fList").append(el("div", {class: "empty"}, t("fixed_none")));
+  const list = all("f");
+  $("fList").replaceChildren(...list.map(f => el("article", {class: "item"},
+    el("div", {class: "row between"}, el("span", {class: "name"}, f.nombre), el("span", {class: "amt"}, money(f.monto))),
+    el("div", {class: "row"}, el("span", {class: "tag " + (f.activo === false ? "" : "ok")}, f.activo === false ? t("fixed_off") : t("fixed_on")), el("span", {class: "sub"}, t("fixed_every", f.dia) + " · " + t("cat_" + f.categoria))),
+    el("div", {class: "row"}, el("button", {class: "link", type: "button", onclick: () => { write(f.id, {...strip(f), activo: f.activo === false}); if (f.activo === false) setTimeout(genFixed, 0); }}, f.activo === false ? t("fixed_resume") : t("fixed_pause")), delBtn(f.id)))));
+  if (!list.length) $("fList").append(el("div", {class: "empty"}, t("fixed_none")));
 }
-("ff").onsubmit = e => {
-e.preventDefault(); if (!ready) return;
-const monto = cents(("fMon").value), nombre = ("fNom").value.trim(), dia = Math.min(28, Math.max(1, parseInt(("fDia").value, 10) || 1));
-if (!monto || !nombre) return toast(t("t_name_amt"));
-write(uid("f"), {kind: "f", nombre, monto, dia, categoria: $("fCat").value, desde: today().slice(0, 7), activo: true, saltar: []});
-$("ff").reset(); $("fDia").value = 1; hideForms(); genFixed(); toast(t("saved_ok"));
+$("ff").onsubmit = e => {
+  e.preventDefault(); if (!ready) return;
+  const monto = cents($("fMon").value), nombre = $("fNom").value.trim(), dia = Math.min(28, Math.max(1, parseInt($("fDia").value, 10) || 1));
+  if (!monto || !nombre) return toast(t("t_name_amt"));
+  write(uid("f"), {kind: "f", nombre, monto, dia, categoria: $("fCat").value, desde: today().slice(0, 7), activo: true, saltar: []});
+  $("ff").reset(); $("fDia").value = 1; hideForms(); genFixed(); toast(t("saved_ok"));
 };
 $("fCancel").onclick = () => hideForms();
 function genFixed() {
-if (demo || !ready) return;
-const now = today().slice(0, 7);
-all("f").forEach(f => {
-if (f.activo === false) return;
-let [y, m] = f.desde.split("-").map(Number);
-for (let i = 0; i < 36; i++) {
-const ym = y + "-" + pad(m);
-if (ym > now) break;
-const id = "g_" + f.id + "" + y + "" + pad(m);
-if (!data[id] && !(f.saltar || []).includes(ym)) write(id, {kind: "g", nombre: f.nombre, monto: f.monto, fecha: ym + "-" + pad(f.dia), categoria: f.categoria, pagado: false, fijo: f.id});
-if (++m > 12) { m = 1; y++; }
+  if (demo || !ready) return;
+  const now = today().slice(0, 7);
+  all("f").forEach(f => {
+    if (f.activo === false) return;
+    let [y, m] = f.desde.split("-").map(Number);
+    for (let i = 0; i < 36; i++) {
+      const ym = y + "-" + pad(m);
+      if (ym > now) break;
+      const id = "g_" + f.id + "_" + y + "_" + pad(m);
+      if (!data[id] && !(f.saltar || []).includes(ym)) write(id, {kind: "g", nombre: f.nombre, monto: f.monto, fecha: ym + "-" + pad(f.dia), categoria: f.categoria, pagado: false, fijo: f.id});
+      if (++m > 12) { m = 1; y++; }
+    }
+  });
 }
-});
-}
+
 /* ---------- metas de ahorro ---------- */
 function goalBar(g) {
-const got = sum(g.abonos || [], a => a.monto), pct = Math.min(100, Math.floor(got / g.objetivo * 100));
-return el("div", {style: "display:flex;flex-direction:column;gap:4px"}, el("div", {class: "row between"}, el("b", null, g.nombre), el("span", {class: "sub"}, pct + " %")),
-el("div", {class: "mini"}, el("i", {style: "width:" + pct + "%"})), el("div", {class: "sub"}, got >= g.objetivo ? t("goal_done") : t("goal_saved", money(got), money(g.objetivo))));
+  const got = sum(g.abonos || [], a => a.monto), pct = Math.min(100, Math.floor(got / g.objetivo * 100));
+  return el("div", {style: "display:flex;flex-direction:column;gap:4px"}, el("div", {class: "row between"}, el("b", null, g.nombre), el("span", {class: "sub"}, pct + " %")),
+    el("div", {class: "mini"}, el("i", {style: "width:" + pct + "%"})), el("div", {class: "sub"}, got >= g.objetivo ? t("goal_done") : t("goal_saved", money(got), money(g.objetivo))));
 }
 function renderGoals() {
-const list = all("m");
-const keep = {}, act = document.activeElement?.dataset?.keep;
-document.querySelectorAll("#mList [data-keep]").forEach(i => keep[i.dataset.keep] = i.value);
-$("mList").replaceChildren(...list.map(g => {
-const inp = el("input", {inputmode: "decimal", placeholder: t("goal_ph"), "aria-label": t("goal_ph") + " " + g.nombre, style: "width:130px", "data-keep": g.id + ":ab"}); inp.value = keep[g.id + ":ab"] || "";
-const add = () => { const m = cents(inp.value); if (!m) return toast(t("t_amount_zero")); inp.value = ""; write(g.id, {...strip(g), abonos: [...(g.abonos || []), {monto: m, fecha: today()}]}); };
-inp.onkeydown = e => { if (e.key === "Enter") add(); };
-return el("article", {class: "item"}, el("div", {class: "row between"}, el("span", {class: "name"}, g.nombre), el("span", {class: "amt"}, money(g.objetivo))), goalBar(g),
-el("div", {class: "row"}, inp, el("button", {type: "button", onclick: add}, t("goal_add")), g.abonos?.length ? el("button", {class: "link", type: "button", onclick: () => write(g.id, {...strip(g), abonos: g.abonos.slice(0, -1)})}, t("undo_pay")) : null, delBtn(g.id)));
-}));
-if (!list.length) $("mList").append(el("div", {class: "empty"}, t("goals_none")));
-if (act) document.querySelector('#mList [data-keep="' + act + '"]')?.focus();
+  const list = all("m");
+  const keep = {}, act = document.activeElement?.dataset?.keep;
+  document.querySelectorAll("#mList [data-keep]").forEach(i => keep[i.dataset.keep] = i.value);
+  $("mList").replaceChildren(...list.map(g => {
+    const inp = el("input", {inputmode: "decimal", placeholder: t("goal_ph"), "aria-label": t("goal_ph") + " " + g.nombre, style: "width:130px", "data-keep": g.id + ":ab"}); inp.value = keep[g.id + ":ab"] || "";
+    const add = () => { const m = cents(inp.value); if (!m) return toast(t("t_amount_zero")); inp.value = ""; write(g.id, {...strip(g), abonos: [...(g.abonos || []), {monto: m, fecha: today()}]}); };
+    inp.onkeydown = e => { if (e.key === "Enter") add(); };
+    return el("article", {class: "item"}, el("div", {class: "row between"}, el("span", {class: "name"}, g.nombre), el("span", {class: "amt"}, money(g.objetivo))), goalBar(g),
+      el("div", {class: "row"}, inp, el("button", {type: "button", onclick: add}, t("goal_add")), g.abonos?.length ? el("button", {class: "link", type: "button", onclick: () => write(g.id, {...strip(g), abonos: g.abonos.slice(0, -1)})}, t("undo_pay")) : null, delBtn(g.id)));
+  }));
+  if (!list.length) $("mList").append(el("div", {class: "empty"}, t("goals_none")));
+  if (act) document.querySelector('#mList [data-keep="' + act + '"]')?.focus();
 }
-("fm").onsubmit = e => {
-e.preventDefault(); if (!ready) return;
-const objetivo = cents(("mObj").value), nombre = $("mNom").value.trim();
-if (!objetivo || !nombre) return toast(t("t_name_amt"));
-write(uid("m"), {kind: "m", nombre, objetivo, abonos: []}); $("fm").reset(); hideForms(); toast(t("saved_ok"));
+$("fm").onsubmit = e => {
+  e.preventDefault(); if (!ready) return;
+  const objetivo = cents($("mObj").value), nombre = $("mNom").value.trim();
+  if (!objetivo || !nombre) return toast(t("t_name_amt"));
+  write(uid("m"), {kind: "m", nombre, objetivo, abonos: []}); $("fm").reset(); hideForms(); toast(t("saved_ok"));
 };
 $("mCancel").onclick = () => hideForms();
+
 /* ---------- reporte ---------- */
 function rows() {
-const q = $("rQue").value, de = $("rDe").value, ha = $("rHa").value, bus = $("rBus").value.trim().toLowerCase();
-const inR = f => okDate(f) && (!de || f >= de) && (!ha || f <= ha), out = [];
-if (q !== "gas") all("d").forEach(d => {
-const done = isPaid(d);
-if ((q === "pend" && done) || (q === "ok" && !done)) return;
-if (!inR(d.fecha) && !(d.abonos || []).some(a => inR(a.fecha))) return;
-out.push({fecha: d.fecha, nombre: d.nombre, tipo: d.tipo === "Personal" ? t("ty_debt_p") : t("ty_debt_s"), pago: lastPay(d) || "", monto: total(d), pagado: paidOf(d), estado: done ? t("s_cancel") : t("s_pending")});
-});
-if (q === "todo" || q === "gas") all("g").forEach(g => { if (inR(g.fecha)) out.push({fecha: g.fecha, nombre: g.nombre, tipo: t("ty_exp", t("cat_" + g.categoria).toLowerCase()), pago: g.pagado ? g.fecha : "", monto: gt(g), pagado: g.pagado ? gt(g) : 0, estado: g.pagado ? t("s_paid") : t("s_unpaid")}); });
-return out.filter(r => r.nombre.toLowerCase().includes(bus)).sort((a, b) => b.fecha.localeCompare(a.fecha));
+  const q = $("rQue").value, de = $("rDe").value, ha = $("rHa").value, bus = $("rBus").value.trim().toLowerCase();
+  const inR = f => okDate(f) && (!de || f >= de) && (!ha || f <= ha), out = [];
+  if (q !== "gas") all("d").forEach(d => {
+    const done = isPaid(d);
+    if ((q === "pend" && done) || (q === "ok" && !done)) return;
+    if (!inR(d.fecha) && !(d.abonos || []).some(a => inR(a.fecha))) return;
+    out.push({fecha: d.fecha, nombre: d.nombre, tipo: d.tipo === "Personal" ? t("ty_debt_p") : t("ty_debt_s"), pago: lastPay(d) || "", monto: total(d), pagado: paidOf(d), estado: done ? t("s_cancel") : t("s_pending")});
+  });
+  if (q === "todo" || q === "gas") all("g").forEach(g => { if (inR(g.fecha)) out.push({fecha: g.fecha, nombre: g.nombre, tipo: t("ty_exp", t("cat_" + g.categoria).toLowerCase()), pago: g.pagado ? g.fecha : "", monto: gt(g), pagado: g.pagado ? gt(g) : 0, estado: g.pagado ? t("s_paid") : t("s_unpaid")}); });
+  return out.filter(r => r.nombre.toLowerCase().includes(bus)).sort((a, b) => b.fecha.localeCompare(a.fecha));
 }
 const HK = ["h_date", "h_name", "h_type", "h_state", "h_last", "h_amount", "h_paid", "h_pend"];
 function renderReport() {
-if (!ready) return;
-const list = rows(), tt2 = sum(list, r => r.monto), pp = sum(list, r => r.pagado);
-if (!list.length) { $("rOut").replaceChildren(el("div", {class: "empty"}, t("rep_none"))); return; }
-const num = i => i > 4 ? "n" : null;
-$("rOut").replaceChildren(el("div", {class: "card", style: "display:flex;flex-direction:column;gap:10px"},
-el("h2", null, t("rep_date", fdate(today()))), el("p", {style: "margin:0"}, t("rep_summary", list.length, money(tt2), money(pp), money(tt2 - pp))),
-el("div", {class: "tablewrap"}, el("table", null, el("thead", null, el("tr", null, ...HK.map((h, i) => el("th", {class: num(i)}, t(h))))),
-el("tbody", null, ...list.map(r => el("tr", null, ...[fdate(r.fecha), r.nombre, r.tipo, r.estado, fdate(r.pago), money(r.monto), money(r.pagado), money(r.monto - r.pagado)].map((v, i) => el("td", {class: num(i)}, i === 3 ? el("span", {class: "tag" + (r.monto === r.pagado ? " ok" : "")}, v) : v))))),
-el("tfoot", null, el("tr", null, el("th", {colspan: 5}, t("total_row")), el("th", {class: "n"}, money(tt2)), el("th", {class: "n"}, money(pp)), el("th", {class: "n"}, money(tt2 - pp)))))),
-el("div", {class: "row"}, el("button", {class: "pri", type: "button", onclick: exportXlsx}, t("dl_xlsx")), el("button", {type: "button", onclick: exportPdf}, t("dl_pdf")))));
+  if (!ready) return;
+  const list = rows(), tt2 = sum(list, r => r.monto), pp = sum(list, r => r.pagado);
+  if (!list.length) { $("rOut").replaceChildren(el("div", {class: "empty"}, t("rep_none"))); return; }
+  const num = i => i > 4 ? "n" : null;
+  $("rOut").replaceChildren(el("div", {class: "card", style: "display:flex;flex-direction:column;gap:10px"},
+    el("h2", null, t("rep_date", fdate(today()))), el("p", {style: "margin:0"}, t("rep_summary", list.length, money(tt2), money(pp), money(tt2 - pp))),
+    el("div", {class: "tablewrap"}, el("table", null, el("thead", null, el("tr", null, ...HK.map((h, i) => el("th", {class: num(i)}, t(h))))),
+      el("tbody", null, ...list.map(r => el("tr", null, ...[fdate(r.fecha), r.nombre, r.tipo, r.estado, fdate(r.pago), money(r.monto), money(r.pagado), money(r.monto - r.pagado)].map((v, i) => el("td", {class: num(i)}, i === 3 ? el("span", {class: "tag" + (r.monto === r.pagado ? " ok" : "")}, v) : v))))),
+      el("tfoot", null, el("tr", null, el("th", {colspan: 5}, t("total_row")), el("th", {class: "n"}, money(tt2)), el("th", {class: "n"}, money(pp)), el("th", {class: "n"}, money(tt2 - pp)))))),
+    el("div", {class: "row"}, el("button", {class: "pri", type: "button", onclick: exportXlsx}, t("dl_xlsx")), el("button", {type: "button", onclick: exportPdf}, t("dl_pdf")))));
 }
 const fname = ext => "reporte-" + today() + "." + ext;
 function csv(list) {
-const cell = v => { v = String(v); if (/^[=+-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }, n = c => (c / 100).toFixed(2);
-return "\ufeff" + [HK.map(h => t(h)), ...list.map(r => [fdate(r.fecha), r.nombre, r.tipo, r.estado, r.pago ? fdate(r.pago) : "", n(r.monto), n(r.pagado), n(r.monto - r.pagado)])].map(l => l.map(cell).join(",")).join("\r\n");
+  const cell = v => { v = String(v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }, n = c => (c / 100).toFixed(2);
+  return "\ufeff" + [HK.map(h => t(h)), ...list.map(r => [fdate(r.fecha), r.nombre, r.tipo, r.estado, r.pago ? fdate(r.pago) : "", n(r.monto), n(r.pagado), n(r.monto - r.pagado)])].map(l => l.map(cell).join(",")).join("\r\n");
 }
 async function exportXlsx() {
-const list = rows();
-try {
-await loadScript(LIBS.xlsx);
-const X = window.XLSX, tt2 = sum(list, r => r.monto), pp = sum(list, r => r.pagado);
-const aoa = [[t("rep_title") + " — " + t("app_name")], [t("rep_date", fdate(today()))], [], HK.map(h => t(h)),
-...list.map(r => [fdate(r.fecha), r.nombre, r.tipo, r.estado, r.pago ? fdate(r.pago) : "", r.monto / 100, r.pagado / 100, (r.monto - r.pagado) / 100]),
-[], [t("total_row"), "", "", "", "", tt2 / 100, pp / 100, (tt2 - pp) / 100]];
-const ws = X.utils.aoa_to_sheet(aoa);
-ws["!cols"] = [{wch: 12}, {wch: 30}, {wch: 22}, {wch: 14}, {wch: 14}, {wch: 14}, {wch: 14}, {wch: 14}];
-ws["!autofilter"] = {ref: "A4:H" + (4 + list.length)};
-for (let r = 5; r <= 6 + list.length; r++) ["F", "G", "H"].forEach(c => { const cl = ws[c + r]; if (cl && typeof cl.v === "number") cl.z = "#,##0.00"; });
-const wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, "Reporte"); X.writeFile(wb, fname("xlsx"));
-} catch { saveBlob(fname("csv"), new Blob([csv(list)], {type: "text/csv"})); toast(t("dl_csv")); }
+  const list = rows();
+  try {
+    await loadScript(LIBS.xlsx);
+    const X = window.XLSX, tt2 = sum(list, r => r.monto), pp = sum(list, r => r.pagado);
+    const aoa = [[t("rep_title") + " — " + t("app_name")], [t("rep_date", fdate(today()))], [], HK.map(h => t(h)),
+      ...list.map(r => [fdate(r.fecha), r.nombre, r.tipo, r.estado, r.pago ? fdate(r.pago) : "", r.monto / 100, r.pagado / 100, (r.monto - r.pagado) / 100]),
+      [], [t("total_row"), "", "", "", "", tt2 / 100, pp / 100, (tt2 - pp) / 100]];
+    const ws = X.utils.aoa_to_sheet(aoa);
+    ws["!cols"] = [{wch: 12}, {wch: 30}, {wch: 22}, {wch: 14}, {wch: 14}, {wch: 14}, {wch: 14}, {wch: 14}];
+    ws["!autofilter"] = {ref: "A4:H" + (4 + list.length)};
+    for (let r = 5; r <= 6 + list.length; r++) ["F", "G", "H"].forEach(c => { const cl = ws[c + r]; if (cl && typeof cl.v === "number") cl.z = "#,##0.00"; });
+    const wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, "Reporte"); X.writeFile(wb, fname("xlsx"));
+  } catch { saveBlob(fname("csv"), new Blob([csv(list)], {type: "text/csv"})); toast(t("dl_csv")); }
 }
 async function exportPdf() {
-const list = rows();
-try {
-await loadScript(LIBS.pdf); await loadScript(LIBS.atable);
-const doc = new window.jspdf.jsPDF({orientation: "landscape", unit: "pt", format: "a4"}), tt2 = sum(list, r => r.monto), pp = sum(list, r => r.pagado);
-doc.setFontSize(16); doc.text(t("rep_title") + " — " + t("app_name"), 40, 40); doc.setFontSize(10); doc.text(t("rep_date", fdate(today())), 40, 58);
-doc.autoTable({startY: 70, head: [HK.map(h => t(h))], theme: "grid", styles: {fontSize: 9}, headStyles: {fillColor: [21, 34, 56]}, columnStyles: {5: {halign: "right"}, 6: {halign: "right"}, 7: {halign: "right"}},
-body: list.map(r => [fdate(r.fecha), r.nombre, r.tipo, r.estado, r.pago ? fdate(r.pago) : "", money(r.monto), money(r.pagado), money(r.monto - r.pagado)]),
-foot: [[{content: t("total_row"), colSpan: 5}, money(tt2), money(pp), money(tt2 - pp)]], footStyles: {fillColor: [216, 239, 229], textColor: 20, halign: "right"}});
-doc.save(fname("pdf"));
-} catch { toast(t("dl_fail")); }
+  const list = rows();
+  try {
+    await loadScript(LIBS.pdf); await loadScript(LIBS.atable);
+    const doc = new window.jspdf.jsPDF({orientation: "landscape", unit: "pt", format: "a4"}), tt2 = sum(list, r => r.monto), pp = sum(list, r => r.pagado);
+    doc.setFontSize(16); doc.text(t("rep_title") + " — " + t("app_name"), 40, 40); doc.setFontSize(10); doc.text(t("rep_date", fdate(today())), 40, 58);
+    doc.autoTable({startY: 70, head: [HK.map(h => t(h))], theme: "grid", styles: {fontSize: 9}, headStyles: {fillColor: [21, 34, 56]}, columnStyles: {5: {halign: "right"}, 6: {halign: "right"}, 7: {halign: "right"}},
+      body: list.map(r => [fdate(r.fecha), r.nombre, r.tipo, r.estado, r.pago ? fdate(r.pago) : "", money(r.monto), money(r.pagado), money(r.monto - r.pagado)]),
+      foot: [[{content: t("total_row"), colSpan: 5}, money(tt2), money(pp), money(tt2 - pp)]], footStyles: {fillColor: [216, 239, 229], textColor: 20, halign: "right"}});
+    doc.save(fname("pdf"));
+  } catch { toast(t("dl_fail")); }
 }
 $("fr").onsubmit = e => { e.preventDefault(); reportOn = true; renderReport(); };
 $("fr").oninput = () => { if (reportOn) renderReport(); };
 document.querySelectorAll("[data-r]").forEach(b => b.onclick = () => {
-const k = b.dataset.r, [y, m] = today().split("-").map(Number);
-$("rDe").value = k === "mes" ? today().slice(0, 7) + "-01" : k === "anio" ? y + "-01-01" : "";
-$("rHa").value = k === "mes" ? iso(new Date(y, m, 0)) : k === "anio" ? y + "-12-31" : "";
-reportOn = true; renderReport();
+  const k = b.dataset.r, [y, m] = today().split("-").map(Number);
+  $("rDe").value = k === "mes" ? today().slice(0, 7) + "-01" : k === "anio" ? y + "-01-01" : "";
+  $("rHa").value = k === "mes" ? iso(new Date(y, m, 0)) : k === "anio" ? y + "-12-31" : "";
+  reportOn = true; renderReport();
 });
+
 /* ---------- candado (por dispositivo) ---------- */
 const LK = "mf-lock";
 const lockCfg = () => { try { return JSON.parse(localStorage.getItem(LK)) || {}; } catch { return {}; } };
@@ -922,74 +970,76 @@ const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
 const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function sha(s) { const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return b64(h); }
 function showLock() {
-const L = lockCfg(); $("ovLock").hidden = false; $("lockErr").hidden = true; $("lockPin").value = "";
-$("lockFace").hidden = L.mode !== "face"; $("lockPin").parentElement.hidden = !L.pin;
+  const L = lockCfg(); $("ovLock").hidden = false; $("lockErr").hidden = true; $("lockPin").value = "";
+  $("lockFace").hidden = L.mode !== "face"; $("lockPin").parentElement.hidden = !L.pin;
 }
-function doUnlock() { unlocked = true; ("ovLock").hidden = true; if (("ovWelcome").dataset.wait) { delete $("ovWelcome").dataset.wait; welcome(); } }
+function doUnlock() { unlocked = true; $("ovLock").hidden = true; if ($("ovWelcome").dataset.wait) { delete $("ovWelcome").dataset.wait; welcome(); } }
 $("lockPin").oninput = async () => {
-const L = lockCfg(), v = $("lockPin").value; if (v.length !== 4) return;
-if (await sha(L.salt + v) === L.pin) doUnlock(); else { $("lockErr").textContent = t("lock_bad"); $("lockErr").hidden = false; $("lockPin").value = ""; }
+  const L = lockCfg(), v = $("lockPin").value; if (v.length !== 4) return;
+  if (await sha(L.salt + v) === L.pin) doUnlock(); else { $("lockErr").textContent = t("lock_bad"); $("lockErr").hidden = false; $("lockPin").value = ""; }
 };
 $("lockFace").onclick = async () => {
-try {
-await navigator.credentials.get({publicKey: {challenge: crypto.getRandomValues(new Uint8Array(32)), rpId: location.hostname, allowCredentials: [{type: "public-key", id: unb64(lockCfg().cred), transports: ["internal"]}], userVerification: "required", timeout: 60000}});
-doUnlock();
-} catch (e) { $("lockErr").textContent = t("lock_face_fail") + " (" + (e && e.name || "error") + ")"; ("lockErr").hidden = false; }
+  try {
+    await navigator.credentials.get({publicKey: {challenge: crypto.getRandomValues(new Uint8Array(32)), rpId: location.hostname, allowCredentials: [{type: "public-key", id: unb64(lockCfg().cred), transports: ["internal"]}], userVerification: "required", timeout: 60000}});
+    doUnlock();
+  } catch (e) { $("lockErr").textContent = t("lock_face_fail") + " (" + (e && e.name || "error") + ")"; $("lockErr").hidden = false; }
 };
 document.addEventListener("visibilitychange", () => {
-if (document.hidden) hiddenAt = Date.now();
-else if (hiddenAt && Date.now() - hiddenAt > 60000 && lockCfg().mode && !("app").hidden) { unlocked = false; showLock(); }
+  if (document.hidden) hiddenAt = Date.now();
+  else if (hiddenAt && Date.now() - hiddenAt > 60000 && lockCfg().mode && !$("app").hidden) { unlocked = false; showLock(); }
 });
 $("stLock").onchange = () => { $("stPinBox").hidden = $("stLock").value === "none"; };
 $("stLockSave").onclick = async () => {
-const mode = $("stLock").value;
-if (mode === "none") { try { localStorage.removeItem(LK); } catch {} return toast(t("sec_off")); }
-const pin = ("stPin").value;
-if (!/^\d{4}/.test(pin)) return toast(t("sec_pin_bad"));
-let credP = null;
-if (mode === "face" && window.PublicKeyCredential && navigator.credentials) {
-try {
-credP = navigator.credentials.create({publicKey: {challenge: crypto.getRandomValues(new Uint8Array(32)), rp: {name: "Mis finanzas", id: location.hostname}, user: {id: crypto.getRandomValues(new Uint8Array(16)), name: userEmail || "usuario", displayName: C().nombre || "Usuario"},
-pubKeyCredParams: [{type: "public-key", alg: -7}, {type: "public-key", alg: -257}], authenticatorSelection: {authenticatorAttachment: "platform", userVerification: "required", residentKey: "discouraged"}, timeout: 60000, attestation: "none"}});
-} catch (e) { credP = Promise.reject(e); }
-}
-const salt = b64(crypto.getRandomValues(new Uint8Array(8))), nl = {mode, salt, pin: await sha(salt + pin)};
-let msg = t("sec_ok");
-if (mode === "face") {
-if (!credP) { nl.mode = "pin"; msg = t("face_unavail"); }
-else { try { nl.cred = b64((await credP).rawId); } catch (e) { nl.mode = "pin"; msg = t("sec_face_fail") + " (" + (e && e.name || "error") + ")"; } }
-}
-try { localStorage.setItem(LK, JSON.stringify(nl)); } catch {}
-$("stPin").value = ""; $("stLock").value = nl.mode; toast(msg); unlocked = true;
+  const mode = $("stLock").value;
+  if (mode === "none") { try { localStorage.removeItem(LK); } catch {} return toast(t("sec_off")); }
+  const pin = $("stPin").value;
+  if (!/^\d{4}$/.test(pin)) return toast(t("sec_pin_bad"));
+  let credP = null;
+  if (mode === "face" && window.PublicKeyCredential && navigator.credentials) {
+    try {
+      credP = navigator.credentials.create({publicKey: {challenge: crypto.getRandomValues(new Uint8Array(32)), rp: {name: "Mis finanzas", id: location.hostname}, user: {id: crypto.getRandomValues(new Uint8Array(16)), name: userEmail || "usuario", displayName: C().nombre || "Usuario"},
+        pubKeyCredParams: [{type: "public-key", alg: -7}, {type: "public-key", alg: -257}], authenticatorSelection: {authenticatorAttachment: "platform", userVerification: "required", residentKey: "discouraged"}, timeout: 60000, attestation: "none"}});
+    } catch (e) { credP = Promise.reject(e); }
+  }
+  const salt = b64(crypto.getRandomValues(new Uint8Array(8))), nl = {mode, salt, pin: await sha(salt + pin)};
+  let msg = t("sec_ok");
+  if (mode === "face") {
+    if (!credP) { nl.mode = "pin"; msg = t("face_unavail"); }
+    else { try { nl.cred = b64((await credP).rawId); } catch (e) { nl.mode = "pin"; msg = t("sec_face_fail") + " (" + (e && e.name || "error") + ")"; } }
+  }
+  try { localStorage.setItem(LK, JSON.stringify(nl)); } catch {}
+  $("stPin").value = ""; $("stLock").value = nl.mode; toast(msg); unlocked = true;
 };
+
 /* ---------- bienvenida y despedida ---------- */
 function welcome() {
-const nm = C().nombre; $("wlAsk").hidden = !!nm; $("wlName").value = "";
-$("wlHi").textContent = nm ? t("wl_hi", nm) : t("wl_hi_anon");
-$("ovWelcome").hidden = false;
+  const nm = C().nombre; $("wlAsk").hidden = !!nm; $("wlName").value = "";
+  $("wlHi").textContent = nm ? t("wl_hi", nm) : t("wl_hi_anon");
+  $("ovWelcome").hidden = false;
 }
 $("wlGo").onclick = () => { const n = $("wlName").value.trim(); if (!C().nombre && n) setCfg({nombre: n}); $("ovWelcome").hidden = true; render(); setTimeout(tease, 700); };
 $("wlName").oninput = () => { const n = $("wlName").value.trim(); $("wlHi").textContent = n ? t("wl_hi", n) : t("wl_hi_anon"); };
 function logout() {
-const nm = C().nombre; $("byeMsg").textContent = nm ? t("bye", nm) : t("bye_anon"); $("ovSettings").hidden = true; $("aiPanel").hidden = true; $("ovBye").hidden = false;
-setTimeout(() => { $("ovBye").hidden = true; if (authApi) authApi.U.signOut(authApi.auth); else location.reload(); }, 2300);
+  const nm = C().nombre; $("byeMsg").textContent = nm ? t("bye", nm) : t("bye_anon"); $("ovSettings").hidden = true; $("aiPanel").hidden = true; $("ovBye").hidden = false;
+  setTimeout(() => { $("ovBye").hidden = true; if (authApi) authApi.U.signOut(authApi.auth); else location.reload(); }, 2300);
 }
+
 /* ---------- configuración ---------- */
 function initStatic() {
-$("stColors").replaceChildren(...SWATCH.map(c => el("button", {type: "button", "data-c": c, "aria-label": c || "default", style: "background:" + (c || "#2b59c3")})), el("input", {type: "color", id: "stColor", "aria-label": "color", value: "#2b59c3"}));
-$("stColor").oninput = () => { setCfg({color: $("stColor").value}); applyCfg(); };
-[["stTema", "tema"], ["stIdioma", "idioma"]].forEach(([id, k]) => $(id).onclick = e => { const b = e.target.closest("button"); if (!b) return; setCfg({[k]: b.dataset.v}); applyCfg(); render(); });
-$("stColors").onclick = e => { const b = e.target.closest("button[data-c]"); if (!b) return; setCfg({color: b.dataset.c}); applyCfg(); };
+  $("stColors").replaceChildren(...SWATCH.map(c => el("button", {type: "button", "data-c": c, "aria-label": c || "default", style: "background:" + (c || "#2b59c3")})), el("input", {type: "color", id: "stColor", "aria-label": "color", value: "#2b59c3"}));
+  $("stColor").oninput = () => { setCfg({color: $("stColor").value}); applyCfg(); };
+  [["stTema", "tema"], ["stIdioma", "idioma"]].forEach(([id, k]) => $(id).onclick = e => { const b = e.target.closest("button"); if (!b) return; setCfg({[k]: b.dataset.v}); applyCfg(); render(); });
+  $("stColors").onclick = e => { const b = e.target.closest("button[data-c]"); if (!b) return; setCfg({color: b.dataset.c}); applyCfg(); };
 }
 function syncSettings() {
-const c = C(), L = lockCfg();
-$("stNombre").value = c.nombre || ""; $("stMoneda").value = c.cur || "L";
-$("stAvatar").replaceChildren(c.foto ? el("img", {src: c.foto, alt: ""}) : document.createTextNode((c.nombre || "?").charAt(0).toUpperCase()));
-$("stTema").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === (c.tema || "system")));
-$("stIdioma").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === lang));
-$("stColors").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === (c.color || "")));
-$("stLock").value = L.mode || "none"; $("stPinBox").hidden = !L.mode; $("stAiCtx").checked = !!c.aiCtx;
-renderFb();
+  const c = C(), L = lockCfg();
+  $("stNombre").value = c.nombre || ""; $("stMoneda").value = c.cur || "L";
+  $("stAvatar").replaceChildren(c.foto ? el("img", {src: c.foto, alt: ""}) : document.createTextNode((c.nombre || "?").charAt(0).toUpperCase()));
+  $("stTema").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === (c.tema || "system")));
+  $("stIdioma").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === lang));
+  $("stColors").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === (c.color || "")));
+  $("stLock").value = L.mode || "none"; $("stPinBox").hidden = !L.mode; $("stAiCtx").checked = !!c.aiCtx;
+  renderFb();
 }
 $("gear").onclick = () => { syncSettings(); $("ovSettings").hidden = false; $("ovSettings").scrollTop = 0; };
 $("stClose").onclick = () => $("ovSettings").hidden = true;
@@ -999,112 +1049,116 @@ $("stMoneda").onchange = () => { if (!demo) setCfg({cur: $("stMoneda").value}); 
 $("stAiCtx").onchange = () => { if (!demo) setCfg({aiCtx: $("stAiCtx").checked}); };
 $("stQuitar").onclick = () => { setCfg({foto: ""}); syncSettings(); };
 $("stFoto").onchange = e => {
-const f = e.target.files[0]; e.target.value = ""; if (!f || demo) return;
-const img = new Image(), url = URL.createObjectURL(f);
-img.onload = () => {
-const s = 200, cv = el("canvas", {width: s, height: s}), m = Math.min(img.width, img.height);
-cv.getContext("2d").drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, s, s); URL.revokeObjectURL(url);
-setCfg({foto: cv.toDataURL("image/jpeg", 0.82)}); syncSettings();
-};
-img.onerror = () => URL.revokeObjectURL(url); img.src = url;
+  const f = e.target.files[0]; e.target.value = ""; if (!f || demo) return;
+  const img = new Image(), url = URL.createObjectURL(f);
+  img.onload = () => {
+    const s = 200, cv = el("canvas", {width: s, height: s}), m = Math.min(img.width, img.height);
+    cv.getContext("2d").drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, s, s); URL.revokeObjectURL(url);
+    setCfg({foto: cv.toDataURL("image/jpeg", 0.82)}); syncSettings();
+  };
+  img.onerror = () => URL.revokeObjectURL(url); img.src = url;
 };
 function renderFb() {
-$("stFbList").replaceChildren(...all("c").sort((a, b) => b.ts - a.ts).slice(0, 8).map(c => el("div", {class: "item", style: "padding:10px"}, el("div", {class: "sub"}, fdate(c.fecha)), el("div", {style: "white-space:pre-wrap;overflow-wrap:anywhere"}, c.texto))));
+  $("stFbList").replaceChildren(...all("c").sort((a, b) => b.ts - a.ts).slice(0, 8).map(c => el("div", {class: "item", style: "padding:10px"}, el("div", {class: "sub"}, fdate(c.fecha)), el("div", {style: "white-space:pre-wrap;overflow-wrap:anywhere"}, c.texto))));
 }
 $("stFbSend").onclick = () => {
-const tx = $("stFbText").value.trim(); if (!tx) return toast(t("fb_empty")); if (demo) return;
-write(uid("c"), {kind: "c", texto: tx, fecha: today(), ts: Date.now()}); $("stFbText").value = ""; renderFb(); toast(t("fb_sent"));
+  const tx = $("stFbText").value.trim(); if (!tx) return toast(t("fb_empty")); if (demo) return;
+  write(uid("c"), {kind: "c", texto: tx, fecha: today(), ts: Date.now()}); $("stFbText").value = ""; renderFb(); toast(t("fb_sent"));
 };
 $("stLogout").onclick = logout;
+
 /* ---------- ejemplo y copias ---------- */
 $("demoBtn").onclick = () => {
-if (demo) return;
-real = {data}; demo = true; const d0 = today(), first = d0.slice(0, 8) + "01";
-data = {cfg: C(), d_1: {kind: "d", tipo: "Personal", nombre: "Carlos (demo)", monto: 500000, fecha: first, abonos: [{monto: 200000, fecha: d0}]}, d_2: {kind: "d", tipo: "Servicio", nombre: "Energía (demo)", monto: 85000, fecha: first, vence: d0, abonos: []}, d_3: {kind: "d", tipo: "Servicio", nombre: "Internet (demo)", monto: 70000, fecha: first, abonos: [{monto: 70000, fecha: d0}]},
-g_1: {kind: "g", nombre: "Supermercado (demo)", monto: 123050, fecha: d0, categoria: "Comida", pagado: true}, g_2: {kind: "g", nombre: "Transporte (demo)", monto: 30000, fecha: first, categoria: "Transporte", pagado: true}};
-$("ovSettings").hidden = true; setTab("home");
+  if (demo) return;
+  real = {data}; demo = true; const d0 = today(), first = d0.slice(0, 8) + "01";
+  data = {cfg: C(), d_1: {kind: "d", tipo: "Personal", nombre: "Carlos (demo)", monto: 500000, fecha: first, abonos: [{monto: 200000, fecha: d0}]}, d_2: {kind: "d", tipo: "Servicio", nombre: "Energía (demo)", monto: 85000, fecha: first, vence: d0, abonos: []}, d_3: {kind: "d", tipo: "Servicio", nombre: "Internet (demo)", monto: 70000, fecha: first, abonos: [{monto: 70000, fecha: d0}]},
+    g_1: {kind: "g", nombre: "Supermercado (demo)", monto: 123050, fecha: d0, categoria: "Comida", pagado: true}, g_2: {kind: "g", nombre: "Transporte (demo)", monto: 30000, fecha: first, categoria: "Transporte", pagado: true}};
+  $("ovSettings").hidden = true; setTab("home");
 };
 $("exitdemo").onclick = () => { demo = false; data = real.data; real = null; resetD(); resetG(); render(); };
 $("bkOut").onclick = () => { if (demo) return toast(t("bk_demo")); saveBlob("copia-mis-finanzas-" + today() + ".json", new Blob([JSON.stringify(data)], {type: "application/json"})); };
 $("bkIn").onclick = () => demo ? toast(t("bk_demo")) : $("bkFile").click();
-("bkFile").onchange = async e => {
-const f = e.target.files[0]; e.target.value = ""; if (!f) return;
-try {
-const obj = JSON.parse(await f.text()); let n = 0;
-for (const [id, v] of Object.entries(obj)) {
-if (!v || !/^[dgfmc]_\w+/.test(id)) continue;
-const ok = (v.kind === "d" && typeof v.nombre === "string" && Number.isFinite(v.monto) && okDate(v.fecha) && Array.isArray(v.abonos ?? []))
-|| (v.kind === "g" && typeof v.nombre === "string" && Number.isFinite(v.monto) && okDate(v.fecha) && typeof v.categoria === "string")
-|| (v.kind === "f" && typeof v.nombre === "string" && Number.isFinite(v.monto)) || (v.kind === "m" && typeof v.nombre === "string" && Number.isFinite(v.objetivo)) || (v.kind === "c" && typeof v.texto === "string");
-if (ok) { write(id, v); n++; }
-}
-toast(n ? t("restored", n) : t("restore_bad"));
-} catch { toast(t("restore_read")); }
+$("bkFile").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  try {
+    const obj = JSON.parse(await f.text()); let n = 0;
+    for (const [id, v] of Object.entries(obj)) {
+      if (!v || !/^[dgfmc]_\w+$/.test(id)) continue;
+      const ok = (v.kind === "d" && typeof v.nombre === "string" && Number.isFinite(v.monto) && okDate(v.fecha) && Array.isArray(v.abonos ?? []))
+        || (v.kind === "g" && typeof v.nombre === "string" && Number.isFinite(v.monto) && okDate(v.fecha) && typeof v.categoria === "string")
+        || (v.kind === "f" && typeof v.nombre === "string" && Number.isFinite(v.monto)) || (v.kind === "m" && typeof v.nombre === "string" && Number.isFinite(v.objetivo)) || (v.kind === "c" && typeof v.texto === "string");
+      if (ok) { write(id, v); n++; }
+    }
+    toast(n ? t("restored", n) : t("restore_bad"));
+  } catch { toast(t("restore_read")); }
 };
+
 /* ---------- asistente ---------- */
 let aiChat = null, aiBusy = false, aiModelIdx = 0;
 function bubble(cls, text) { const b = el("div", {class: "msg " + cls}); b.textContent = text; $("aiLog").append(b); $("aiLog").scrollTop = 1e9; return b; }
 const helloTxt = () => C().nombre ? t("ai_hello", C().nombre) : t("ai_hello0");
-$("aiFab").onclick = () => { $("aiTease").hidden = true; ("aiPanel").hidden = false; if (!("aiLog").children.length) $("aiLog").append(el("div", {class: "msg a"}, el("span", {class: "wave"}, "👋"), " " + helloTxt())); };
-function tease() { if (teased || ("app").hidden || !("aiPanel").hidden) return; teased = true; const b = $("aiTease"); b.replaceChildren(el("span", {class: "wave"}, "👋"), " " + helloTxt()); b.hidden = false; setTimeout(() => b.hidden = true, 8000); }
+$("aiFab").onclick = () => { $("aiTease").hidden = true; $("aiPanel").hidden = false; if (!$("aiLog").children.length) $("aiLog").append(el("div", {class: "msg a"}, el("span", {class: "wave"}, "👋"), " " + helloTxt())); };
+function tease() { if (teased || $("app").hidden || !$("aiPanel").hidden) return; teased = true; const b = $("aiTease"); b.replaceChildren(el("span", {class: "wave"}, "👋"), " " + helloTxt()); b.hidden = false; setTimeout(() => b.hidden = true, 8000); }
 $("aiTease").onclick = () => $("aiFab").click();
 $("aiClose").onclick = () => $("aiPanel").hidden = true;
 function sysPrompt() {
-const ds = all("d"), tot = sum(ds, total), paid = sum(ds, paidOf);
-let s = "Eres el asistente de ayuda de la app «Mis finanzas» (control de deudas, gastos, gastos fijos, metas de ahorro y reportes). Responde SOLO dudas sobre cómo usar la app y finanzas personales básicas (presupuesto, ahorro, manejo de deudas). Sé breve (máximo 6 líneas), claro y amable. No des asesoría legal, fiscal ni de inversiones; si te piden otra cosa, explica con cortesía que solo puedes ayudar con la app y finanzas personales. Responde en " + (lang === "en" ? "inglés" : "español") + ". Funciones de la app: botón + (abajo) para agregar; deudas con abonos, otras cuentas con la misma persona o servicio y recordatorio al calendario; las pagadas pasan a la lista Pagadas; gastos por día/mes/año con gráfico y otros gastos dentro de una misma cuenta; gastos fijos mensuales; metas de ahorro; reportes en Excel y PDF; configuración con tema, color, idioma, PIN/Face ID y comentarios.";
-if (C().aiCtx) s += " Datos del usuario (sin nombres): " + ds.length + " deudas, total " + (tot / 100).toFixed(2) + ", pagado " + (paid / 100).toFixed(2) + ", pendiente " + ((tot - paid) / 100).toFixed(2) + " " + cur() + ".";
-return s;
+  const ds = all("d"), tot = sum(ds, total), paid = sum(ds, paidOf);
+  let s = "Eres el asistente de ayuda de la app «Mis finanzas» (control de deudas, gastos, gastos fijos, metas de ahorro y reportes). Responde SOLO dudas sobre cómo usar la app y finanzas personales básicas (presupuesto, ahorro, manejo de deudas). Sé breve (máximo 6 líneas), claro y amable. No des asesoría legal, fiscal ni de inversiones; si te piden otra cosa, explica con cortesía que solo puedes ayudar con la app y finanzas personales. Responde en " + (lang === "en" ? "inglés" : "español") + ". Funciones de la app: botón + (abajo) para agregar; deudas con abonos, otras cuentas con la misma persona o servicio y recordatorio al calendario; las pagadas pasan a la lista Pagadas; gastos por día/mes/año con gráfico y otros gastos dentro de una misma cuenta; gastos fijos mensuales; metas de ahorro; reportes en Excel y PDF; configuración con tema, color, idioma, PIN/Face ID y comentarios.";
+  if (C().aiCtx) s += " Datos del usuario (sin nombres): " + ds.length + " deudas, total " + (tot / 100).toFixed(2) + ", pagado " + (paid / 100).toFixed(2) + ", pendiente " + ((tot - paid) / 100).toFixed(2) + " " + cur() + ".";
+  return s;
 }
 function localAnswer(q) {
-q = q.toLowerCase();
-const hit = T[lang].faq.find(([ks]) => ks.some(k => q.includes(k)));
-return hit ? hit[1] : t("ai_nofind");
+  q = q.toLowerCase();
+  const hit = T[lang].faq.find(([ks]) => ks.some(k => q.includes(k)));
+  return hit ? hit[1] : t("ai_nofind");
 }
 async function askAI(q) {
-if (!fbApp) throw new Error("no-ai");
-const M = await import(FB + "ai.js"), ai = M.getAI(fbApp, {backend: new M.GoogleAIBackend()});
-let last;
-for (let i = aiModelIdx; i < AI_MODELS.length; i++) {
-const modelName = AI_MODELS[i];
-try {
-if (!aiChat || aiModelIdx !== i) {
-aiModelIdx = i;
-aiChat = M.getGenerativeModel(ai, {model: modelName, systemInstruction: sysPrompt()}).startChat({history: []});
-}
-const r = await aiChat.sendMessage(q);
-return r.response.text();
-} catch (e) {
-last = e;
-aiChat = null;
-if (!/not.?found|404|429|resource.?exhausted|quota|unsupported|invalid model|is not/i.test(String(e && (e.message || e)))) throw e;
-}
-}
-throw last || new Error("no-model");
+  if (!fbApp) throw new Error("no-ai");
+  const M = await import(FB + "ai.js"), ai = M.getAI(fbApp, {backend: new M.GoogleAIBackend()});
+  let last;
+  for (let i = aiModelIdx; i < AI_MODELS.length; i++) {
+    const modelName = AI_MODELS[i];
+    try {
+      if (!aiChat || aiModelIdx !== i) {
+        aiModelIdx = i;
+        aiChat = M.getGenerativeModel(ai, {model: modelName, systemInstruction: sysPrompt()}).startChat({history: []});
+      }
+      const r = await aiChat.sendMessage(q);
+      return r.response.text();
+    } catch (e) {
+      last = e;
+      aiChat = null;
+      if (!/not.?found|404|429|resource.?exhausted|quota|unsupported|invalid model|is not/i.test(String(e && (e.message || e)))) throw e;
+    }
+  }
+  throw last || new Error("no-model");
 }
 $("aiForm").onsubmit = async e => {
-e.preventDefault(); const q = $("aiIn").value.trim(); if (!q || aiBusy) return;
-$("aiIn").value = ""; bubble("u", q); aiBusy = true; $("aiSend").disabled = true;
-const w = bubble("a", t("ai_wait"));
-try { w.textContent = (await askAI(q)).trim() || t("ai_nofind"); }
-catch (e) { console.warn("AI error", e); w.textContent = t("ai_off") + "\n" + localAnswer(q); const info = String((e && (e.code ? e.code + ": " : "") + (e && e.message || e)) || "").slice(0, 170); w.append(el("div", {class: "diag"}, t("ai_diag") + ": " + info)); }
-aiBusy = false; $("aiSend").disabled = false; $("aiLog").scrollTop = 1e9;
+  e.preventDefault(); const q = $("aiIn").value.trim(); if (!q || aiBusy) return;
+  $("aiIn").value = ""; bubble("u", q); aiBusy = true; $("aiSend").disabled = true;
+  const w = bubble("a", t("ai_wait"));
+  try { w.textContent = (await askAI(q)).trim() || t("ai_nofind"); }
+  catch (e) { console.warn("AI error", e); w.textContent = t("ai_off") + "\n" + localAnswer(q); const info = String((e && (e.code ? e.code + ": " : "") + (e && e.message || e)) || "").slice(0, 170); w.append(el("div", {class: "diag"}, t("ai_diag") + ": " + info)); }
+  aiBusy = false; $("aiSend").disabled = false; $("aiLog").scrollTop = 1e9;
 };
+
 /* ---------- actualizaciones ---------- */
 async function checkUpdate(manual) {
-if (!CONFIG) return;
-try {
-const r = await fetch("version.json?t=" + Date.now(), {cache: "no-store"}), j = await r.json();
-if (j && j.version && j.version !== VERSION) { $("updTxt").textContent = t("upd_new"); $("updBar").hidden = false; if (manual) toast(t("upd_new")); }
-else if (manual) toast(t("upd_none"));
-} catch { if (manual) toast(t("upd_fail")); }
+  if (!CONFIG) return;
+  try {
+    const r = await fetch("version.json?t=" + Date.now(), {cache: "no-store"}), j = await r.json();
+    if (j && j.version && j.version !== VERSION) { $("updTxt").textContent = t("upd_new"); $("updBar").hidden = false; if (manual) toast(t("upd_new")); }
+    else if (manual) toast(t("upd_none"));
+  } catch { if (manual) toast(t("upd_fail")); }
 }
 $("stUpd").onclick = () => checkUpdate(true);
 $("updGo").onclick = async () => {
-try { if (window.caches) for (const k of await caches.keys()) await caches.delete(k); } catch {}
-location.replace(location.pathname + "?v=" + Date.now());
+  try { if (window.caches) for (const k of await caches.keys()) await caches.delete(k); } catch {}
+  location.replace(location.pathname + "?v=" + Date.now());
 };
 if (location.search.startsWith("?v=")) { try { history.replaceState(null, "", location.pathname); } catch {} }
 document.addEventListener("visibilitychange", () => { if (!document.hidden && loggedIn) checkUpdate(false); });
+
 /* ---------- arranque ---------- */
 init();
 })();
