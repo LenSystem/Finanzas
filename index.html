@@ -1107,18 +1107,22 @@ function localAnswer(q) {
   const hit = T[lang].faq.find(([ks]) => ks.some(k => q.includes(k)));
   return hit ? hit[1] : t("ai_nofind");
 }
-async function askAI(q) {
-  if (!fbApp) throw new Error("no-ai");
-  const M = await import(FB + "ai.js"), ai = M.getAI(fbApp, {backend: new M.GoogleAIBackend()});
-  let last;
-  for (; aiModelIdx < AI_MODELS.length; aiModelIdx++) {
-    try {
-      if (!aiChat) aiChat = M.getGenerativeModel(ai, {model: AI_MODELS[aiModelIdx], systemInstruction: sysPrompt()}).startChat({history: []});
-      const r = await aiChat.sendMessage(q); return r.response.text();
-    } catch (e) { last = e; aiChat = null; if (!/not.?found|404|unsupported|invalid model|is not/i.test(String(e && (e.message || e)))) throw e; }
+  async function askAI(q) {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${CONFIG.apiKey}`;
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{
+          role: "user",
+          parts: [{ text: "Eres un asistente financiero útil. Responde corto y claro en español.\nUsuario: " + q }]
+        }]
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data?.error?.message || "Error API");
+    return data?.candidates?.[0]?.content?.parts?.[0]?.text || "No obtuve respuesta.";
   }
-  throw last || new Error("no-model");
-}
 $("aiForm").onsubmit = async e => {
   e.preventDefault(); const q = $("aiIn").value.trim(); if (!q || aiBusy) return;
   $("aiIn").value = ""; bubble("u", q); aiBusy = true; $("aiSend").disabled = true;
