@@ -5,13 +5,13 @@
 <title>Mis finanzas</title>
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icono-512.png"><link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-title" content="Mis finanzas"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#f4f5f7">
+<meta name="theme-color" id="metaTheme" content="#f4f5f7">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#f4f5f7;--card:#ffffff;--field:#f7f8fa;--ink:#18212d;--muted:#66717f;--line:#e2e5ea;--jade:#2b59c3;--on:#fff;--coral:#b4412f;--coral-soft:#f7e9e6;--jade-soft:color-mix(in srgb,var(--jade) 10%,var(--card));
+:root{--bg:#f4f5f7;--card:#ffffff;--field:#f7f8fa;--ink:#18212d;--muted:#66717f;--line:#e2e5ea;--jade:#2b59c3;--jade-text:#2b59c3;--on:#fff;--coral:#b4412f;--coral-soft:#f7e9e6;--jade-soft:color-mix(in srgb,var(--jade-text) 11%,var(--card));
 --display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){html:not([data-theme="light"]){--bg:#0f1319;--card:#171c24;--field:#1c222c;--ink:#e7ebf1;--muted:#8f9bac;--line:#272f3b;--jade:#7ea3f2;--on:#0f1319;--coral:#f0907c;--coral-soft:#33211f;color-scheme:dark}}
-html[data-theme="dark"]{--bg:#0f1319;--card:#171c24;--field:#1c222c;--ink:#e7ebf1;--muted:#8f9bac;--line:#272f3b;--jade:#7ea3f2;--on:#0f1319;--coral:#f0907c;--coral-soft:#33211f;color-scheme:dark}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]){--bg:#0f1319;--card:#171c24;--field:#1c222c;--ink:#e7ebf1;--muted:#8f9bac;--line:#272f3b;--jade:#7ea3f2;--jade-text:#7ea3f2;--on:#0f1319;--coral:#f0907c;--coral-soft:#33211f;color-scheme:dark}}
+html[data-theme="dark"]{--bg:#0f1319;--card:#171c24;--field:#1c222c;--ink:#e7ebf1;--muted:#8f9bac;--line:#272f3b;--jade:#7ea3f2;--jade-text:#7ea3f2;--on:#0f1319;--coral:#f0907c;--coral-soft:#33211f;color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--body)}
@@ -30,7 +30,7 @@ button.pri{background:var(--jade);border-color:var(--jade);color:var(--on);font-
 button.link{border:0;background:none;padding:4px 6px;color:var(--muted);text-decoration:underline;font-weight:400}
 button.link.danger{color:var(--coral)}
 button:disabled{opacity:.5;cursor:default}
-:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+:focus-visible{outline:2px solid var(--jade-text);outline-offset:2px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .who{display:flex;align-items:center;gap:12px;min-width:0}
 .who h1{font-size:1.3rem}
@@ -46,8 +46,8 @@ button:disabled{opacity:.5;cursor:default}
 .stats b{display:block;font-size:1rem;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 nav.tabs{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line)}
 nav.tabs button{border:0;background:none;border-radius:0;padding:10px 2px;font-size:.9rem;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
-nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--jade);font-weight:600}
-section.tab{display:flex;flex-direction:column;gap:14px}
+nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--jade-text);font-weight:600}
+section.tab,.stack-col{display:flex;flex-direction:column;gap:14px}
 form.card,.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted);min-width:0}
@@ -59,15 +59,15 @@ label input,label select,label textarea{color:var(--ink);font-size:1rem}
 .seg button{flex:1;border:0;background:none;padding:8px 6px;font-size:.9rem;color:var(--muted)}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 0 0 1px var(--line)}
 .chips button{font-size:.9rem;padding:7px 12px;color:var(--muted)}
-.chips button[aria-pressed=true]{background:var(--jade-soft);border-color:var(--jade);color:var(--jade)}
+.chips button[aria-pressed=true]{background:var(--jade-soft);border-color:var(--jade-text);color:var(--jade-text)}
 .item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .item .name{font-weight:600;font-size:1.02rem;overflow-wrap:anywhere}
 .amt{font:600 1.15rem var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
 .sub{color:var(--muted);font-size:.85rem;overflow-wrap:anywhere}
 .mini{height:6px;background:var(--line);border-radius:99px;overflow:hidden}.mini i{display:block;height:100%;background:var(--jade);border-radius:99px}
 .tag{font-size:.75rem;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--coral-soft);color:var(--coral);white-space:nowrap}
-.tag.ok{background:var(--jade-soft);color:var(--jade)}
-.stamp{font:600 .8rem var(--body);color:var(--jade);border:1px solid var(--jade);border-radius:99px;padding:2px 11px;display:inline-block}
+.tag.ok{background:var(--jade-soft);color:var(--jade-text)}
+.stamp{font:600 .8rem var(--body);color:var(--jade-text);border:1px solid var(--jade-text);border-radius:99px;padding:2px 11px;display:inline-block}
 @keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-10deg)}50%{transform:rotate(8deg)}}
 .wave{display:inline-block;transform-origin:70% 70%;animation:wave 2s ease-in-out 1}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -81,7 +81,7 @@ details.det .inner{display:flex;flex-direction:column;gap:10px;padding-top:10px}
 .subrow{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:.92rem}
 .donutbox{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .donut{width:160px;height:160px;flex:none}
-.donut text{fill:var(--ink);font:600 4.2px var(--display);text-anchor:middle}
+.donut text{fill:var(--ink);font:600 4px var(--display);text-anchor:middle}
 .donut text.s{fill:var(--muted);font:400 2.6px var(--body)}
 .legend{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;flex:1;min-width:150px;font-size:.88rem}
 .legend li{display:flex;gap:8px;align-items:center;justify-content:space-between}
@@ -92,7 +92,7 @@ table{border-collapse:collapse;width:100%;font-size:.85rem;font-variant-numeric:
 th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--muted);font-weight:600}
 td.n,th.n{text-align:right;white-space:nowrap}
-.avatar{width:44px;height:44px;border-radius:50%;background:var(--jade-soft);color:var(--jade);display:grid;place-items:center;font:600 1.1rem var(--display);overflow:hidden;flex:none}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--jade-soft);color:var(--jade-text);display:grid;place-items:center;font:600 1.1rem var(--display);overflow:hidden;flex:none}
 .avatar.sm{width:40px;height:40px;font-size:1rem}
 .avatar.big{width:64px;height:64px;font-size:1.5rem}
 .avatar img{width:100%;height:100%;object-fit:cover}
@@ -103,12 +103,15 @@ footer.pie img{width:28px;height:28px;border-radius:7px}
 #login img.lg{align-self:center;width:96px;height:96px;border-radius:22px}
 #login .sub{margin:0}
 .ov{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;padding-block:calc(20px + env(safe-area-inset-top,0px)) calc(30px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+#ovLock{z-index:100}
+#ovBye{z-index:95}
 .ov .in{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 .ov.center .in{min-height:80vh;justify-content:center;text-align:center;align-items:center}
 .ov.center img.logo{width:96px;height:96px;border-radius:22px}
 .sw{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .sw button{width:34px;height:34px;border-radius:50%;padding:0;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line)}
 .sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.sw input[type=color]{width:48px!important;flex:none}
 .sg{display:flex;flex-direction:column;gap:8px}
 .sgt{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0 4px}
 .card.list{padding:4px 16px;display:flex;flex-direction:column}
@@ -130,17 +133,18 @@ footer.pie img{width:28px;height:28px;border-radius:7px}
 .fab.plus svg{width:26px;height:26px;transition:transform .2s}
 .fab.plus[aria-expanded=true] svg{transform:rotate(45deg)}
 .tease{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:31;max-width:min(260px,70vw);text-align:left;background:var(--ink);color:var(--bg);border:0;border-radius:14px 14px 4px 14px;padding:10px 14px;font-weight:500;box-shadow:0 4px 16px #0003}
-.chat{position:fixed;inset:auto 0 0 0;z-index:45;max-width:560px;margin:0 auto;height:min(78vh,620px);background:var(--card);border:1px solid var(--line);border-radius:18px 18px 0 0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -8px 30px #0004}
-.chat header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.chat{position:fixed;inset:auto 0 0 0;z-index:45;max-width:560px;margin:0 auto;height:min(78vh,620px);height:min(78dvh,620px);background:var(--card);border:1px solid var(--line);border-radius:18px 18px 0 0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -8px 30px #0004}
+.chat header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.chat header .head-actions{display:flex;gap:6px;align-items:center}
+.chat header .head-actions button{padding:6px 10px;font-size:.85rem}
 .log{flex:1;overflow:auto;padding:12px 16px;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:88%;padding:9px 12px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.95rem}
+.msg{max-width:88%;padding:9px 12px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.95rem;line-height:1.45}
 .msg.u{align-self:flex-end;background:var(--jade);color:var(--on)}
 .msg.a{align-self:flex-start;background:var(--field);border:1px solid var(--line)}
 .msg .diag{margin-top:8px;font-size:.75rem;color:var(--muted)}
 .chat form{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;max-width:90%;z-index:60}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;max-width:90%;z-index:120;box-shadow:0 4px 16px #0003}
 @media (max-width:520px){.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}nav.tabs button{font-size:.8rem}.donutbox{flex-direction:column;align-items:stretch}.donut{align-self:center}.legend{min-width:0;width:100%}}
-.sw input[type=color]{width:48px!important;flex:none}
 </style></head>
 <body>
 
@@ -182,20 +186,20 @@ footer.pie img{width:28px;height:28px;border-radius:7px}
   </div>
 
   <nav class="tabs" role="tablist">
-    <button role="tab" data-tab="home" aria-selected="true" data-t="tab_home"></button>
-    <button role="tab" data-tab="deudas" aria-selected="false" data-t="tab_debts"></button>
-    <button role="tab" data-tab="gastos" aria-selected="false" data-t="tab_exp"></button>
-    <button role="tab" data-tab="ahorro" aria-selected="false" data-t="tab_save"></button>
-    <button role="tab" data-tab="reporte" aria-selected="false" data-t="tab_rep"></button>
+    <button id="tab-btn-home" role="tab" data-tab="home" aria-controls="home" aria-selected="true" data-t="tab_home"></button>
+    <button id="tab-btn-deudas" role="tab" data-tab="deudas" aria-controls="deudas" aria-selected="false" tabindex="-1" data-t="tab_debts"></button>
+    <button id="tab-btn-gastos" role="tab" data-tab="gastos" aria-controls="gastos" aria-selected="false" tabindex="-1" data-t="tab_exp"></button>
+    <button id="tab-btn-ahorro" role="tab" data-tab="ahorro" aria-controls="ahorro" aria-selected="false" tabindex="-1" data-t="tab_save"></button>
+    <button id="tab-btn-reporte" role="tab" data-tab="reporte" aria-controls="reporte" aria-selected="false" tabindex="-1" data-t="tab_rep"></button>
   </nav>
 
-  <section class="tab" id="home">
+  <section class="tab" id="home" role="tabpanel" aria-labelledby="tab-btn-home">
     <div id="alertBox"></div>
     <div class="card" style="display:flex;flex-direction:column;gap:12px"><h2 data-t="home_chart"></h2><div id="homeChart"></div></div>
     <div id="goalsHome"></div>
   </section>
 
-  <section class="tab" id="deudas" hidden>
+  <section class="tab" id="deudas" role="tabpanel" aria-labelledby="tab-btn-deudas" hidden>
     <form id="fd" class="card" autocomplete="off" hidden>
       <h2 id="fdTitle" style="margin-bottom:10px"></h2>
       <div class="grid">
@@ -209,16 +213,16 @@ footer.pie img{width:28px;height:28px;border-radius:7px}
       <p class="sub" id="dSubNote" hidden data-t="has_subs"></p>
       <div class="row" style="margin-top:12px"><button class="pri" id="dSave" data-t="save_debt"></button><button type="button" id="dCancel" data-t="cancel"></button></div>
     </form>
-    <div class="seg" id="dSeg"><button data-s="pend" aria-pressed="true"></button><button data-s="ok" aria-pressed="false"></button></div>
+    <div class="seg" id="dSeg"><button type="button" data-s="pend" aria-pressed="true"></button><button type="button" data-s="ok" aria-pressed="false"></button></div>
     <div class="row chips" id="dFil">
-      <button data-f="todas" aria-pressed="true" data-t="f_all"></button><button data-f="Personal" aria-pressed="false" data-t="f_personal"></button><button data-f="Servicio" aria-pressed="false" data-t="f_service"></button>
+      <button type="button" data-f="todas" aria-pressed="true" data-t="f_all"></button><button type="button" data-f="Personal" aria-pressed="false" data-t="f_personal"></button><button type="button" data-f="Servicio" aria-pressed="false" data-t="f_service"></button>
     </div>
-    <section class="tab" id="dList"></section>
+    <div class="stack-col" id="dList"></div>
   </section>
 
-  <section class="tab" id="gastos" hidden>
-    <div class="seg" id="gSubSeg"><button data-g="g" aria-pressed="true" data-t="sub_exp"></button><button data-g="f" aria-pressed="false" data-t="sub_fixed"></button></div>
-    <div id="gBlock" class="tab" style="display:flex;flex-direction:column;gap:14px">
+  <section class="tab" id="gastos" role="tabpanel" aria-labelledby="tab-btn-gastos" hidden>
+    <div class="seg" id="gSubSeg"><button type="button" data-g="g" aria-pressed="true" data-t="sub_exp"></button><button type="button" data-g="f" aria-pressed="false" data-t="sub_fixed"></button></div>
+    <div id="gBlock" class="stack-col">
       <form id="fg" class="card" autocomplete="off" hidden>
         <h2 id="fgTitle" style="margin-bottom:10px"></h2>
         <div class="grid">
@@ -231,14 +235,14 @@ footer.pie img{width:28px;height:28px;border-radius:7px}
         <div class="row" style="margin-top:12px"><button class="pri" id="gSave" data-t="save_exp"></button><button type="button" id="gCancel" data-t="cancel"></button></div>
       </form>
       <div class="card" style="display:flex;flex-direction:column;gap:12px">
-        <div class="row chips" id="gMode"><button data-m="dia" aria-pressed="false" data-t="m_day"></button><button data-m="mes" aria-pressed="true" data-t="m_month"></button><button data-m="anio" aria-pressed="false" data-t="m_year"></button></div>
-        <div class="row between"><button id="gPrev" data-ta="prev">‹</button><h2 id="gPer"></h2><button id="gNext" data-ta="next">›</button></div>
+        <div class="row chips" id="gMode"><button type="button" data-m="dia" aria-pressed="false" data-t="m_day"></button><button type="button" data-m="mes" aria-pressed="true" data-t="m_month"></button><button type="button" data-m="anio" aria-pressed="false" data-t="m_year"></button></div>
+        <div class="row between"><button type="button" id="gPrev" data-ta="prev">‹</button><h2 id="gPer"></h2><button type="button" id="gNext" data-ta="next">›</button></div>
         <div class="row between"><span class="sub" id="gSum"></span><span class="amt" id="gTot"></span></div>
         <div id="gChart"></div>
       </div>
-      <section class="tab" id="gList"></section>
+      <div class="stack-col" id="gList"></div>
     </div>
-    <div id="fBlock" class="tab" style="display:flex;flex-direction:column;gap:14px" hidden>
+    <div id="fBlock" class="stack-col" hidden>
       <form id="ff" class="card" autocomplete="off" hidden>
         <h2 style="margin-bottom:6px" data-t="fixed_new"></h2>
         <p class="sub" style="margin:0 0 10px" data-t="fixed_help"></p>
@@ -250,11 +254,11 @@ footer.pie img{width:28px;height:28px;border-radius:7px}
         </div>
         <div class="row" style="margin-top:12px"><button class="pri" data-t="save_fixed"></button><button type="button" id="fCancel" data-t="cancel"></button></div>
       </form>
-      <section class="tab" id="fList"></section>
+      <div class="stack-col" id="fList"></div>
     </div>
   </section>
 
-  <section class="tab" id="ahorro" hidden>
+  <section class="tab" id="ahorro" role="tabpanel" aria-labelledby="tab-btn-ahorro" hidden>
     <form id="fm" class="card" autocomplete="off" hidden>
       <h2 style="margin-bottom:10px" data-t="goal_new"></h2>
       <div class="grid">
@@ -263,10 +267,10 @@ footer.pie img{width:28px;height:28px;border-radius:7px}
       </div>
       <div class="row" style="margin-top:12px"><button class="pri" data-t="goal_save"></button><button type="button" id="mCancel" data-t="cancel"></button></div>
     </form>
-    <section class="tab" id="mList"></section>
+    <div class="stack-col" id="mList"></div>
   </section>
 
-  <section class="tab" id="reporte" hidden>
+  <section class="tab" id="reporte" role="tabpanel" aria-labelledby="tab-btn-reporte" hidden>
     <form id="fr" class="card">
       <h2 style="margin-bottom:10px" data-t="rep_ask"></h2>
       <div class="grid">
@@ -285,37 +289,37 @@ footer.pie img{width:28px;height:28px;border-radius:7px}
 </div>
 
 <!-- Candado -->
-<div class="ov center" id="ovLock" hidden><div class="in">
+<div class="ov center" id="ovLock" role="dialog" aria-modal="true" aria-labelledby="lockTitleH" hidden><div class="in">
   <img class="logo" src="icono-512.png" alt="">
-  <h2 data-t="lock_title"></h2>
-  <button class="pri" id="lockFace" data-t="lock_face" hidden></button>
+  <h2 id="lockTitleH" data-t="lock_title"></h2>
+  <button type="button" class="pri" id="lockFace" data-t="lock_face" hidden></button>
   <label style="width:100%"><span data-t="lock_pin"></span><input id="lockPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" style="text-align:center;font-size:1.4rem;letter-spacing:.4em"></label>
   <div class="note" id="lockErr" role="alert" hidden></div>
 </div></div>
 
 <!-- Bienvenida -->
-<div class="ov center" id="ovWelcome" hidden><div class="in">
+<div class="ov center" id="ovWelcome" role="dialog" aria-modal="true" aria-labelledby="wlHi" hidden><div class="in">
   <img class="logo" src="icono-512.png" alt="">
   <h1 id="wlHi"></h1>
   <div id="wlAsk" style="width:100%;display:flex;flex-direction:column;gap:8px"><label><span data-t="wl_ask"></span><input id="wlName" maxlength="30"></label></div>
-  <button class="pri" id="wlGo" style="font-size:1.1rem;padding:12px 28px" data-t="wl_go"></button>
+  <button type="button" class="pri" id="wlGo" style="font-size:1.1rem;padding:12px 28px" data-t="wl_go"></button>
 </div></div>
 
 <!-- Despedida -->
-<div class="ov center" id="ovBye" hidden><div class="in">
+<div class="ov center" id="ovBye" role="dialog" aria-modal="true" aria-labelledby="byeMsg" hidden><div class="in">
   <img class="logo" src="icono-512.png" alt="">
   <h1 id="byeMsg"></h1><p class="sub" data-t="bye_sub"></p>
 </div></div>
 
 <!-- Configuración -->
-<div class="ov" id="ovSettings" hidden><div class="in">
-  <div class="row between"><h1 data-t="set_title"></h1><button id="stClose" data-t="close"></button></div>
-  <button id="stHome" class="navrow"><span data-t="set_home"></span><span aria-hidden="true">›</span></button>
+<div class="ov" id="ovSettings" role="dialog" aria-modal="true" aria-labelledby="stTitleH" hidden><div class="in">
+  <div class="row between"><h1 id="stTitleH" data-t="set_title"></h1><button type="button" id="stClose" data-t="close"></button></div>
+  <button type="button" id="stHome" class="navrow"><span data-t="set_home"></span><span aria-hidden="true">›</span></button>
 
   <section class="sg"><h3 class="sgt" data-t="set_profile"></h3>
     <div class="card list">
       <div class="prof"><div class="avatar big" id="stAvatar"></div>
-        <div class="stack"><label class="btn"><input type="file" id="stFoto" accept="image/*" style="display:none"><span data-t="set_photo"></span></label><button id="stQuitar" class="link danger" data-t="set_photo_rm"></button></div></div>
+        <div class="stack"><label class="btn"><input type="file" id="stFoto" accept="image/*" style="display:none"><span data-t="set_photo"></span></label><button type="button" id="stQuitar" class="link danger" data-t="set_photo_rm"></button></div></div>
       <label class="line"><span data-t="set_name"></span><input id="stNombre" maxlength="30"></label>
       <label class="line"><span data-t="set_cur"></span><select id="stMoneda"><option value="L">L (lempira)</option><option value="$">$ (dólar)</option><option value="Q">Q (quetzal)</option><option value="€">€ (euro)</option></select></label>
     </div>
@@ -323,9 +327,9 @@ footer.pie img{width:28px;height:28px;border-radius:7px}
 
   <section class="sg"><h3 class="sgt" data-t="set_look"></h3>
     <div class="card list">
-      <div class="line col"><span data-t="set_theme"></span><div class="seg" id="stTema"><button data-v="light" aria-pressed="false" data-t="th_light"></button><button data-v="dark" aria-pressed="false" data-t="th_dark"></button><button data-v="system" aria-pressed="true" data-t="th_auto"></button></div></div>
+      <div class="line col"><span data-t="set_theme"></span><div class="seg" id="stTema"><button type="button" data-v="light" aria-pressed="false" data-t="th_light"></button><button type="button" data-v="dark" aria-pressed="false" data-t="th_dark"></button><button type="button" data-v="system" aria-pressed="true" data-t="th_auto"></button></div></div>
       <div class="line col"><span data-t="set_color"></span><div class="sw" id="stColors"></div></div>
-      <div class="line col"><span data-t="set_lang"></span><div class="seg" id="stIdioma"><button data-v="es" aria-pressed="true">Español</button><button data-v="en" aria-pressed="false">English</button></div></div>
+      <div class="line col"><span data-t="set_lang"></span><div class="seg" id="stIdioma"><button type="button" data-v="es" aria-pressed="true">Español</button><button type="button" data-v="en" aria-pressed="false">English</button></div></div>
     </div>
   </section>
 
@@ -334,7 +338,7 @@ footer.pie img{width:28px;height:28px;border-radius:7px}
       <div class="line col"><span data-t="sec_help"></span></div>
       <label class="line"><span data-t="sec_mode"></span><select id="stLock"><option value="none" data-t="sec_none"></option><option value="face" data-t="sec_face"></option><option value="pin" data-t="sec_pin"></option></select></label>
       <label class="line" id="stPinBox"><span data-t="sec_pin_new"></span><input id="stPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label>
-      <div class="line"><button class="pri" id="stLockSave" data-t="sec_save"></button></div>
+      <div class="line"><button type="button" class="pri" id="stLockSave" data-t="sec_save"></button></div>
     </div>
   </section>
 
@@ -347,7 +351,7 @@ footer.pie img{width:28px;height:28px;border-radius:7px}
 
   <section class="sg"><h3 class="sgt" data-t="set_fb"></h3>
     <div class="card list">
-      <div class="line col"><textarea id="stFbText" rows="3" maxlength="600" data-tp="fb_ph"></textarea><div><button class="pri" id="stFbSend" data-t="fb_send"></button></div></div>
+      <div class="line col"><textarea id="stFbText" rows="3" maxlength="600" data-tp="fb_ph"></textarea><div><button type="button" class="pri" id="stFbSend" data-t="fb_send"></button></div></div>
       <div class="line col" id="stFbList" style="padding-top:0"></div>
     </div>
   </section>
@@ -355,52 +359,87 @@ footer.pie img{width:28px;height:28px;border-radius:7px}
   <section class="sg"><h3 class="sgt" data-t="set_info"></h3>
     <div class="card list">
       <div class="line col"><span id="stInfo"></span></div>
-      <div class="line"><span id="stVer"></span><button id="stUpd" data-t="upd_check"></button></div>
-      <div class="line col"><div class="row"><button id="bkOut" data-t="bk_out"></button><button id="bkIn" data-t="bk_in"></button><button id="demoBtn" data-t="see_demo"></button><input type="file" id="bkFile" accept=".json,application/json" hidden></div></div>
+      <div class="line"><span id="stVer"></span><button type="button" id="stUpd" data-t="upd_check"></button></div>
+      <div class="line col"><div class="row"><button type="button" id="bkOut" data-t="bk_out"></button><button type="button" id="bkIn" data-t="bk_in"></button><button type="button" id="demoBtn" data-t="see_demo"></button><input type="file" id="bkFile" accept=".json,application/json" hidden></div></div>
     </div>
   </section>
 
-  <button id="stLogout" class="navrow" style="color:var(--coral);justify-content:center;font-weight:600"><span data-t="logout"></span></button>
+  <button type="button" id="stLogout" class="navrow" style="color:var(--coral);justify-content:center;font-weight:600"><span data-t="logout"></span></button>
 </div></div>
 
 <!-- Asistente -->
-<button class="fab plus" id="plus" aria-expanded="false" data-ta="add" hidden><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-<button class="fab" id="aiFab" hidden><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.5 7.2L3 21l1.8-5.5A8 8 0 1 1 21 12z"/></svg><span data-t="ai_btn"></span></button>
-<button class="tease" id="aiTease" hidden></button>
-<div class="chat" id="aiPanel" hidden role="dialog" aria-label="Asistente">
-  <header><h3 data-t="ai_title"></h3><button id="aiClose" data-t="close"></button></header>
+<button type="button" class="fab plus" id="plus" aria-expanded="false" data-ta="add" hidden><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+<button type="button" class="fab" id="aiFab" hidden><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.5 7.2L3 21l1.8-5.5A8 8 0 1 1 21 12z"/></svg><span data-t="ai_btn"></span></button>
+<button type="button" class="tease" id="aiTease" hidden></button>
+<div class="chat" id="aiPanel" hidden role="dialog" aria-modal="false" data-ta="ai_title">
+  <header>
+    <h3 data-t="ai_title"></h3>
+    <div class="head-actions">
+      <button type="button" id="aiClear" data-t="ai_clear"></button>
+      <button type="button" id="aiClose" data-t="close"></button>
+    </div>
+  </header>
   <div class="log" id="aiLog" aria-live="polite"></div>
   <form id="aiForm"><input id="aiIn" maxlength="500" autocomplete="off" data-tp="ai_ph"><button class="pri" id="aiSend" data-t="send"></button></form>
 </div>
-<div id="toast" role="status" hidden></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
 (() => {
 "use strict";
+
+/* ---------- errores globales sin destruir la app ---------- */
 window.addEventListener("error", e => {
-  const b = document.body;
-  if (!b) return;
-  b.innerHTML = "<pre style='padding:16px;white-space:pre-wrap;font-family:monospace'>" + (e.message || "Error") + " (línea " + (e.lineno || 0) + ")</pre>";
+  console.error("Error capturado:", e.error || e.message, e.filename, e.lineno);
+  const elToast = document.getElementById("toast");
+  if (elToast && typeof e.message === "string" && e.message && !/Script error/i.test(e.message)) {
+    elToast.textContent = "Ocurrió un error inesperado. Intenta recargar si persiste.";
+    elToast.hidden = false;
+    setTimeout(() => { elToast.hidden = true; }, 4000);
+  }
 });
 window.addEventListener("unhandledrejection", e => {
-  console.warn("Promise rejection:", e.reason);
+  console.warn("Promesa no manejada:", e.reason);
 });
+
 const $ = id => document.getElementById(id);
-const CONFIG = {apiKey: "AIzaSyAnx5nB7obhyIFGuV6bozTnqUqXRVw5--M", authDomain: "mis-finanzas-dcfd4.firebaseapp.com", projectId: "mis-finanzas-dcfd4", storageBucket: "mis-finanzas-dcfd4.firebasestorage.app", messagingSenderId: "1063117188487", appId: "1:1063117188487:web:7d69b58ee7c1ade71b7722"};
-const VERSION = "3.3";
-const FB = "https://www.gstatic.com/firebasejs/11.10.0/firebase-";
-const AI_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite"];
-const LIBS = {xlsx: "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js", pdf: "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js", atable: "https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"};
+const CONFIG = {
+  apiKey: "AIzaSyAnx5nB7obhyIFGuV6bozTnqUqXRVw5--M",
+  authDomain: "mis-finanzas-dcfd4.firebaseapp.com",
+  projectId: "mis-finanzas-dcfd4",
+  storageBucket: "mis-finanzas-dcfd4.firebasestorage.app",
+  messagingSenderId: "1063117188487",
+  appId: "1:1063117188487:web:7d69b58ee7c1ade71b7722"
+};
+const HAS_FIREBASE = !!(CONFIG && CONFIG.apiKey && CONFIG.projectId);
+const VERSION = "3.4";
+const FB_VER = "13.5.1";
+const FB = "https://www.gstatic.com/firebasejs/" + FB_VER + "/firebase-";
+const AI_MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
+const AI_TIMEOUT_MS = 30000;
+const AI_MAX_HISTORY = 12;
+const LIBS = {
+  xlsx: "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js",
+  pdf: "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",
+  atable: "https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"
+};
 const KEY = "mis-cuentas-claras-v1";
+const UI_KEY = "mf-ui";
+const LK = "mf-lock";
 const CATS = ["Comida","Vivienda","Transporte","Servicios","Salud","Educación","Ropa","Diversión","Otros"];
 const COLORS = ["#3d5f9c","#6b8fc7","#9db8dd","#5f7388","#98a6b6","#b39b72","#7c9b8b","#a28b9d","#c3c9d2"];
 const SWATCH = ["", "#0f766e", "#6d28d9", "#be185d", "#b45309", "#334155"];
-const MES = {es:["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"], en:["January","February","March","April","May","June","July","August","September","October","November","December"]};
+const MES = {
+  es: ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],
+  en: ["January","February","March","April","May","June","July","August","September","October","November","December"]
+};
 
 /* ---------- textos ---------- */
 const T = {
 es: {
 app_name:"Mis finanzas", upd_new:"Hay una versión nueva de la app.", upd_go:"Actualizar", upd_check:"Buscar actualización", upd_ver:"Versión {0}", upd_none:"Ya tienes la última versión.", upd_fail:"No se pudo buscar. Revisa tu internet.", total_lbl:"Total", greet_am:"¡Buenos días, {0}!", greet_pm:"¡Buenas tardes, {0}!", greet_nt:"¡Buenas noches, {0}!", greet_am0:"¡Buenos días!", greet_pm0:"¡Buenas tardes!", greet_nt0:"¡Buenas noches!", keep_login:"Mantener sesión iniciada", face_unavail:"Este navegador no permite Face ID. Ábrela en Safari o agrégala a tu pantalla de inicio. Se guardó solo el PIN.", ai_diag:"Detalle técnico", title_of:"Las cuentas de {0}", login_intro:"Entra para ver tus cuentas.", email:"Correo", pass:"Contraseña (mínimo 6 caracteres)", enter:"Entrar", create_acc:"Crear mi cuenta", forgot:"Olvidé mi contraseña", rights:"Todos los derechos reservados.",
+err_email_first:"Escribe tu correo arriba.", err_reset_sent:"Si ese correo tiene cuenta, recibirás un enlace.", err_save:"No se pudo guardar el último cambio.", err_load:"No se pudieron cargar tus datos.", err_connect:"No se pudo conectar. Revisa tu internet.", err_local:"Este navegador no permite guardar datos.", err_img:"No se pudo cargar la imagen. Elige otro archivo.", err_img_type:"Selecciona un archivo de imagen válido.", err_crypto:"El bloqueo por PIN requiere conexión segura (https:// o localhost).", err_offline_empty:"Sin conexión: no se encontraron datos guardados en este dispositivo todavía.",
+err_auth_cred:"Correo o contraseña incorrectos.", err_auth_exists:"Ese correo ya tiene cuenta.", err_auth_weak:"La contraseña necesita al menos 6 caracteres.", err_auth_email:"Revisa el correo.", err_auth_net:"No hay conexión a internet.", err_auth_many:"Demasiados intentos. Espera unos minutos.",
 tab_home:"Inicio", tab_debts:"Deudas", tab_exp:"Gastos", tab_save:"Ahorro", tab_rep:"Reporte", add:"Agregar", settings:"Configuración", prev:"Anterior", next:"Siguiente",
 hero_pending:"Dinero pendiente por pagar", hero_none:"Agrega tu primera deuda para empezar la barra.", hero_done:"¡Libre de deudas! 100 % pagado", hero_pct:"Llevas {0} % pagado.", hero_half:" Ya pasaste la mitad.",
 st_debts:"Deudas", st_total:"Total en deudas", st_paid:"Pagado", st_left:"Por pagar", active:"activas",
@@ -408,17 +447,18 @@ demo_note:"Estás viendo datos de ejemplo. No se guardan.", exit_demo:"Salir del
 tip_title:"Consejo del momento", tip_next:"Otro consejo", home_chart:"Gastos del mes por categoría", hi:"Hola, {0}", hi_anon:"Hola",
 alert_title:"Pagos por vencer", alert_late:"Vencida hace {0} día(s)", alert_today:"Vence hoy", alert_soon:"Vence en {0} día(s)", alert_none:"No tienes pagos por vencer en los próximos 7 días.",
 f_type:"Tipo", f_who:"Persona o empresa", f_amount:"Monto", f_date_debt:"Fecha de la deuda", f_due:"Fecha límite de pago (opcional)", f_note:"Nota (opcional)", f_all:"Todas", f_personal:"Personales", f_service:"Servicios",
-tipo_Personal:"Personal", tipo_Servicio:"Servicio", add_debt:"Agregar deuda", edit_debt:"Editar deuda", save_debt:"Guardar deuda", cancel:"Cancelar", has_subs:"Esta deuda tiene varias cuentas: el monto es la suma de todas.",
-seg_pend:"Pendientes ({0}) · {1}", seg_ok:"Pagadas ({0}) · {1}", no_debts:"No hay deudas en esta sección.", no_debts_all:"Aún no tienes deudas. Toca el botón + de arriba para agregar a quién le debes y cuánto.",
+tipo_Personal:"Personal", tipo_Servicio:"Servicio", add_debt:"Agregar deuda", edit_debt:"Editar deuda", save_debt:"Guardar deuda", cancel:"Cancelar", has_subs:"Esta deuda tiene varias cuentas: el monto es la suma de todas.", has_subs_main:"Esta deuda tiene otras cuentas agregadas: el monto de arriba es solo la cuenta principal; el total es la suma de todas.",
+seg_pend:"Pendientes ({0}) · {1}", seg_ok:"Pagadas ({0}) · {1}", no_debts:"No hay deudas en esta sección.", no_debts_all:"Aún no tienes deudas. Toca el botón + de abajo para agregar a quién le debes y cuánto.",
 late:"Vencida", since:"Desde {0}", limit:" · Límite {0}", paid_on:" · Pagada {0}", paid_amt:"Pagado {0}", left_amt:"Pendiente {0}", i_paid:"Ya la pagué", pay_btn:"Abonar", pay_ph:"Abono", stamp:"PAGADA",
 edit:"Editar", del:"Eliminar", del_confirm:"Toca otra vez para eliminar", undo_pay:"Deshacer último pago", details:"Más cuentas con esta persona o servicio",
 main_acct:"Cuenta principal", sub_name:"Concepto", sub_amt:"Monto", sub_add:"Agregar cuenta", subs_total:"Total de cuentas: {0}", x_sum:"Otros gastos en esta cuenta", x_name:"Descripción", x_add:"Agregar gasto", x_total:"Total de la cuenta: {0}", main_exp:"Gasto principal", copied:"Copiado", cal_btn:"Agregar recordatorio al calendario", need_due:"Primero ponle una fecha límite a esta deuda.", saved_ok:"Guardado",
-t_amount_zero:"Escribe un monto mayor que cero.", t_name_amt:"Escribe el nombre y un monto mayor que cero.", t_over:"El abono es mayor que lo pendiente ({0}).", t_min:"El monto no puede ser menor que lo ya pagado ({0}).", debt_saved:"Deuda guardada", exp_saved:"Gasto guardado",
+cal_pay:"Pagar: {0} ({1})", cal_tomorrow:"Mañana vence: {0}", cal_today:"Hoy vence: {0}",
+t_amount_zero:"Escribe un monto mayor que cero.", t_name_amt:"Escribe el nombre y un monto mayor que cero.", t_over:"El abono es mayor que lo pendiente ({0}).", t_min:"El monto no puede ser menor que lo ya pagado ({0}).", t_min_main:"La cuenta principal no puede ser menor que {0} (ya pagaste {1} y las demás cuentas suman {2}).", t_sub_below_paid:"El nuevo total quedó menor que lo ya abonado ({0}). Revisa los pagos.", debt_saved:"Deuda guardada", exp_saved:"Gasto guardado",
 sub_exp:"Gastos", sub_fixed:"Gastos fijos", f_desc:"Descripción", f_date:"Fecha (día, mes, año)", f_cat:"Categoría", f_state:"Estado", st_paid_opt:"Ya pagado", st_unpaid_opt:"Por pagar", add_exp:"Agregar gasto", edit_exp:"Editar gasto", save_exp:"Guardar gasto",
 m_day:"Día", m_month:"Mes", m_year:"Año", exp_count:"{0} gasto(s) · Pagado {1} · Por pagar {2}", no_exp:"No hay gastos en este período.", paid_lbl:"Pagado", fixed_tag:"Fijo", day_n:"Día {0}",
 fixed_new:"Nuevo gasto fijo mensual", fixed_help:"Se agrega solo cada mes como «por pagar» en el día que elijas.", f_day:"Día del mes (1 a 28)", save_fixed:"Guardar gasto fijo", fixed_every:"Cada mes, el día {0}", fixed_none:"Aún no tienes gastos fijos. Toca + para agregar luz, agua, internet, renta…", fixed_off:"Pausado", fixed_on:"Activo", fixed_pause:"Pausar", fixed_resume:"Reanudar",
 goal_new:"Nueva meta de ahorro", goal_name:"¿Para qué ahorras?", goal_target:"Meta (monto)", goal_save:"Guardar meta", goals_none:"Aún no tienes metas. Toca + para crear tu primera meta de ahorro.", goal_saved:"Ahorrado {0} de {1}", goal_done:"¡Meta cumplida!", goal_add:"Ahorrar", goal_ph:"Monto", goals_home:"Metas de ahorro",
-rep_ask:"Solicitar reporte", rep_what:"Qué incluir", rep_search:"Buscar por nombre", rep_from:"Desde", rep_to:"Hasta", rep_month:"Este mes", rep_year:"Este año", rep_alldates:"Todas las fechas", rep_make:"Generar reporte",
+rep_ask:"Solicitar reporte", rep_what:"Qué incluir", rep_search:"Buscar por nombre", rep_from:"Desde", rep_to:"Hasta", rep_month:"Este mes", rep_year:"Este año", rep_alldates:"Todas las fechas", rep_make:"Generar reporte", rep_bad_range:"La fecha «Desde» no puede ser mayor que «Hasta».", rep_pay_note:" (abono en período)",
 rq_all:"Todos los movimientos", rq_pend:"Deudas pendientes", rq_ok:"Deudas canceladas", rq_debts:"Todas las deudas", rq_exp:"Gastos", rep_none:"No hay movimientos con esos filtros.", rep_title:"Reporte de movimientos", rep_date:"Reporte del {0}", rep_summary:"{0} movimiento(s) · Total {1} · Pagado {2} · Pendiente {3}",
 h_date:"Fecha", h_name:"Nombre", h_type:"Tipo", h_state:"Estado", h_last:"Último pago", h_amount:"Monto", h_paid:"Pagado", h_pend:"Pendiente", total_row:"TOTAL",
 s_cancel:"Cancelada", s_pending:"Pendiente", s_paid:"Pagado", s_unpaid:"Por pagar", ty_debt_p:"Deuda personal", ty_debt_s:"Deuda de servicio", ty_exp:"Gasto {0}", dl_xlsx:"Descargar Excel", dl_pdf:"Descargar PDF", dl_fail:"No se pudo preparar el archivo. Revisa tu internet.", dl_csv:"Se descargó como CSV (se abre en Excel).",
@@ -429,14 +469,16 @@ set_title:"Configuración", close:"Cerrar", set_home:"Ir al inicio", set_profile
 set_sec:"Seguridad", sec_help:"Bloquea la app en este teléfono. El PIN es el respaldo si Face ID falla.", sec_mode:"Bloqueo", sec_none:"Sin bloqueo", sec_face:"Face ID (con PIN de respaldo)", sec_pin:"Solo PIN", sec_pin_new:"PIN de 4 dígitos", sec_save:"Guardar seguridad", sec_ok:"Seguridad guardada", sec_pin_bad:"El PIN debe tener 4 números.", sec_face_fail:"No se pudo activar Face ID en este dispositivo. Se guardó solo el PIN.", sec_off:"Bloqueo desactivado",
 set_ai:"Asistente", ai_ctx:"Permitir que el asistente vea mis totales (sin nombres)", ai_note:"El asistente usa inteligencia artificial de Google (Gemini). Por defecto no recibe tus datos.",
 set_fb:"Comentarios", fb_ph:"Cuéntanos qué mejorarías o qué no te funciona…", fb_send:"Enviar comentario", fb_sent:"¡Gracias por tu comentario!", fb_empty:"Escribe un comentario primero.",
-set_info:"Información de la app", info_txt:"Mis finanzas. Creada por Lenin Vasquez. Tus datos se guardan en tu cuenta y solo tú puedes verlos.", bk_out:"Guardar copia de seguridad", bk_in:"Restaurar copia", see_demo:"Ver un ejemplo", bk_demo:"Sal del ejemplo primero.", restored:"{0} registro(s) restaurados", restore_bad:"Ese archivo no es una copia de esta app.", restore_read:"No se pudo leer el archivo.", logout:"Cerrar sesión",
-ai_btn:"Asistente", ai_title:"Asistente de ayuda", ai_ph:"Escribe tu duda…", send:"Enviar", ai_hello:"¡Hola, {0}! ¿En qué te puedo ayudar?", ai_hello0:"¡Hola! ¿En qué te puedo ayudar?", ai_wait:"Pensando…", ai_off:"El asistente de IA no está disponible ahora. Esto es lo que encontré:", ai_nofind:"No encontré esa respuesta. Prueba preguntar: «¿cómo agrego una deuda?», «¿cómo hago un reporte?» o «¿cómo cambio el color?».",
+set_info:"Información de la app", info_txt:"Mis finanzas. Creada por Lenin Vasquez. Tus datos se guardan en tu cuenta y solo tú puedes verlos.", bk_out:"Guardar copia de seguridad", bk_in:"Restaurar copia", see_demo:"Ver un ejemplo", bk_demo:"Sal del ejemplo primero.", restored:"{0} registro(s) restaurados", restore_bad:"Ese archivo no es una copia válida de esta app.", restore_read:"No se pudo leer el archivo.", logout:"Cerrar sesión",
+ai_btn:"Asistente", ai_title:"Asistente de ayuda", ai_clear:"Limpiar", ai_ph:"Escribe tu duda…", send:"Enviar", ai_hello:"¡Hola, {0}! ¿En qué te puedo ayudar?", ai_hello0:"¡Hola! ¿En qué te puedo ayudar?", ai_wait:"Pensando…", ai_off:"El asistente de IA no está disponible ahora. Esto es lo que encontré:", ai_nofind:"No encontré esa respuesta. Prueba preguntar: «¿cómo agrego una deuda?», «¿cómo hago un reporte?» o «¿cómo cambio el color?».", ai_timeout:"La respuesta tardó demasiado.", ai_blocked:"La IA no pudo responder ese mensaje. Intenta reformular tu pregunta.", ai_hint_auth:"Revisa que Firebase AI Logic esté activado en la consola y que App Check permita este dominio.", ai_hint_quota:"Se alcanzó el límite de uso temporal. Intenta en un minuto.", ai_hint_net:"Revisa tu conexión a internet.",
 tips:["Paga primero las deudas más caras; así liberas dinero cada mes.","Anota cada gasto el mismo día. Lo que no se anota se olvida.","Intenta ahorrar al menos el 10 % de lo que ingresas.","Un fondo de emergencia de tres meses de gastos te da tranquilidad.","Revisa tus gastos fijos cada mes: a veces pagas servicios que ya no usas.","Divide una deuda grande en abonos pequeños y constantes.","Antes de una compra grande, espera 24 horas.","Ponle fecha límite a cada deuda y agrega el recordatorio al calendario.","Separa lo que necesitas de lo que deseas.","Celebra cada deuda pagada: la constancia vale más que la velocidad.","Evita pedir prestado para pagar otra deuda.","Compara precios en las compras grandes del mes.","Revisa tu reporte una vez por semana; cinco minutos bastan.","Dale nombre a tus metas: ahorrar con un propósito es más fácil.","Págate primero: aparta el ahorro apenas cobres.","Si no puedes pagar completo, avisa antes y negocia un plan de pagos."],
 cat_Comida:"Comida",cat_Vivienda:"Vivienda",cat_Transporte:"Transporte",cat_Servicios:"Servicios",cat_Salud:"Salud",cat_Educación:"Educación",cat_Ropa:"Ropa",cat_Diversión:"Diversión",cat_Otros:"Otros",
-faq:[[["deuda","debt"],"Toca el botón + de abajo (en la pestaña Deudas), escribe a quién le debes y el monto, y guarda."],[["gasto","gastar","presupuesto"],"En la pestaña Gastos toca + y anota cada gasto el mismo día. El gráfico por categoría te muestra a dónde se va tu dinero."],[["pagu","pagada","paid","abon"],"En la ficha de la deuda marca «Ya la pagué» o escribe un abono. Al completarla pasa sola a la lista de Pagadas."],[["subcuenta","otra cuenta","varias cuentas","sub-gasto","subgasto","otro gasto"],"En una deuda abre «Más cuentas con esta persona o servicio» y agrega otra cuenta. En un gasto abre «Otros gastos en esta cuenta». El total siempre es la suma."],[["ahorrar","mejoro","mejorar","tip","consejo","recomend"],"Algunas ideas: aparta el ahorro apenas cobres (al menos el 10 %), anota cada gasto el mismo día, revisa tus gastos fijos cada mes y crea una meta en la pestaña Ahorro para ahorrar con un propósito."],[["reporte","excel","pdf","report"],"Ve a la pestaña Reporte, elige filtros, toca Generar reporte y luego Descargar Excel o PDF."],[["fijo","mensual","recurrente","fixed"],"En Gastos toca la pestaña «Gastos fijos» y agrega luz, internet, etc. Se agregan solos cada mes."],[["meta","ahorro","goal","saving"],"En la pestaña Ahorro toca + para crear una meta y ve abonando; verás la barra de progreso."],[["color","tema","oscuro","theme","dark"],"Toca el engranaje (configuración) y en Apariencia elige tema, color e idioma."],[["pin","face","seguridad","bloque","lock"],"En Configuración > Seguridad activa Face ID o un PIN de 4 dígitos para bloquear la app."],[["copia","respaldo","backup"],"En Configuración > Información de la app encuentras guardar y restaurar copia de seguridad."],[["recordatorio","calendario","notific","aviso","vence"],"En la ficha de la deuda toca «Agregar recordatorio al calendario». También verás avisos de pagos por vencer en Inicio."]]
+faq:[[["deuda","debt"],"Toca el botón + de abajo (en la pestaña Deudas), escribe a quién le debes y el monto, y guarda."],[["gasto","gastar","presupuesto"],"En la pestaña Gastos toca + y anota cada gasto el mismo día. El gráfico por categoría te muestra a dónde se va tu dinero."],[["pagu","pagada","paid","abon"],"En la ficha de la deuda marca «Ya la pagué» o escribe un abono. Al completarla pasa sola a la lista de Pagadas."],[["subcuenta","otra cuenta","varias cuentas","sub-gasto","subgasto","otro gasto"],"En una deuda abre «Más cuentas con esta persona o servicio» y agrega otra cuenta. En un gasto abre «Otros gastos en esta cuenta». El total siempre es la suma."],[["ahorrar","ahorro","mejoro","mejorar","tip","consejo","recomend"],"Algunas ideas: aparta el ahorro apenas cobres (al menos el 10 %), anota cada gasto el mismo día, revisa tus gastos fijos cada mes y crea una meta en la pestaña Ahorro para ahorrar con un propósito."],[["reporte","excel","pdf","report"],"Ve a la pestaña Reporte, elige filtros, toca Generar reporte y luego Descargar Excel o PDF."],[["fijo","mensual","recurrente","fixed"],"En Gastos toca la pestaña «Gastos fijos» y agrega luz, internet, etc. Se agregan solos cada mes."],[["meta","goal","saving"],"En la pestaña Ahorro toca + para crear una meta y ve abonando; verás la barra de progreso."],[["color","tema","oscuro","theme","dark","idioma"],"Toca el engranaje (configuración) y en Apariencia elige tema, color e idioma."],[["pin","face","seguridad","bloque","lock"],"En Configuración > Seguridad activa Face ID o un PIN de 4 dígitos para bloquear la app."],[["copia","respaldo","backup"],"En Configuración > Información de la app encuentras guardar y restaurar copia de seguridad."],[["recordatorio","calendario","notific","aviso","vence"],"En la ficha de la deuda toca «Agregar recordatorio al calendario». También verás avisos de pagos por vencer en Inicio."]]
 },
 en: {
 app_name:"My finances", upd_new:"There is a new version of the app.", upd_go:"Update", upd_check:"Check for updates", upd_ver:"Version {0}", upd_none:"You have the latest version.", upd_fail:"Could not check. Check your internet.", total_lbl:"Total", greet_am:"Good morning, {0}!", greet_pm:"Good afternoon, {0}!", greet_nt:"Good evening, {0}!", greet_am0:"Good morning!", greet_pm0:"Good afternoon!", greet_nt0:"Good evening!", keep_login:"Keep me signed in", face_unavail:"This browser does not support Face ID. Open the app in Safari or add it to your home screen. Only the PIN was saved.", ai_diag:"Technical detail", title_of:"{0}'s accounts", login_intro:"Sign in to see your accounts.", email:"Email", pass:"Password (min. 6 characters)", enter:"Sign in", create_acc:"Create my account", forgot:"Forgot my password", rights:"All rights reserved.",
+err_email_first:"Type your email above.", err_reset_sent:"If that email has an account, you will get a link.", err_save:"Could not save the last change.", err_load:"Could not load your data.", err_connect:"Could not connect. Check your internet.", err_local:"This browser does not allow saving data.", err_img:"Could not load the image. Pick another file.", err_img_type:"Please choose a valid image file.", err_crypto:"PIN lock requires a secure context (https:// or localhost).", err_offline_empty:"Offline: no saved data found on this device yet.",
+err_auth_cred:"Wrong email or password.", err_auth_exists:"That email already has an account.", err_auth_weak:"Password needs at least 6 characters.", err_auth_email:"Check the email.", err_auth_net:"No internet connection.", err_auth_many:"Too many attempts. Wait a few minutes.",
 tab_home:"Home", tab_debts:"Debts", tab_exp:"Expenses", tab_save:"Savings", tab_rep:"Report", add:"Add", settings:"Settings", prev:"Previous", next:"Next",
 hero_pending:"Money still to pay", hero_none:"Add your first debt to start the bar.", hero_done:"Debt free! 100% paid", hero_pct:"You have paid {0}%.", hero_half:" You are past halfway.",
 st_debts:"Debts", st_total:"Total debts", st_paid:"Paid", st_left:"To pay", active:"active",
@@ -444,17 +486,18 @@ demo_note:"You are viewing sample data. It is not saved.", exit_demo:"Exit sampl
 tip_title:"Tip of the moment", tip_next:"Another tip", home_chart:"This month's expenses by category", hi:"Hi, {0}", hi_anon:"Hi",
 alert_title:"Payments due soon", alert_late:"Overdue by {0} day(s)", alert_today:"Due today", alert_soon:"Due in {0} day(s)", alert_none:"You have no payments due in the next 7 days.",
 f_type:"Type", f_who:"Person or company", f_amount:"Amount", f_date_debt:"Debt date", f_due:"Payment due date (optional)", f_note:"Note (optional)", f_all:"All", f_personal:"Personal", f_service:"Services",
-tipo_Personal:"Personal", tipo_Servicio:"Service", add_debt:"Add debt", edit_debt:"Edit debt", save_debt:"Save debt", cancel:"Cancel", has_subs:"This debt has several accounts: the amount is their sum.",
-seg_pend:"Pending ({0}) · {1}", seg_ok:"Paid ({0}) · {1}", no_debts:"There are no debts in this section.", no_debts_all:"You have no debts yet. Tap the + button above to add who you owe and how much.",
+tipo_Personal:"Personal", tipo_Servicio:"Service", add_debt:"Add debt", edit_debt:"Edit debt", save_debt:"Save debt", cancel:"Cancel", has_subs:"This debt has several accounts: the amount is their sum.", has_subs_main:"This debt has additional accounts: the amount above is only the main account; the total is the sum of all of them.",
+seg_pend:"Pending ({0}) · {1}", seg_ok:"Paid ({0}) · {1}", no_debts:"There are no debts in this section.", no_debts_all:"You have no debts yet. Tap the + button below to add who you owe and how much.",
 late:"Overdue", since:"Since {0}", limit:" · Due {0}", paid_on:" · Paid {0}", paid_amt:"Paid {0}", left_amt:"Left {0}", i_paid:"I paid it", pay_btn:"Pay", pay_ph:"Payment", stamp:"PAID",
 edit:"Edit", del:"Delete", del_confirm:"Tap again to delete", undo_pay:"Undo last payment", details:"More accounts with this person or service",
 main_acct:"Main account", sub_name:"Concept", sub_amt:"Amount", sub_add:"Add account", subs_total:"Accounts total: {0}", x_sum:"Other expenses in this account", x_name:"Description", x_add:"Add expense", x_total:"Account total: {0}", main_exp:"Main expense", copied:"Copied", cal_btn:"Add reminder to calendar", need_due:"Set a due date for this debt first.", saved_ok:"Saved",
-t_amount_zero:"Enter an amount greater than zero.", t_name_amt:"Enter a name and an amount greater than zero.", t_over:"The payment is higher than what is left ({0}).", t_min:"The amount cannot be lower than what is already paid ({0}).", debt_saved:"Debt saved", exp_saved:"Expense saved",
+cal_pay:"Pay: {0} ({1})", cal_tomorrow:"Due tomorrow: {0}", cal_today:"Due today: {0}",
+t_amount_zero:"Enter an amount greater than zero.", t_name_amt:"Enter a name and an amount greater than zero.", t_over:"The payment is higher than what is left ({0}).", t_min:"The amount cannot be lower than what is already paid ({0}).", t_min_main:"The main account cannot be lower than {0} (you paid {1} and other accounts total {2}).", t_sub_below_paid:"The new total is lower than what has been paid ({0}). Please review payments.", debt_saved:"Debt saved", exp_saved:"Expense saved",
 sub_exp:"Expenses", sub_fixed:"Fixed expenses", f_desc:"Description", f_date:"Date (day, month, year)", f_cat:"Category", f_state:"Status", st_paid_opt:"Already paid", st_unpaid_opt:"To pay", add_exp:"Add expense", edit_exp:"Edit expense", save_exp:"Save expense",
 m_day:"Day", m_month:"Month", m_year:"Year", exp_count:"{0} expense(s) · Paid {1} · To pay {2}", no_exp:"No expenses in this period.", paid_lbl:"Paid", fixed_tag:"Fixed", day_n:"Day {0}",
 fixed_new:"New monthly fixed expense", fixed_help:"It is added automatically every month as «to pay» on the day you choose.", f_day:"Day of the month (1 to 28)", save_fixed:"Save fixed expense", fixed_every:"Every month, on day {0}", fixed_none:"No fixed expenses yet. Tap + to add electricity, water, internet, rent…", fixed_off:"Paused", fixed_on:"Active", fixed_pause:"Pause", fixed_resume:"Resume",
 goal_new:"New savings goal", goal_name:"What are you saving for?", goal_target:"Goal (amount)", goal_save:"Save goal", goals_none:"No goals yet. Tap + to create your first savings goal.", goal_saved:"Saved {0} of {1}", goal_done:"Goal reached!", goal_add:"Save", goal_ph:"Amount", goals_home:"Savings goals",
-rep_ask:"Request report", rep_what:"What to include", rep_search:"Search by name", rep_from:"From", rep_to:"To", rep_month:"This month", rep_year:"This year", rep_alldates:"All dates", rep_make:"Generate report",
+rep_ask:"Request report", rep_what:"What to include", rep_search:"Search by name", rep_from:"From", rep_to:"To", rep_month:"This month", rep_year:"This year", rep_alldates:"All dates", rep_make:"Generate report", rep_bad_range:"The “From” date cannot be after “To”.", rep_pay_note:" (payment in period)",
 rq_all:"All movements", rq_pend:"Pending debts", rq_ok:"Paid-off debts", rq_debts:"All debts", rq_exp:"Expenses", rep_none:"There are no movements with those filters.", rep_title:"Movements report", rep_date:"Report of {0}", rep_summary:"{0} movement(s) · Total {1} · Paid {2} · Pending {3}",
 h_date:"Date", h_name:"Name", h_type:"Type", h_state:"Status", h_last:"Last payment", h_amount:"Amount", h_paid:"Paid", h_pend:"Pending", total_row:"TOTAL",
 s_cancel:"Paid off", s_pending:"Pending", s_paid:"Paid", s_unpaid:"To pay", ty_debt_p:"Personal debt", ty_debt_s:"Service debt", ty_exp:"Expense {0}", dl_xlsx:"Download Excel", dl_pdf:"Download PDF", dl_fail:"The file could not be prepared. Check your internet.", dl_csv:"Downloaded as CSV (opens in Excel).",
@@ -465,31 +508,43 @@ set_title:"Settings", close:"Close", set_home:"Go to home", set_profile:"Profile
 set_sec:"Security", sec_help:"Locks the app on this phone. The PIN is the backup if Face ID fails.", sec_mode:"Lock", sec_none:"No lock", sec_face:"Face ID (with PIN backup)", sec_pin:"PIN only", sec_pin_new:"4-digit PIN", sec_save:"Save security", sec_ok:"Security saved", sec_pin_bad:"The PIN must have 4 digits.", sec_face_fail:"Face ID could not be enabled on this device. Only the PIN was saved.", sec_off:"Lock turned off",
 set_ai:"Assistant", ai_ctx:"Let the assistant see my totals (no names)", ai_note:"The assistant uses Google's artificial intelligence (Gemini). By default it does not receive your data.",
 set_fb:"Feedback", fb_ph:"Tell us what you would improve or what is not working…", fb_send:"Send feedback", fb_sent:"Thanks for your feedback!", fb_empty:"Write a comment first.",
-set_info:"About the app", info_txt:"My finances. Created by Lenin Vasquez. Your data is saved in your account and only you can see it.", bk_out:"Save backup", bk_in:"Restore backup", see_demo:"See a sample", bk_demo:"Exit the sample first.", restored:"{0} record(s) restored", restore_bad:"That file is not a backup of this app.", restore_read:"The file could not be read.", logout:"Sign out",
-ai_btn:"Assistant", ai_title:"Help assistant", ai_ph:"Type your question…", send:"Send", ai_hello:"Hi, {0}! How can I help you?", ai_hello0:"Hi! How can I help you?", ai_wait:"Thinking…", ai_off:"The AI assistant is not available right now. Here is what I found:", ai_nofind:"I could not find that. Try asking: “how do I add a debt?”, “how do I make a report?” or “how do I change the color?”.",
+set_info:"About the app", info_txt:"My finances. Created by Lenin Vasquez. Your data is saved in your account and only you can see it.", bk_out:"Save backup", bk_in:"Restore backup", see_demo:"See a sample", bk_demo:"Exit the sample first.", restored:"{0} record(s) restored", restore_bad:"That file is not a valid backup of this app.", restore_read:"The file could not be read.", logout:"Sign out",
+ai_btn:"Assistant", ai_title:"Help assistant", ai_clear:"Clear", ai_ph:"Type your question…", send:"Send", ai_hello:"Hi, {0}! How can I help you?", ai_hello0:"Hi! How can I help you?", ai_wait:"Thinking…", ai_off:"The AI assistant is not available right now. Here is what I found:", ai_nofind:"I could not find that. Try asking: “how do I add a debt?”, “how do I make a report?” or “how do I change the color?”.", ai_timeout:"The response took too long.", ai_blocked:"The AI could not answer that message. Try rephrasing your question.", ai_hint_auth:"Verify that Firebase AI Logic is enabled in the console and that App Check allows this domain.", ai_hint_quota:"Temporary usage limit reached. Try again in a minute.", ai_hint_net:"Check your internet connection.",
 tips:["Pay the most expensive debts first; you free up money every month.","Record every expense the same day. What is not written down is forgotten.","Try to save at least 10% of what you earn.","An emergency fund of three months of expenses gives you peace of mind.","Review your fixed expenses every month: sometimes you pay for services you no longer use.","Split a big debt into small, steady payments.","Before a big purchase, wait 24 hours.","Give every debt a due date and add the calendar reminder.","Separate what you need from what you want.","Celebrate every debt you pay off: consistency beats speed.","Avoid borrowing to pay another debt.","Compare prices on the big purchases of the month.","Check your report once a week; five minutes is enough.","Name your goals: saving with a purpose is easier.","Pay yourself first: set the savings aside as soon as you get paid.","If you cannot pay in full, tell them early and negotiate a payment plan."],
 cat_Comida:"Food",cat_Vivienda:"Housing",cat_Transporte:"Transport",cat_Servicios:"Utilities",cat_Salud:"Health",cat_Educación:"Education",cat_Ropa:"Clothing",cat_Diversión:"Fun",cat_Otros:"Other",
-faq:[[["debt","deuda"],"Tap the + button below (on the Debts tab), enter who you owe and the amount, and save."],[["expense","spend","budget"],"On the Expenses tab tap + and record each expense the same day. The category chart shows where your money goes."],[["paid","pay","abon"],"On the debt card check “I paid it” or enter a payment. When it is complete it moves to the Paid list by itself."],[["sub","another account","more accounts"],"On a debt open “More accounts with this person or service” and add another account. On an expense open “Other expenses in this account”. The total is always the sum."],[["improve","save more","tip","advice"],"Some ideas: set your savings aside as soon as you get paid (at least 10%), record every expense the same day, review your fixed expenses every month, and create a goal on the Savings tab to save with a purpose."],[["report","excel","pdf"],"Go to the Report tab, choose filters, tap Generate report and then Download Excel or PDF."],[["fixed","monthly","recurring"],"In Expenses tap the “Fixed expenses” tab and add electricity, internet, etc. They are added every month."],[["goal","saving","meta"],"On the Savings tab tap + to create a goal and keep adding; you will see the progress bar."],[["color","theme","dark"],"Tap the gear (settings) and under Look choose theme, color and language."],[["pin","face","security","lock"],"In Settings > Security turn on Face ID or a 4-digit PIN to lock the app."],[["backup","copy"],"In Settings > About the app you can save and restore a backup."],[["reminder","calendar","notif","due"],"On the debt card tap “Add reminder to calendar”. You will also see payments due soon on Home."]]
+faq:[[["debt","deuda"],"Tap the + button below (on the Debts tab), enter who you owe and the amount, and save."],[["expense","spend","budget"],"On the Expenses tab tap + and record each expense the same day. The category chart shows where your money goes."],[["paid","pay","abon"],"On the debt card check “I paid it” or enter a payment. When it is complete it moves to the Paid list by itself."],[["sub","another account","more accounts"],"On a debt open “More accounts with this person or service” and add another account. On an expense open “Other expenses in this account”. The total is always the sum."],[["improve","save more","tip","advice"],"Some ideas: set your savings aside as soon as you get paid (at least 10%), record every expense the same day, review your fixed expenses every month, and create a goal on the Savings tab to save with a purpose."],[["report","excel","pdf"],"Go to the Report tab, choose filters, tap Generate report and then Download Excel or PDF."],[["fixed","monthly","recurring"],"In Expenses tap the “Fixed expenses” tab and add electricity, internet, etc. They are added every month."],[["goal","saving","meta"],"On the Savings tab tap + to create a goal and keep adding; you will see the progress bar."],[["color","theme","dark","language"],"Tap the gear (settings) and under Look choose theme, color and language."],[["pin","face","security","lock"],"In Settings > Security turn on Face ID or a 4-digit PIN to lock the app."],[["backup","copy"],"In Settings > About the app you can save and restore a backup."],[["reminder","calendar","notif","due"],"On the debt card tap “Add reminder to calendar”. You will also see payments due soon on Home."]]
 }};
 let lang = "es";
-const t = (k, ...a) => { let s = (T[lang] && T[lang][k]); if (s === undefined) { s = T.es[k]; if (s === undefined) { (window.__missing = window.__missing || []).push(k); return k; } } return typeof s === "string" ? a.reduce((x, v, i) => x.replace("{" + i + "}", v), s) : s; };
+const t = (k, ...a) => {
+  let s = (T[lang] && T[lang][k]);
+  if (s === undefined) {
+    s = T.es[k];
+    if (s === undefined) return k;
+  }
+  return typeof s === "string" ? a.reduce((x, v, i) => x.replace("{" + i + "}", v), s) : s;
+};
+const catLabel = k => (T[lang] && T[lang]["cat_" + k]) || T.es["cat_" + k] || String(k || "");
+const normText = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
 /* ---------- utilidades ---------- */
 const pad = n => String(n).padStart(2, "0");
 const iso = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
 const today = () => iso(new Date());
-const fdate = s => s ? s.split("-").reverse().join("/") : "—";
+const fdate = s => okDate(s) ? s.split("-").reverse().join("/") : "—";
 const okDate = s => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s);
+const okYM = s => typeof s === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(s);
 const uid = p => p + "_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const sum = (a, f) => a.reduce((s, x) => s + f(x), 0);
 const C = () => data.cfg || {};
 const cur = () => C().cur || "L";
-const money = c => cur() + " " + (c / 100).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const money = c => cur() + " " + ((Number.isFinite(c) ? c : 0) / 100).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
 function cents(s) {
-  s = String(s).replace(/[^\d.,-]/g, "");
+  s = String(s ?? "").trim().replace(/[^\d.,-]/g, "");
+  if (!s || s.startsWith("-")) return 0;
   const c = s.lastIndexOf(","), p = s.lastIndexOf(".");
   if (c > p && (p >= 0 || /,\d{1,2}$/.test(s))) s = s.replace(/\./g, "").replace(",", ".");
   else s = s.replace(/,/g, "");
+  if ((s.match(/\./g) || []).length > 1) return 0;
   const n = Math.round(Number(s) * 100);
   return Number.isFinite(n) && n > 0 && n < 1e13 ? n : 0;
 }
@@ -502,128 +557,392 @@ function el(tag, attrs, ...kids) {
   e.append(...kids.filter(k => k != null && k !== false));
   return e;
 }
+const escSel = s => (window.CSS && CSS.escape) ? CSS.escape(s) : String(s).replace(/["\\]/g, "\\$&");
 let tt;
-function toast(m) { $("toast").textContent = m; $("toast").hidden = false; clearTimeout(tt); tt = setTimeout(() => $("toast").hidden = true, 3500); }
-function saveBlob(name, blob) {
-  const a = el("a", {href: URL.createObjectURL(blob), download: name});
-  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+function toast(m) {
+  $("toast").textContent = m;
+  $("toast").hidden = false;
+  clearTimeout(tt);
+  tt = setTimeout(() => { $("toast").hidden = true; }, 3500);
 }
-const loadScript = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => no(new Error("load " + src)); document.head.append(s); });
+function saveBlob(name, blob) {
+  const url = URL.createObjectURL(blob);
+  const a = el("a", {href: url, download: name});
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+const scriptCache = new Map();
+function loadScript(src) {
+  if (scriptCache.has(src)) return scriptCache.get(src);
+  const p = new Promise((ok, no) => {
+    const s = document.createElement("script");
+    s.src = src;
+    s.onload = ok;
+    s.onerror = () => { scriptCache.delete(src); no(new Error("load " + src)); };
+    document.head.append(s);
+  });
+  scriptCache.set(src, p);
+  return p;
+}
 
 /* ---------- estado ---------- */
-let data = {}, real = null, demo = false, ready = false, col = null, stop = null, fbApp = null, userEmail = "", authApi = null;
+let data = {}, real = null, demo = false, ready = false, col = null, batchWrite = null, stop = null;
+let fbApp = null, userEmail = "", authApi = null, lastCfgJson = "", readyTimer = null;
 let loggedIn = false, teased = false;
 let tab = "home", dSeg = "pend", dFil = "todas", gSub = "g", gMode = "mes", ref = today();
 let editD = null, editG = null, reportOn = false, started = false, unlocked = false, hiddenAt = 0;
 const openDet = new Set();
-const greeting = nm => { const h = new Date().getHours(), k = h >= 5 && h < 12 ? "am" : h >= 12 && h < 19 ? "pm" : "nt"; return nm ? t("greet_" + k, nm) : t("greet_" + k + "0"); };
+const greeting = nm => {
+  const h = new Date().getHours();
+  const k = h >= 5 && h < 12 ? "am" : h >= 12 && h < 19 ? "pm" : "nt";
+  return nm ? t("greet_" + k, nm) : t("greet_" + k + "0");
+};
 
 /* ---------- apariencia e idioma ---------- */
+const darkMedia = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+function isDarkActive() {
+  const th = document.documentElement.dataset.theme;
+  if (th === "dark") return true;
+  if (th === "light") return false;
+  return !!(darkMedia && darkMedia.matches);
+}
+function updateMetaTheme() {
+  const m = $("metaTheme");
+  if (m) m.setAttribute("content", isDarkActive() ? "#0f1319" : "#f4f5f7");
+}
 function applyStatic() {
   document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
   document.querySelectorAll("[data-tp]").forEach(e => e.placeholder = t(e.dataset.tp));
   document.querySelectorAll("[data-ta]").forEach(e => e.setAttribute("aria-label", t(e.dataset.ta)));
-  ["gCat", "fCat"].forEach(id => { const s = $(id), v = s.value; s.replaceChildren(...CATS.map(c => el("option", {value: c}, t("cat_" + c)))); if (v) s.value = v; });
-  $("stInfo").textContent = t("info_txt"); $("stVer").textContent = t("upd_ver", VERSION);
+  ["gCat", "fCat"].forEach(id => {
+    const s = $(id), v = s.value;
+    s.replaceChildren(...CATS.map(c => el("option", {value: c}, catLabel(c))));
+    if (v) s.value = v;
+  });
+  $("stInfo").textContent = t("info_txt");
+  $("stVer").textContent = t("upd_ver", VERSION);
+  const oldD = editD ? data[editD] : null;
   $("fdTitle").textContent = editD ? t("edit_debt") : t("add_debt");
+  if (oldD) $("dSubNote").textContent = legacy(oldD) ? t("has_subs") : (oldD.subs?.length ? t("has_subs_main") : "");
   $("fgTitle").textContent = editG ? t("edit_exp") : t("add_exp");
   document.documentElement.lang = lang;
+  if ($("aiLog").children.length === 1 && !aiHistory.length && $("aiLog").firstChild.classList.contains("a")) {
+    setAiGreeting();
+  }
+}
+function hexLuminance(hex) {
+  const [r, g, b] = [1, 3, 5].map(i => {
+    const v = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 function setAccent(c) {
   const s = document.documentElement.style;
-  if (!/^#[0-9a-f]{6}$/i.test(c || "")) { ["--jade", "--mint", "--on"].forEach(p => s.removeProperty(p)); return; }
-  s.setProperty("--jade", c); s.setProperty("--mint", "color-mix(in srgb," + c + " 70%,#fff)");
-  const [r, g, b] = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
-  s.setProperty("--on", (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? "#10151f" : "#fff");
+  if (!/^#[0-9a-f]{6}$/i.test(c || "")) {
+    ["--jade", "--jade-text", "--on"].forEach(p => s.removeProperty(p));
+    return;
+  }
+  const lum = hexLuminance(c);
+  const dark = isDarkActive();
+  s.setProperty("--jade", c);
+  s.setProperty("--on", lum > 0.35 ? "#10151f" : "#fff");
+  // Garantiza buen contraste para texto/enlaces/pestaña activa en modo oscuro
+  if (dark && lum < 0.18) {
+    s.setProperty("--jade-text", "color-mix(in srgb," + c + " 45%,#dbe4f5)");
+  } else if (!dark && lum > 0.65) {
+    s.setProperty("--jade-text", "color-mix(in srgb," + c + " 55%,#18212d)");
+  } else {
+    s.setProperty("--jade-text", c);
+  }
 }
-function setTheme(th) { if (th === "light" || th === "dark") document.documentElement.dataset.theme = th; else delete document.documentElement.dataset.theme; }
+function setTheme(th) {
+  if (th === "light" || th === "dark") document.documentElement.dataset.theme = th;
+  else delete document.documentElement.dataset.theme;
+  updateMetaTheme();
+}
 function applyCfg() {
   const c = C();
   lang = c.idioma === "en" ? "en" : "es";
-  setTheme(c.tema); setAccent(c.color);
-  try { localStorage.setItem("mf-ui", JSON.stringify({lang, tema: c.tema || "", color: c.color || ""})); } catch {}
-  applyStatic(); syncSettings();
+  setTheme(c.tema);
+  setAccent(c.color);
+  if (!demo) {
+    try { localStorage.setItem(UI_KEY, JSON.stringify({lang, tema: c.tema || "", color: c.color || ""})); } catch {}
+  }
+  applyStatic();
+  syncSettings();
 }
 function earlyUi() {
-  try { const u = JSON.parse(localStorage.getItem("mf-ui")); if (u) { lang = u.lang === "en" ? "en" : "es"; setTheme(u.tema); setAccent(u.color); } } catch {}
+  try {
+    const u = JSON.parse(localStorage.getItem(UI_KEY));
+    if (u) {
+      lang = u.lang === "en" ? "en" : "es";
+      setTheme(u.tema);
+      setAccent(u.color);
+    }
+  } catch {}
+  updateMetaTheme();
   applyStatic();
+}
+if (darkMedia) {
+  const onDarkChange = () => { updateMetaTheme(); setAccent(C().color); };
+  if (darkMedia.addEventListener) darkMedia.addEventListener("change", onDarkChange);
+  else if (darkMedia.addListener) darkMedia.addListener(onDarkChange);
 }
 
 /* ---------- guardado ---------- */
-function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify({data})); return true; } catch { return false; } }
-function write(id, val) {
-  if (val) data[id] = val; else delete data[id];
-  render();
+function cleanVal(v) { return JSON.parse(JSON.stringify(v)); }
+function saveLocal() {
+  try { localStorage.setItem(KEY, JSON.stringify({data})); return true; } catch { return false; }
+}
+function write(id, val, skipRender) {
+  if (val) data[id] = cleanVal(val); else delete data[id];
+  if (!skipRender) render();
   if (demo) return;
   if (col) {
     const d = col.doc(id);
-    (val ? d.set(JSON.parse(JSON.stringify(val))) : d.delete()).catch(() => toast("No se pudo guardar el último cambio. / Could not save the last change."));
-  } else if (!saveLocal()) toast("This browser does not allow saving.");
+    (val ? d.set(data[id]) : d.delete()).catch(() => toast(t("err_save")));
+  } else if (!saveLocal()) {
+    toast(t("err_local"));
+  }
 }
-const setCfg = patch => write("cfg", {...C(), kind: "cfg", ...patch});
+async function writeMany(entries) {
+  if (!entries.length) return;
+  for (const [id, val] of entries) {
+    if (val) data[id] = cleanVal(val); else delete data[id];
+  }
+  render();
+  if (demo) return;
+  if (batchWrite) {
+    try {
+      for (let i = 0; i < entries.length; i += 400) {
+        await batchWrite(entries.slice(i, i + 400).map(([id, val]) => [id, val ? data[id] : null]));
+      }
+    } catch { toast(t("err_save")); }
+  } else if (!saveLocal()) {
+    toast(t("err_local"));
+  }
+}
+const setCfg = patch => {
+  const next = {...C(), kind: "cfg", ...patch};
+  lastCfgJson = JSON.stringify(next);
+  write("cfg", next);
+};
 function warn(m) { $("warn").textContent = m; $("warn").hidden = !m; }
 function fabs() { $("plus").hidden = !loggedIn || tab === "reporte"; $("aiFab").hidden = !loggedIn; if (!loggedIn) $("aiTease").hidden = true; }
-function show(logged) { loggedIn = logged; $("app").hidden = !logged; $("login").hidden = logged; if (!logged) { $("aiPanel").hidden = true; $("ovSettings").hidden = true; } fabs(); }
+function show(logged) {
+  loggedIn = logged;
+  $("app").hidden = !logged;
+  $("login").hidden = logged;
+  if (!logged) {
+    $("aiPanel").hidden = true;
+    $("ovSettings").hidden = true;
+  }
+  fabs();
+}
 function lmsg(m) { $("lmsg").textContent = m; $("lmsg").hidden = !m; }
 
+/* ---------- Firebase ---------- */
 async function init() {
-  earlyUi(); initStatic(); render();
-  if (!CONFIG) { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) data = s.data || {}; } catch {} $("sesion").textContent = t("local_note"); show(true); ready = true; afterReady(); return; }
+  earlyUi();
+  initStatic();
+  render();
+  if (!HAS_FIREBASE) {
+    try {
+      const s = JSON.parse(localStorage.getItem(KEY));
+      if (s && s.data) data = s.data;
+    } catch {}
+    $("sesion").textContent = t("local_note");
+    $("sesion").hidden = false;
+    show(true);
+    ready = true;
+    afterReady();
+    return;
+  }
   show(false);
   try {
     const [A, U, F] = await Promise.all(["app", "auth", "firestore"].map(m => import(FB + m + ".js")));
-    fbApp = A.initializeApp(CONFIG); const auth = U.initializeAuth ? U.initializeAuth(fbApp, {persistence: [U.indexedDBLocalPersistence, U.browserLocalPersistence]}) : U.getAuth(fbApp), db = F.getFirestore(fbApp); authApi = {U, auth};
-    const errs = {"auth/invalid-credential": "Correo o contraseña incorrectos. / Wrong email or password.", "auth/email-already-in-use": "Ese correo ya tiene cuenta. / That email already has an account.", "auth/weak-password": "La contraseña necesita al menos 6 caracteres. / At least 6 characters.", "auth/invalid-email": "Revisa el correo. / Check the email.", "auth/network-request-failed": "No hay conexión a internet. / No internet connection.", "auth/too-many-requests": "Demasiados intentos. Espera unos minutos. / Too many attempts. Wait a few minutes."};
-    const run = p => { lmsg(""); p.catch(e => lmsg(errs[e.code] || "Error (" + e.code + ")")); };
-    const persist = async () => { try { if (U.setPersistence) await U.setPersistence(auth, $("keep").checked ? U.browserLocalPersistence : U.browserSessionPersistence); } catch {} };
-    $("login").onsubmit = async e => { e.preventDefault(); await persist(); run(U.signInWithEmailAndPassword(auth, $("correo").value, $("clave").value)); };
-    $("crear").onclick = async () => { if ($("login").reportValidity()) { await persist(); run(U.createUserWithEmailAndPassword(auth, $("correo").value, $("clave").value)); } };
-    $("olvide").onclick = () => { if (!$("correo").value) return lmsg("Escribe tu correo arriba. / Type your email above."); run(U.sendPasswordResetEmail(auth, $("correo").value).then(() => lmsg("Si ese correo tiene cuenta, recibirás un enlace. / If that email has an account, you will get a link."))); };
+    fbApp = A.initializeApp(CONFIG);
+    const auth = U.initializeAuth
+      ? U.initializeAuth(fbApp, {persistence: [U.indexedDBLocalPersistence, U.browserLocalPersistence, U.browserSessionPersistence]})
+      : U.getAuth(fbApp);
+    const db = F.getFirestore(fbApp);
+    authApi = {U, auth};
+
+    const authErr = e => {
+      const map = {
+        "auth/invalid-credential": "err_auth_cred",
+        "auth/wrong-password": "err_auth_cred",
+        "auth/user-not-found": "err_auth_cred",
+        "auth/email-already-in-use": "err_auth_exists",
+        "auth/weak-password": "err_auth_weak",
+        "auth/invalid-email": "err_auth_email",
+        "auth/network-request-failed": "err_auth_net",
+        "auth/too-many-requests": "err_auth_many"
+      };
+      const k = e && map[e.code];
+      return k ? t(k) : "Error (" + (e && e.code ? e.code : "auth") + ")";
+    };
+    const run = p => { lmsg(""); p.catch(e => lmsg(authErr(e))); };
+    const persist = async () => {
+      try {
+        if (U.setPersistence) {
+          await U.setPersistence(auth, $("keep").checked ? U.browserLocalPersistence : U.browserSessionPersistence);
+        }
+      } catch {}
+    };
+    $("login").onsubmit = async e => {
+      e.preventDefault();
+      await persist();
+      run(U.signInWithEmailAndPassword(auth, $("correo").value.trim(), $("clave").value));
+    };
+    $("crear").onclick = async () => {
+      if ($("login").reportValidity()) {
+        await persist();
+        run(U.createUserWithEmailAndPassword(auth, $("correo").value.trim(), $("clave").value));
+      }
+    };
+    $("olvide").onclick = () => {
+      const em = $("correo").value.trim();
+      if (!em || !$("correo").reportValidity()) return lmsg(t("err_email_first"));
+      run(U.sendPasswordResetEmail(auth, em).then(() => lmsg(t("err_reset_sent"))));
+    };
+
     U.onAuthStateChanged(auth, user => {
-      stop?.(); stop = null; col = null; data = {}; real = null; demo = false; ready = false; started = false; reportOn = false; userEmail = "";
+      stop?.(); stop = null;
+      clearTimeout(readyTimer); readyTimer = null;
+      col = null; batchWrite = null; data = {}; real = null; demo = false;
+      ready = false; started = false; reportOn = false; userEmail = ""; lastCfgJson = "";
+      openDet.clear();
+      resetAiSession();
       ["rOut", "dList", "gList", "fList", "mList"].forEach(i => $(i).replaceChildren());
-      $("login").reset(); resetD(); resetG(); $("ovWelcome").hidden = true; $("ovBye").hidden = true;
+      $("login").reset(); resetD(); resetG();
+      $("ovWelcome").hidden = true; delete $("ovWelcome").dataset.wait;
+      $("ovBye").hidden = true;
+      $("ovSettings").hidden = true;
+      $("aiPanel").hidden = true;
+      warn("");
       show(!!user);
-      if (!user) { unlocked = false; $("ovLock").hidden = true; applyStatic(); return; }
+      if (!user) {
+        unlocked = false;
+        $("ovLock").hidden = true;
+        $("sesion").hidden = true;
+        applyStatic();
+        return;
+      }
       userEmail = user.email || "";
       if (lockCfg().mode && !unlocked) showLock();
       const ruta = ["usuarios", user.uid, "datos"];
-      col = {doc: id => ({set: v => F.setDoc(F.doc(db, ...ruta, id), v), delete: () => F.deleteDoc(F.doc(db, ...ruta, id))})};
-      $("sesion").textContent = t("loading"); render();
+      col = {
+        doc: id => ({
+          set: v => F.setDoc(F.doc(db, ...ruta, id), v),
+          delete: () => F.deleteDoc(F.doc(db, ...ruta, id))
+        })
+      };
+      batchWrite = async items => {
+        const b = F.writeBatch(db);
+        for (const [id, val] of items) {
+          const refDoc = F.doc(db, ...ruta, id);
+          if (val) b.set(refDoc, val); else b.delete(refDoc);
+        }
+        await b.commit();
+      };
+      $("sesion").textContent = t("loading");
+      $("sesion").hidden = false;
+      render();
+
+      // Si es un usuario nuevo o abre sin conexión con caché vacía, evitar bloqueo infinito.
+      readyTimer = setTimeout(() => {
+        if (!ready && loggedIn) {
+          ready = true;
+          warn(t("err_offline_empty"));
+          afterReady();
+        }
+      }, 4500);
+
       stop = F.onSnapshot(F.collection(db, ...ruta), {includeMetadataChanges: true}, snap => {
         if (!ready && snap.metadata.fromCache && !snap.docs.length) return;
-        const next = {}; snap.docs.forEach(d => next[d.id] = d.data());
-        if (demo) real = {data: next}; else data = next;
-        const first = !ready; ready = true; warn("");
+        clearTimeout(readyTimer); readyTimer = null;
+        const next = {};
+        snap.docs.forEach(d => next[d.id] = d.data());
+        const first = !ready;
+        if (demo) {
+          real = {data: next};
+        } else {
+          data = next;
+          const nextCfgJson = JSON.stringify(data.cfg || {});
+          const cfgChanged = nextCfgJson !== lastCfgJson;
+          lastCfgJson = nextCfgJson;
+          if (!first && cfgChanged) applyCfg();
+        }
+        ready = true;
+        warn("");
         $("sesion").textContent = t("sess", userEmail) + (snap.metadata.hasPendingWrites ? t("saving") : t("saved"));
         if (first) afterReady(); else render();
-      }, () => warn("No se pudieron cargar tus datos. / Could not load your data."));
+      }, () => {
+        clearTimeout(readyTimer); readyTimer = null;
+        warn(t("err_load"));
+      });
     });
-  } catch { show(false); lmsg("No se pudo conectar. Revisa tu internet. / Could not connect."); }
+  } catch (e) {
+    console.error("Firebase init error:", e);
+    show(false);
+    lmsg(t("err_connect"));
+  }
 }
 function afterReady() {
-  if (started) return; started = true;
-  applyCfg(); genFixed(); render(); checkUpdate(false);
-  if (!lockCfg().mode || unlocked) welcome(); else $("ovWelcome").dataset.wait = "1";
+  if (started) return;
+  started = true;
+  lastCfgJson = JSON.stringify(data.cfg || {});
+  applyCfg();
+  genFixed();
+  render();
+  checkUpdate(false);
+  if (!lockCfg().mode || unlocked) welcome();
+  else $("ovWelcome").dataset.wait = "1";
 }
 
 /* ---------- cálculos ---------- */
-const subsum = d => sum(d.subs || [], s => s.monto);
+const subsum = d => sum(d.subs || [], s => Number(s.monto) || 0);
 const legacy = d => !!(d.subs && d.subs.length) && d.sv !== 2;
-const total = d => legacy(d) ? subsum(d) : d.monto + subsum(d);
-const gt = g => g.monto + subsum(g);
-function keeper(box) {
-  const keep = {}, act = document.activeElement?.dataset?.keep;
-  document.querySelectorAll("#" + box + " [data-keep]").forEach(i => keep[i.dataset.keep] = i.value);
-  const K = (id, f, attrs) => { const i = el("input", {...attrs, "data-keep": id + ":" + f}); if (keep[id + ":" + f] !== undefined) i.value = keep[id + ":" + f]; return i; };
-  return {K, restore: () => { if (act) document.querySelector("#" + box + ' [data-keep="' + act + '"]')?.focus(); }};
-}
-const paidOf = d => Math.min(total(d), (d.abonos || []).reduce((s, a) => s + a.monto, 0));
+const total = d => legacy(d) ? subsum(d) : (Number(d.monto) || 0) + subsum(d);
+const gt = g => (Number(g.monto) || 0) + subsum(g);
+const rawPaid = d => sum(d.abonos || [], a => Number(a.monto) || 0);
+const paidOf = d => Math.max(0, Math.min(total(d), rawPaid(d)));
 const isPaid = d => total(d) > 0 && paidOf(d) >= total(d);
-const lastPay = d => (d.abonos || []).map(a => a.fecha).sort().pop();
+const lastPay = d => (d.abonos || []).map(a => a.fecha).filter(okDate).sort().pop();
 const all = k => Object.entries(data).filter(([, v]) => v && v.kind === k).map(([id, v]) => ({...v, id}));
 const strip = ({id, ...v}) => v;
 const daysTo = s => Math.round((new Date(s + "T00:00:00") - new Date(today() + "T00:00:00")) / 864e5);
+
+function keeper(box) {
+  const keep = {};
+  const actEl = document.activeElement;
+  const act = actEl?.dataset?.keep;
+  const selStart = typeof actEl?.selectionStart === "number" ? actEl.selectionStart : null;
+  const selEnd = typeof actEl?.selectionEnd === "number" ? actEl.selectionEnd : null;
+  document.querySelectorAll("#" + box + " [data-keep]").forEach(i => keep[i.dataset.keep] = i.value);
+  const K = (id, f, attrs) => {
+    const i = el("input", {...attrs, "data-keep": id + ":" + f});
+    if (keep[id + ":" + f] !== undefined) i.value = keep[id + ":" + f];
+    return i;
+  };
+  return {
+    K,
+    restore: () => {
+      if (!act) return;
+      const target = document.querySelector("#" + box + ' [data-keep="' + escSel(act) + '"]');
+      if (target) {
+        target.focus({preventScroll: true});
+        if (selStart !== null && target.setSelectionRange) {
+          try { target.setSelectionRange(selStart, selEnd ?? selStart); } catch {}
+        }
+      }
+    }
+  };
+}
 
 /* ---------- render general ---------- */
 function render() {
@@ -642,91 +961,183 @@ function render() {
   if (tab === "reporte" && reportOn) renderReport();
 }
 function renderHero() {
-  const ds = all("d"), tot = sum(ds, total), paid = sum(ds, paidOf), pct = tot ? Math.floor(paid / tot * 100) : 0;
-  $("pend").textContent = money(tot - paid);
-  $("fill").style.width = pct + "%"; $("prog").setAttribute("aria-valuenow", pct);
+  const ds = all("d"), tot = sum(ds, total), paid = sum(ds, paidOf), pct = tot > 0 ? Math.min(100, Math.floor(paid / tot * 100)) : 0;
+  $("pend").textContent = money(Math.max(0, tot - paid));
+  $("fill").style.width = pct + "%";
+  $("prog").setAttribute("aria-valuenow", pct);
   $("msg").textContent = !ds.length ? t("hero_none") : pct === 100 ? t("hero_done") : t("hero_pct", pct) + (pct >= 50 ? t("hero_half") : "");
   $("sN").textContent = ds.length + " (" + ds.filter(d => !isPaid(d)).length + " " + t("active") + ")";
-  $("sT").textContent = money(tot); $("sP").textContent = money(paid); $("sQ").textContent = money(tot - paid);
+  $("sT").textContent = money(tot);
+  $("sP").textContent = money(paid);
+  $("sQ").textContent = money(Math.max(0, tot - paid));
 }
 function setTab(n) {
   tab = n;
-  document.querySelectorAll("[data-tab]").forEach(b => { b.setAttribute("aria-selected", b.dataset.tab === n); $(b.dataset.tab).hidden = b.dataset.tab !== n; });
-  hideForms(); render(); window.scrollTo(0, 0);
+  document.querySelectorAll("[data-tab]").forEach(b => {
+    const active = b.dataset.tab === n;
+    b.setAttribute("aria-selected", active);
+    b.tabIndex = active ? 0 : -1;
+    $(b.dataset.tab).hidden = !active;
+  });
+  hideForms();
+  render();
+  window.scrollTo(0, 0);
 }
 const FORMS = ["fd", "fg", "ff", "fm"];
 function hideForms() { FORMS.forEach(f => $(f).hidden = true); $("plus").setAttribute("aria-expanded", "false"); }
 function currentForm() { return tab === "deudas" ? "fd" : tab === "gastos" ? (gSub === "g" ? "fg" : "ff") : tab === "ahorro" ? "fm" : null; }
 function openForm(id) {
-  hideForms(); const f = $(id); f.hidden = false; $("plus").setAttribute("aria-expanded", "true");
-  f.scrollIntoView({behavior: "smooth", block: "start"}); setTimeout(() => f.querySelector("input:not([type=hidden])")?.focus({preventScroll: true}), 300);
+  hideForms();
+  const f = $(id);
+  f.hidden = false;
+  $("plus").setAttribute("aria-expanded", "true");
+  f.scrollIntoView({behavior: "smooth", block: "start"});
+  setTimeout(() => f.querySelector("input:not([type=hidden]):not(:disabled)")?.focus({preventScroll: true}), 250);
 }
 $("plus").onclick = () => {
   if (tab === "home") { setTab("deudas"); return openForm("fd"); }
   const id = currentForm(); if (!id) return;
   if ($(id).hidden) { if (id === "fd" && !editD) resetD(); if (id === "fg" && !editG) resetG(); openForm(id); } else hideForms();
 };
-document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => setTab(b.dataset.tab));
+const tabBtns = [...document.querySelectorAll("[data-tab]")];
+tabBtns.forEach((b, idx) => {
+  b.onclick = () => setTab(b.dataset.tab);
+  b.onkeydown = e => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      const next = tabBtns[(idx + (e.key === "ArrowRight" ? 1 : -1) + tabBtns.length) % tabBtns.length];
+      setTab(next.dataset.tab);
+      next.focus();
+    }
+  };
+});
 
 /* ---------- inicio ---------- */
 function renderHome() {
-  const due = all("d").filter(d => !isPaid(d) && d.vence).map(d => ({d, n: daysTo(d.vence)})).filter(x => x.n <= 7).sort((a, b) => a.n - b.n);
-  $("alertBox").replaceChildren(due.length ? el("div", {class: "alert"}, el("h3", null, t("alert_title")), ...due.map(({d, n}) => el("div", {class: "subrow"}, el("span", null, d.nombre + " · " + money(total(d) - paidOf(d))), el("span", {class: "tag"}, n < 0 ? t("alert_late", -n) : n === 0 ? t("alert_today") : t("alert_soon", n))))) : el("div", {class: "sub"}, t("alert_none")));
+  const due = all("d").filter(d => !isPaid(d) && okDate(d.vence)).map(d => ({d, n: daysTo(d.vence)})).filter(x => x.n <= 7).sort((a, b) => a.n - b.n);
+  $("alertBox").replaceChildren(due.length
+    ? el("div", {class: "alert"}, el("h3", null, t("alert_title")), ...due.map(({d, n}) =>
+        el("div", {class: "subrow"},
+          el("span", null, d.nombre + " · " + money(Math.max(0, total(d) - paidOf(d)))),
+          el("span", {class: "tag"}, n < 0 ? t("alert_late", -n) : n === 0 ? t("alert_today") : t("alert_soon", n)))))
+    : el("div", {class: "sub"}, t("alert_none")));
   const ym = today().slice(0, 7);
-  $("homeChart").replaceChildren(donut(all("g").filter(g => g.fecha.startsWith(ym))));
+  $("homeChart").replaceChildren(donut(all("g").filter(g => okDate(g.fecha) && g.fecha.startsWith(ym))));
   const gs = all("m");
   $("goalsHome").replaceChildren(...(gs.length ? [el("div", {class: "card", style: "display:flex;flex-direction:column;gap:10px"}, el("h2", null, t("goals_home")), ...gs.slice(0, 3).map(goalBar))] : []));
 }
 
 function donut(list) {
-  const by = {}; list.forEach(g => by[g.categoria] = (by[g.categoria] || 0) + gt(g));
+  const by = {};
+  list.forEach(g => by[g.categoria] = (by[g.categoria] || 0) + gt(g));
   const ent = Object.entries(by).sort((a, b) => b[1] - a[1]), tot = sum(ent, e => e[1]);
   if (!tot) return el("div", {class: "empty"}, t("no_exp"));
   const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
-  svg.setAttribute("viewBox", "0 0 42 42"); svg.setAttribute("class", "donut"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", t("home_chart"));
-  let off = 25; const ul = el("ul", {class: "legend"});
+  svg.setAttribute("viewBox", "0 0 42 42");
+  svg.setAttribute("class", "donut");
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", t("home_chart"));
+  let off = 25;
+  const ul = el("ul", {class: "legend"});
   ent.forEach(([k, v]) => {
     const pct = v / tot * 100, color = COLORS[CATS.indexOf(k) >= 0 ? CATS.indexOf(k) : 8];
     const c = document.createElementNS(NS, "circle");
     [["cx", 21], ["cy", 21], ["r", 15.9155], ["fill", "none"], ["stroke", color], ["stroke-width", 6], ["stroke-dasharray", pct + " " + (100 - pct)], ["stroke-dashoffset", off]].forEach(([a, b]) => c.setAttribute(a, b));
-    svg.append(c); off -= pct;
-    ul.append(el("li", null, el("i", {style: "background:" + color}), el("span", null, t("cat_" + k)), el("span", {class: "sub"}, Math.round(pct) + " %"), el("b", null, money(v))));
+    svg.append(c);
+    off -= pct;
+    ul.append(el("li", null, el("i", {style: "background:" + color}), el("span", null, catLabel(k)), el("span", {class: "sub"}, Math.round(pct) + " %"), el("b", null, money(v))));
   });
-  const tx = (y, cls, s) => { const x = document.createElementNS(NS, "text"); x.setAttribute("x", 21); x.setAttribute("y", y); if (cls) x.setAttribute("class", cls); x.textContent = s; return x; };
-  svg.append(tx(21.5, "", money(tot).replace(/\.00$/, "")), tx(26, "s", t("total_lbl")));
+  const labelTot = money(tot).replace(/\.00$/, "");
+  const fSize = labelTot.length > 13 ? "2.6px" : labelTot.length > 10 ? "3.1px" : labelTot.length > 8 ? "3.5px" : "4px";
+  const tx = (y, cls, s, sz) => {
+    const x = document.createElementNS(NS, "text");
+    x.setAttribute("x", 21); x.setAttribute("y", y);
+    if (cls) x.setAttribute("class", cls);
+    if (sz) x.style.fontSize = sz;
+    x.textContent = s;
+    return x;
+  };
+  svg.append(tx(21.5, "", labelTot, fSize), tx(25.8, "s", t("total_lbl")));
   return el("div", {class: "donutbox"}, svg, ul);
 }
 
 /* ---------- deudas ---------- */
 function delBtn(id, after) {
-  let armed = false;
-  return el("button", {class: "link danger", type: "button", onclick: e => {
-    if (!armed) { armed = true; e.target.textContent = t("del_confirm"); setTimeout(() => { armed = false; e.target.textContent = t("del"); }, 4000); return; }
-    if (after) after(); write(id, null);
-  }}, t("del"));
+  let armed = false, timer = null;
+  return el("button", {
+    class: "link danger", type: "button",
+    onclick: e => {
+      const btn = e.currentTarget;
+      if (!armed) {
+        armed = true;
+        btn.textContent = t("del_confirm");
+        clearTimeout(timer);
+        timer = setTimeout(() => { armed = false; if (btn.isConnected) btn.textContent = t("del"); }, 4000);
+        return;
+      }
+      clearTimeout(timer);
+      if (after) after();
+      write(id, null);
+    }
+  }, t("del"));
 }
-function resetD() { editD = null; $("fd").reset(); $("dFec").value = today(); $("fdTitle").textContent = t("add_debt"); $("dMon").disabled = false; $("dSubNote").hidden = true; }
-function resetG() { editG = null; $("fg").reset(); $("gFec").value = today(); $("fgTitle").textContent = t("add_exp"); }
+function resetD() {
+  editD = null;
+  $("fd").reset();
+  $("dFec").value = today();
+  $("fdTitle").textContent = t("add_debt");
+  $("dMon").disabled = false;
+  $("dSubNote").hidden = true;
+}
+function resetG() {
+  editG = null;
+  $("fg").reset();
+  $("gFec").value = today();
+  $("fgTitle").textContent = t("add_exp");
+}
 function editDebt(d) {
-  editD = d.id; $("fdTitle").textContent = t("edit_debt");
-  $("dTipo").value = d.tipo; $("dNom").value = d.nombre; $("dMon").value = ((legacy(d) ? total(d) : d.monto) / 100).toFixed(2);
-  const hs = legacy(d); $("dMon").disabled = hs; $("dSubNote").hidden = !hs;
-  $("dFec").value = d.fecha; $("dVen").value = d.vence || ""; $("dNota").value = d.nota || "";
+  editD = d.id;
+  $("fdTitle").textContent = t("edit_debt");
+  $("dTipo").value = d.tipo;
+  $("dNom").value = d.nombre;
+  const leg = legacy(d), hasSubs = !!(d.subs && d.subs.length);
+  $("dMon").value = ((leg ? total(d) : d.monto) / 100).toFixed(2);
+  $("dMon").disabled = leg;
+  $("dSubNote").hidden = !hasSubs;
+  $("dSubNote").textContent = leg ? t("has_subs") : t("has_subs_main");
+  $("dFec").value = d.fecha;
+  $("dVen").value = d.vence || "";
+  $("dNota").value = d.nota || "";
   openForm("fd");
 }
 $("fd").onsubmit = e => {
-  e.preventDefault(); if (!ready) return;
-  const old = editD ? data[editD] : null, hs = old && legacy(old);
-  const monto = hs ? old.monto : cents($("dMon").value), nombre = $("dNom").value.trim();
+  e.preventDefault();
+  if (!ready) return;
+  const old = editD ? data[editD] : null, leg = old && legacy(old);
+  const monto = leg ? old.monto : cents($("dMon").value);
+  const nombre = $("dNom").value.trim();
   if (!monto || !nombre) return toast(t("t_name_amt"));
-  if (old && !hs && monto + subsum(old) < paidOf(old)) return toast(t("t_min", money(paidOf(old))));
+  if (old && !leg) {
+    const subsTot = subsum(old), paid = paidOf(old);
+    if (monto + subsTot < paid) {
+      if (subsTot > 0) return toast(t("t_min_main", money(paid - subsTot), money(paid), money(subsTot)));
+      return toast(t("t_min", money(paid)));
+    }
+  }
   const id = editD || uid("d");
   write(id, {...(old || {}), kind: "d", tipo: $("dTipo").value, nombre, monto, fecha: $("dFec").value, vence: $("dVen").value, nota: $("dNota").value.trim(), abonos: old?.abonos || []});
-  resetD(); hideForms(); toast(t("debt_saved"));
+  resetD();
+  hideForms();
+  toast(t("debt_saved"));
 };
 $("dCancel").onclick = () => { resetD(); hideForms(); };
 function chips(box, attr, fn) {
-  $(box).onclick = e => { const b = e.target.closest("button"); if (!b) return; $(box).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); fn(b.dataset[attr]); };
+  $(box).onclick = e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    $(box).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    fn(b.dataset[attr]);
+  };
 }
 chips("dFil", "f", v => { dFil = v; renderDebts(); });
 chips("dSeg", "s", v => { dSeg = v; renderDebts(); });
@@ -734,54 +1145,110 @@ chips("gMode", "m", v => { gMode = v; renderExpenses(); });
 chips("gSubSeg", "g", v => { gSub = v; hideForms(); $("gBlock").hidden = v !== "g"; $("fBlock").hidden = v !== "f"; render(); });
 
 function icsFor(d) {
-  const e = s => String(s).replace(/[\\;,]/g, m => "\\" + m).replace(/\n/g, "\\n");
+  const esc = s => String(s).replace(/[\\;,]/g, m => "\\" + m).replace(/\n/g, "\\n");
   const day = d.vence.replace(/-/g, ""), stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
-  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Mis finanzas//ES", "BEGIN:VEVENT", "UID:" + d.id + "@mis-finanzas", "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + day,
-    "SUMMARY:" + e("Pagar: " + d.nombre + " (" + money(total(d) - paidOf(d)) + ")"), "DESCRIPTION:" + e("Mis finanzas"),
-    "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:" + e("Mañana vence: " + d.nombre), "END:VALARM",
-    "BEGIN:VALARM", "TRIGGER:PT9H", "ACTION:DISPLAY", "DESCRIPTION:" + e("Hoy vence: " + d.nombre), "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const left = Math.max(0, total(d) - paidOf(d));
+  return [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Mis finanzas//" + lang.toUpperCase(),
+    "BEGIN:VEVENT", "UID:" + d.id + "@mis-finanzas", "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + day,
+    "SUMMARY:" + esc(t("cal_pay", d.nombre, money(left))),
+    "DESCRIPTION:" + esc(t("app_name")),
+    "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:" + esc(t("cal_tomorrow", d.nombre)), "END:VALARM",
+    "BEGIN:VALARM", "TRIGGER:PT9H", "ACTION:DISPLAY", "DESCRIPTION:" + esc(t("cal_today", d.nombre)), "END:VALARM",
+    "END:VEVENT", "END:VCALENDAR"
+  ].join("\r\n");
 }
 function renderDebts() {
   if (!ready) return;
   const base = all("d").filter(d => dFil === "todas" || d.tipo === dFil);
   const pend = base.filter(d => !isPaid(d)), okL = base.filter(isPaid);
   const [b1, b2] = $("dSeg").children;
-  b1.textContent = t("seg_pend", pend.length, money(sum(pend, d => total(d) - paidOf(d))));
+  b1.textContent = t("seg_pend", pend.length, money(sum(pend, d => Math.max(0, total(d) - paidOf(d)))));
   b2.textContent = t("seg_ok", okL.length, money(sum(okL, total)));
-  const list = (dSeg === "pend" ? pend : okL).sort((a, b) => dSeg === "pend" ? (a.vence || "9999").localeCompare(b.vence || "9999") || b.fecha.localeCompare(a.fecha) : (lastPay(b) || "").localeCompare(lastPay(a) || ""));
+  const list = (dSeg === "pend" ? pend : okL).sort((a, b) => dSeg === "pend"
+    ? (a.vence || "9999").localeCompare(b.vence || "9999") || b.fecha.localeCompare(a.fecha)
+    : (lastPay(b) || "").localeCompare(lastPay(a) || ""));
   const {K, restore} = keeper("dList");
   $("dList").replaceChildren(...list.map(d => {
-    const tot = total(d), paid = paidOf(d), done = isPaid(d), left = tot - paid, late = !done && d.vence && d.vence < today();
+    const tot = total(d), paid = paidOf(d), done = isPaid(d), left = Math.max(0, tot - paid), late = !done && okDate(d.vence) && d.vence < today();
     const inp = K(d.id, "abono", {inputmode: "decimal", placeholder: t("pay_ph"), "aria-label": t("pay_ph") + " " + d.nombre, style: "width:130px"});
     const abonar = () => {
-      const m = cents(inp.value); if (!m) return toast(t("t_amount_zero"));
+      const m = cents(inp.value);
+      if (!m) return toast(t("t_amount_zero"));
       if (m > left) return toast(t("t_over", money(left)));
-      inp.value = ""; write(d.id, {...strip(d), abonos: [...(d.abonos || []), {monto: m, fecha: today()}]});
+      inp.value = "";
+      write(d.id, {...strip(d), abonos: [...(d.abonos || []), {monto: m, fecha: today()}]});
     };
-    inp.onkeydown = e => { if (e.key === "Enter") abonar(); };
-    const chk = el("input", {type: "checkbox"}); chk.checked = done;
-    chk.onchange = () => { const ab = [...(d.abonos || [])]; if (chk.checked) ab.push({monto: left, fecha: today(), total: true}); else ab.pop(); write(d.id, {...strip(d), abonos: ab}); };
+    inp.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); abonar(); } };
+
+    const chk = el("input", {type: "checkbox"});
+    chk.checked = done;
+    chk.onchange = () => {
+      const ab = [...(d.abonos || [])];
+      if (chk.checked) {
+        if (left > 0) ab.push({monto: left, fecha: today(), total: true});
+      } else if (ab.length) {
+        ab.pop();
+      }
+      write(d.id, {...strip(d), abonos: ab});
+    };
+
     const subs = d.subs || [], leg = legacy(d);
-    const sn = K(d.id, "sn", {placeholder: t("sub_name"), maxlength: 60}), sa = K(d.id, "sa", {placeholder: t("sub_amt"), inputmode: "decimal"});
-    const addSub = () => { const m = cents(sa.value), n = sn.value.trim(); if (!m || !n) return toast(t("t_name_amt")); sn.value = ""; sa.value = ""; const ns = [...subs, {id: uid("s"), nombre: n, monto: m}]; write(d.id, {...strip(d), subs: ns, sv: leg ? undefined : 2, monto: leg ? sum(ns, s => s.monto) : d.monto}); };
-    const det = el("details", {class: "det"}, el("summary", null, t("details") + (subs.length ? " (" + subs.length + ")" : "")), el("div", {class: "inner"},
-      !leg && subs.length ? el("div", {class: "subrow"}, el("span", null, t("main_acct")), el("b", null, money(d.monto))) : null,
-      ...subs.map(s => el("div", {class: "subrow"}, el("span", null, s.nombre), el("span", {class: "row"}, el("b", null, money(s.monto)), el("button", {class: "link danger", type: "button", "aria-label": t("del"), onclick: () => { const ns = subs.filter(x => x.id !== s.id); write(d.id, {...strip(d), subs: ns, monto: leg && ns.length ? sum(ns, x => x.monto) : d.monto}); }}, "✕")))),
-      subs.length ? el("div", {class: "sub"}, t("subs_total", money(tot))) : null,
-      el("div", {class: "row"}, el("div", {style: "flex:1;min-width:120px"}, sn), el("div", {style: "width:120px"}, sa), el("button", {type: "button", onclick: addSub}, t("sub_add")))));
-    det.open = openDet.has(d.id); det.ontoggle = () => det.open ? openDet.add(d.id) : openDet.delete(d.id);
+    const sn = K(d.id, "sn", {placeholder: t("sub_name"), maxlength: 60});
+    const sa = K(d.id, "sa", {placeholder: t("sub_amt"), inputmode: "decimal"});
+    const addSub = () => {
+      const m = cents(sa.value), n = sn.value.trim();
+      if (!m || !n) return toast(t("t_name_amt"));
+      sn.value = ""; sa.value = "";
+      const ns = [...subs, {id: uid("s"), nombre: n, monto: m}];
+      const next = {...strip(d), subs: ns, monto: leg ? sum(ns, s => s.monto) : d.monto};
+      if (leg) delete next.sv; else next.sv = 2;
+      write(d.id, next);
+    };
+    sn.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); addSub(); } };
+    sa.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); addSub(); } };
+
+    const delSub = s => {
+      const ns = subs.filter(x => x.id !== s.id);
+      const next = {...strip(d), subs: ns};
+      if (leg) {
+        if (ns.length) { next.monto = sum(ns, x => x.monto); delete next.sv; }
+        else { next.monto = 0; next.sv = 2; }
+      }
+      const newTot = total(next);
+      if (rawPaid(next) > newTot) toast(t("t_sub_below_paid", money(rawPaid(next))));
+      write(d.id, next);
+    };
+
+    const det = el("details", {class: "det"},
+      el("summary", null, t("details") + (subs.length ? " (" + subs.length + ")" : "")),
+      el("div", {class: "inner"},
+        !leg && subs.length ? el("div", {class: "subrow"}, el("span", null, t("main_acct")), el("b", null, money(d.monto))) : null,
+        ...subs.map(s => el("div", {class: "subrow"},
+          el("span", null, s.nombre),
+          el("span", {class: "row"}, el("b", null, money(s.monto)), el("button", {class: "link danger", type: "button", "aria-label": t("del"), onclick: () => delSub(s)}, "✕")))),
+        subs.length ? el("div", {class: "sub"}, t("subs_total", money(tot))) : null,
+        el("div", {class: "row"}, el("div", {style: "flex:1;min-width:120px"}, sn), el("div", {style: "width:120px"}, sa), el("button", {type: "button", onclick: addSub}, t("sub_add")))));
+    det.open = openDet.has(d.id);
+    det.ontoggle = () => det.open ? openDet.add(d.id) : openDet.delete(d.id);
+
     return el("article", {class: "item"},
       el("div", {class: "row between"}, el("span", {class: "name"}, d.nombre), el("span", {class: "amt"}, money(tot))),
-      el("div", {class: "row"}, el("span", {class: "tag ok"}, t("tipo_" + d.tipo)), late ? el("span", {class: "tag"}, t("late")) : null,
-        el("span", {class: "sub"}, t("since", fdate(d.fecha)) + (d.vence ? t("limit", fdate(d.vence)) : "") + (done && lastPay(d) ? t("paid_on", fdate(lastPay(d))) : "") + (d.nota ? " · " + d.nota : ""))),
-      el("div", {class: "mini"}, el("i", {style: "width:" + (tot ? paid / tot * 100 : 0) + "%"})),
+      el("div", {class: "row"},
+        el("span", {class: "tag ok"}, t("tipo_" + d.tipo)),
+        late ? el("span", {class: "tag"}, t("late")) : null,
+        el("span", {class: "sub"}, t("since", fdate(d.fecha)) + (okDate(d.vence) ? t("limit", fdate(d.vence)) : "") + (done && lastPay(d) ? t("paid_on", fdate(lastPay(d))) : "") + (d.nota ? " · " + d.nota : ""))),
+      el("div", {class: "mini"}, el("i", {style: "width:" + (tot > 0 ? Math.min(100, paid / tot * 100) : 0) + "%"})),
       el("div", {class: "row between sub"}, el("span", null, t("paid_amt", money(paid))), el("span", null, t("left_amt", money(left)))),
-      el("div", {class: "row between"}, el("label", {class: "check"}, chk, t("i_paid")), done ? el("span", {class: "stamp"}, t("stamp")) : null,
-        done ? null : el("span", {class: "row"}, inp, el("button", {type: "button", onclick: abonar}, t("pay_btn")))),
+      el("div", {class: "row between"},
+        el("label", {class: "check"}, chk, t("i_paid")),
+        done ? el("span", {class: "stamp"}, t("stamp")) : el("span", {class: "row"}, inp, el("button", {type: "button", onclick: abonar}, t("pay_btn")))),
       det,
-      el("div", {class: "row"}, el("button", {class: "link", type: "button", onclick: () => editDebt(d)}, t("edit")),
-        el("button", {class: "link", type: "button", onclick: () => d.vence ? saveBlob("pago-" + d.nombre.replace(/[^\w-]+/g, "_") + ".ics", new Blob([icsFor(d)], {type: "text/calendar"})) : toast(t("need_due"))}, t("cal_btn")),
-        d.abonos?.length ? el("button", {class: "link", type: "button", onclick: () => write(d.id, {...strip(d), abonos: d.abonos.slice(0, -1)})}, t("undo_pay")) : null, delBtn(d.id)));
+      el("div", {class: "row"},
+        el("button", {class: "link", type: "button", onclick: () => editDebt(d)}, t("edit")),
+        el("button", {class: "link", type: "button", onclick: () => okDate(d.vence) ? saveBlob("pago-" + d.nombre.replace(/[^\w-]+/g, "_") + ".ics", new Blob([icsFor(d)], {type: "text/calendar;charset=utf-8"})) : toast(t("need_due"))}, t("cal_btn")),
+        d.abonos?.length ? el("button", {class: "link", type: "button", onclick: () => write(d.id, {...strip(d), abonos: d.abonos.slice(0, -1)})}, t("undo_pay")) : null,
+        delBtn(d.id)));
   }));
   if (!list.length) $("dList").append(el("div", {class: "empty"}, all("d").length ? t("no_debts") : t("no_debts_all")));
   restore();
@@ -793,164 +1260,292 @@ function renderExpenses() {
   if (!ready) return;
   const [y, m, d] = ref.split("-").map(Number);
   $("gPer").textContent = gMode === "dia" ? d + " " + MES[lang][m - 1] + " " + y : gMode === "mes" ? MES[lang][m - 1] + " " + y : String(y);
-  const list = all("g").filter(g => g.fecha.startsWith(prefix())).sort((a, b) => b.fecha.localeCompare(a.fecha));
+  const list = all("g").filter(g => okDate(g.fecha) && g.fecha.startsWith(prefix())).sort((a, b) => b.fecha.localeCompare(a.fecha));
   const tot = sum(list, gt), pen = sum(list.filter(g => !g.pagado), gt);
-  $("gTot").textContent = money(tot); $("gSum").textContent = t("exp_count", list.length, money(tot - pen), money(pen));
+  $("gTot").textContent = money(tot);
+  $("gSum").textContent = t("exp_count", list.length, money(tot - pen), money(pen));
   $("gChart").replaceChildren(donut(list));
   const {K, restore} = keeper("gList");
   $("gList").replaceChildren(...list.map(g => {
-    const subs = g.subs || [], tot = gt(g);
-    const chk = el("input", {type: "checkbox"}); chk.checked = g.pagado; chk.onchange = () => write(g.id, {...strip(g), pagado: chk.checked});
-    const sn = K(g.id, "xn", {placeholder: t("x_name"), maxlength: 60}), sa = K(g.id, "xa", {placeholder: t("sub_amt"), inputmode: "decimal"});
-    const addSub = () => { const m = cents(sa.value), n = sn.value.trim(); if (!m || !n) return toast(t("t_name_amt")); sn.value = ""; sa.value = ""; write(g.id, {...strip(g), subs: [...subs, {id: uid("s"), nombre: n, monto: m}]}); };
-    const det = el("details", {class: "det"}, el("summary", null, t("x_sum") + (subs.length ? " (" + subs.length + ")" : "")), el("div", {class: "inner"},
-      subs.length ? el("div", {class: "subrow"}, el("span", null, t("main_exp")), el("b", null, money(g.monto))) : null,
-      ...subs.map(s => el("div", {class: "subrow"}, el("span", null, s.nombre), el("span", {class: "row"}, el("b", null, money(s.monto)), el("button", {class: "link danger", type: "button", "aria-label": t("del"), onclick: () => write(g.id, {...strip(g), subs: subs.filter(x => x.id !== s.id)})}, "✕")))),
-      subs.length ? el("div", {class: "sub"}, t("x_total", money(tot))) : null,
-      el("div", {class: "row"}, el("div", {style: "flex:1;min-width:120px"}, sn), el("div", {style: "width:120px"}, sa), el("button", {type: "button", onclick: addSub}, t("x_add")))));
-    det.open = openDet.has(g.id); det.ontoggle = () => det.open ? openDet.add(g.id) : openDet.delete(g.id);
+    const subs = g.subs || [], gtot = gt(g);
+    const chk = el("input", {type: "checkbox"});
+    chk.checked = !!g.pagado;
+    chk.onchange = () => write(g.id, {...strip(g), pagado: chk.checked});
+    const sn = K(g.id, "xn", {placeholder: t("x_name"), maxlength: 60});
+    const sa = K(g.id, "xa", {placeholder: t("sub_amt"), inputmode: "decimal"});
+    const addSub = () => {
+      const m = cents(sa.value), n = sn.value.trim();
+      if (!m || !n) return toast(t("t_name_amt"));
+      sn.value = ""; sa.value = "";
+      write(g.id, {...strip(g), subs: [...subs, {id: uid("s"), nombre: n, monto: m}]});
+    };
+    sn.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); addSub(); } };
+    sa.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); addSub(); } };
+
+    const det = el("details", {class: "det"},
+      el("summary", null, t("x_sum") + (subs.length ? " (" + subs.length + ")" : "")),
+      el("div", {class: "inner"},
+        subs.length ? el("div", {class: "subrow"}, el("span", null, t("main_exp")), el("b", null, money(g.monto))) : null,
+        ...subs.map(s => el("div", {class: "subrow"},
+          el("span", null, s.nombre),
+          el("span", {class: "row"}, el("b", null, money(s.monto)), el("button", {class: "link danger", type: "button", "aria-label": t("del"), onclick: () => write(g.id, {...strip(g), subs: subs.filter(x => x.id !== s.id)})}, "✕")))),
+        subs.length ? el("div", {class: "sub"}, t("x_total", money(gtot))) : null,
+        el("div", {class: "row"}, el("div", {style: "flex:1;min-width:120px"}, sn), el("div", {style: "width:120px"}, sa), el("button", {type: "button", onclick: addSub}, t("x_add")))));
+    det.open = openDet.has(g.id);
+    det.ontoggle = () => det.open ? openDet.add(g.id) : openDet.delete(g.id);
+
     return el("article", {class: "item"},
-      el("div", {class: "row between"}, el("span", {class: "name"}, g.nombre), el("span", {class: "amt"}, money(tot))),
-      el("div", {class: "row between"}, el("span", {class: "row"}, el("span", {class: "sub"}, fdate(g.fecha) + " · " + t("cat_" + g.categoria)), g.fijo ? el("span", {class: "tag ok"}, t("fixed_tag")) : null), el("label", {class: "check"}, chk, t("paid_lbl"))),
+      el("div", {class: "row between"}, el("span", {class: "name"}, g.nombre), el("span", {class: "amt"}, money(gtot))),
+      el("div", {class: "row between"},
+        el("span", {class: "row"}, el("span", {class: "sub"}, fdate(g.fecha) + " · " + catLabel(g.categoria)), g.fijo ? el("span", {class: "tag ok"}, t("fixed_tag")) : null),
+        el("label", {class: "check"}, chk, t("paid_lbl"))),
       det,
-      el("div", {class: "row"}, el("button", {class: "link", type: "button", onclick: () => {
-        editG = g.id; $("fgTitle").textContent = t("edit_exp"); $("gNom").value = g.nombre; $("gMon").value = (g.monto / 100).toFixed(2); $("gFec").value = g.fecha; $("gCat").value = g.categoria; $("gEst").value = g.pagado ? "1" : "0"; openForm("fg");
-      }}, t("edit")), delBtn(g.id, () => { if (g.fijo && data[g.fijo]) { const f = data[g.fijo]; write(g.fijo, {...f, saltar: [...(f.saltar || []), g.fecha.slice(0, 7)]}); } })));
+      el("div", {class: "row"},
+        el("button", {class: "link", type: "button", onclick: () => {
+          editG = g.id;
+          $("fgTitle").textContent = t("edit_exp");
+          $("gNom").value = g.nombre;
+          $("gMon").value = (g.monto / 100).toFixed(2);
+          $("gFec").value = g.fecha;
+          $("gCat").value = CATS.includes(g.categoria) ? g.categoria : "Otros";
+          $("gEst").value = g.pagado ? "1" : "0";
+          openForm("fg");
+        }}, t("edit")),
+        delBtn(g.id, () => {
+          if (g.fijo && data[g.fijo]) {
+            const f = data[g.fijo], ym = g.fecha.slice(0, 7);
+            const skip = Array.isArray(f.saltar) ? [...new Set([...f.saltar, ym])] : [ym];
+            write(g.fijo, {...f, saltar: skip}, true);
+          }
+        })));
   }));
   if (!list.length) $("gList").append(el("div", {class: "empty"}, t("no_exp")));
   restore();
 }
 $("fg").onsubmit = e => {
-  e.preventDefault(); if (!ready) return;
+  e.preventDefault();
+  if (!ready) return;
   const monto = cents($("gMon").value), nombre = $("gNom").value.trim();
   if (!monto || !nombre) return toast(t("t_name_amt"));
   const old = editG ? data[editG] : null, id = editG || uid("g"), fecha = $("gFec").value;
   write(id, {...(old || {}), kind: "g", nombre, monto, fecha, categoria: $("gCat").value, pagado: $("gEst").value === "1"});
-  ref = fecha; resetG(); hideForms(); toast(t("exp_saved"));
+  ref = fecha;
+  resetG();
+  hideForms();
+  toast(t("exp_saved"));
 };
 $("gCancel").onclick = () => { resetG(); hideForms(); };
 function move(n) {
   const [y, m, d] = ref.split("-").map(Number);
-  ref = iso(gMode === "dia" ? new Date(y, m - 1, d + n) : gMode === "mes" ? new Date(y, m - 1 + n, 1) : new Date(y + n, 0, 1)); renderExpenses();
+  ref = iso(gMode === "dia" ? new Date(y, m - 1, d + n) : gMode === "mes" ? new Date(y, m - 1 + n, 1) : new Date(y + n, 0, 1));
+  renderExpenses();
 }
-$("gPrev").onclick = () => move(-1); $("gNext").onclick = () => move(1);
+$("gPrev").onclick = () => move(-1);
+$("gNext").onclick = () => move(1);
 
 /* ---------- gastos fijos ---------- */
 function renderFixed() {
   const list = all("f");
   $("fList").replaceChildren(...list.map(f => el("article", {class: "item"},
     el("div", {class: "row between"}, el("span", {class: "name"}, f.nombre), el("span", {class: "amt"}, money(f.monto))),
-    el("div", {class: "row"}, el("span", {class: "tag " + (f.activo === false ? "" : "ok")}, f.activo === false ? t("fixed_off") : t("fixed_on")), el("span", {class: "sub"}, t("fixed_every", f.dia) + " · " + t("cat_" + f.categoria))),
-    el("div", {class: "row"}, el("button", {class: "link", type: "button", onclick: () => { write(f.id, {...strip(f), activo: f.activo === false}); if (f.activo === false) setTimeout(genFixed, 0); }}, f.activo === false ? t("fixed_resume") : t("fixed_pause")), delBtn(f.id)))));
+    el("div", {class: "row"},
+      el("span", {class: "tag " + (f.activo === false ? "" : "ok")}, f.activo === false ? t("fixed_off") : t("fixed_on")),
+      el("span", {class: "sub"}, t("fixed_every", f.dia) + " · " + catLabel(f.categoria))),
+    el("div", {class: "row"},
+      el("button", {class: "link", type: "button", onclick: () => {
+        const wasPaused = f.activo === false;
+        write(f.id, {...strip(f), activo: wasPaused});
+        if (wasPaused) setTimeout(genFixed, 0);
+      }}, f.activo === false ? t("fixed_resume") : t("fixed_pause")),
+      delBtn(f.id)))));
   if (!list.length) $("fList").append(el("div", {class: "empty"}, t("fixed_none")));
 }
 $("ff").onsubmit = e => {
-  e.preventDefault(); if (!ready) return;
+  e.preventDefault();
+  if (!ready) return;
   const monto = cents($("fMon").value), nombre = $("fNom").value.trim(), dia = Math.min(28, Math.max(1, parseInt($("fDia").value, 10) || 1));
   if (!monto || !nombre) return toast(t("t_name_amt"));
   write(uid("f"), {kind: "f", nombre, monto, dia, categoria: $("fCat").value, desde: today().slice(0, 7), activo: true, saltar: []});
-  $("ff").reset(); $("fDia").value = 1; hideForms(); genFixed(); toast(t("saved_ok"));
+  $("ff").reset();
+  $("fDia").value = 1;
+  hideForms();
+  genFixed();
+  toast(t("saved_ok"));
 };
 $("fCancel").onclick = () => hideForms();
 function genFixed() {
   if (demo || !ready) return;
   const now = today().slice(0, 7);
+  const toAdd = [];
   all("f").forEach(f => {
-    if (f.activo === false) return;
+    if (f.activo === false || !okYM(f.desde)) return;
+    const dia = Math.min(28, Math.max(1, parseInt(f.dia, 10) || 1));
+    const saltar = Array.isArray(f.saltar) ? f.saltar : [];
     let [y, m] = f.desde.split("-").map(Number);
     for (let i = 0; i < 36; i++) {
       const ym = y + "-" + pad(m);
       if (ym > now) break;
       const id = "g_" + f.id + "_" + y + "_" + pad(m);
-      if (!data[id] && !(f.saltar || []).includes(ym)) write(id, {kind: "g", nombre: f.nombre, monto: f.monto, fecha: ym + "-" + pad(f.dia), categoria: f.categoria, pagado: false, fijo: f.id});
+      if (!data[id] && !saltar.includes(ym)) {
+        toAdd.push([id, {kind: "g", nombre: f.nombre, monto: f.monto, fecha: ym + "-" + pad(dia), categoria: f.categoria || "Otros", pagado: false, fijo: f.id}]);
+      }
       if (++m > 12) { m = 1; y++; }
     }
   });
+  if (toAdd.length) writeMany(toAdd);
 }
 
 /* ---------- metas de ahorro ---------- */
 function goalBar(g) {
-  const got = sum(g.abonos || [], a => a.monto), pct = Math.min(100, Math.floor(got / g.objetivo * 100));
-  return el("div", {style: "display:flex;flex-direction:column;gap:4px"}, el("div", {class: "row between"}, el("b", null, g.nombre), el("span", {class: "sub"}, pct + " %")),
-    el("div", {class: "mini"}, el("i", {style: "width:" + pct + "%"})), el("div", {class: "sub"}, got >= g.objetivo ? t("goal_done") : t("goal_saved", money(got), money(g.objetivo))));
+  const got = sum(g.abonos || [], a => Number(a.monto) || 0);
+  const obj = Number(g.objetivo) || 0;
+  const pct = obj > 0 ? Math.min(100, Math.floor(got / obj * 100)) : 0;
+  return el("div", {style: "display:flex;flex-direction:column;gap:4px"},
+    el("div", {class: "row between"}, el("b", null, g.nombre), el("span", {class: "sub"}, pct + " %")),
+    el("div", {class: "mini"}, el("i", {style: "width:" + pct + "%"})),
+    el("div", {class: "sub"}, obj > 0 && got >= obj ? t("goal_done") : t("goal_saved", money(got), money(obj))));
 }
 function renderGoals() {
   const list = all("m");
-  const keep = {}, act = document.activeElement?.dataset?.keep;
-  document.querySelectorAll("#mList [data-keep]").forEach(i => keep[i.dataset.keep] = i.value);
+  const {K, restore} = keeper("mList");
   $("mList").replaceChildren(...list.map(g => {
-    const inp = el("input", {inputmode: "decimal", placeholder: t("goal_ph"), "aria-label": t("goal_ph") + " " + g.nombre, style: "width:130px", "data-keep": g.id + ":ab"}); inp.value = keep[g.id + ":ab"] || "";
-    const add = () => { const m = cents(inp.value); if (!m) return toast(t("t_amount_zero")); inp.value = ""; write(g.id, {...strip(g), abonos: [...(g.abonos || []), {monto: m, fecha: today()}]}); };
-    inp.onkeydown = e => { if (e.key === "Enter") add(); };
-    return el("article", {class: "item"}, el("div", {class: "row between"}, el("span", {class: "name"}, g.nombre), el("span", {class: "amt"}, money(g.objetivo))), goalBar(g),
-      el("div", {class: "row"}, inp, el("button", {type: "button", onclick: add}, t("goal_add")), g.abonos?.length ? el("button", {class: "link", type: "button", onclick: () => write(g.id, {...strip(g), abonos: g.abonos.slice(0, -1)})}, t("undo_pay")) : null, delBtn(g.id)));
+    const inp = K(g.id, "ab", {inputmode: "decimal", placeholder: t("goal_ph"), "aria-label": t("goal_ph") + " " + g.nombre, style: "width:130px"});
+    const add = () => {
+      const m = cents(inp.value);
+      if (!m) return toast(t("t_amount_zero"));
+      inp.value = "";
+      write(g.id, {...strip(g), abonos: [...(g.abonos || []), {monto: m, fecha: today()}]});
+    };
+    inp.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); add(); } };
+    return el("article", {class: "item"},
+      el("div", {class: "row between"}, el("span", {class: "name"}, g.nombre), el("span", {class: "amt"}, money(g.objetivo))),
+      goalBar(g),
+      el("div", {class: "row"}, inp, el("button", {type: "button", onclick: add}, t("goal_add")),
+        g.abonos?.length ? el("button", {class: "link", type: "button", onclick: () => write(g.id, {...strip(g), abonos: g.abonos.slice(0, -1)})}, t("undo_pay")) : null,
+        delBtn(g.id)));
   }));
   if (!list.length) $("mList").append(el("div", {class: "empty"}, t("goals_none")));
-  if (act) document.querySelector('#mList [data-keep="' + act + '"]')?.focus();
+  restore();
 }
 $("fm").onsubmit = e => {
-  e.preventDefault(); if (!ready) return;
+  e.preventDefault();
+  if (!ready) return;
   const objetivo = cents($("mObj").value), nombre = $("mNom").value.trim();
   if (!objetivo || !nombre) return toast(t("t_name_amt"));
-  write(uid("m"), {kind: "m", nombre, objetivo, abonos: []}); $("fm").reset(); hideForms(); toast(t("saved_ok"));
+  write(uid("m"), {kind: "m", nombre, objetivo, abonos: []});
+  $("fm").reset();
+  hideForms();
+  toast(t("saved_ok"));
 };
 $("mCancel").onclick = () => hideForms();
 
 /* ---------- reporte ---------- */
 function rows() {
   const q = $("rQue").value, de = $("rDe").value, ha = $("rHa").value, bus = $("rBus").value.trim().toLowerCase();
+  if (de && ha && de > ha) return {badRange: true, list: []};
   const inR = f => okDate(f) && (!de || f >= de) && (!ha || f <= ha), out = [];
-  if (q !== "gas") all("d").forEach(d => {
-    const done = isPaid(d);
-    if ((q === "pend" && done) || (q === "ok" && !done)) return;
-    if (!inR(d.fecha) && !(d.abonos || []).some(a => inR(a.fecha))) return;
-    out.push({fecha: d.fecha, nombre: d.nombre, tipo: d.tipo === "Personal" ? t("ty_debt_p") : t("ty_debt_s"), pago: lastPay(d) || "", monto: total(d), pagado: paidOf(d), estado: done ? t("s_cancel") : t("s_pending")});
-  });
-  if (q === "todo" || q === "gas") all("g").forEach(g => { if (inR(g.fecha)) out.push({fecha: g.fecha, nombre: g.nombre, tipo: t("ty_exp", t("cat_" + g.categoria).toLowerCase()), pago: g.pagado ? g.fecha : "", monto: gt(g), pagado: g.pagado ? gt(g) : 0, estado: g.pagado ? t("s_paid") : t("s_unpaid")}); });
-  return out.filter(r => r.nombre.toLowerCase().includes(bus)).sort((a, b) => b.fecha.localeCompare(a.fecha));
+  if (q !== "gas") {
+    all("d").forEach(d => {
+      const done = isPaid(d);
+      if ((q === "pend" && done) || (q === "ok" && !done)) return;
+      const dIn = inR(d.fecha);
+      const pIn = (d.abonos || []).some(a => inR(a.fecha));
+      if (!dIn && !pIn) return;
+      const note = !dIn && pIn && (de || ha) ? t("rep_pay_note") : "";
+      out.push({
+        fecha: d.fecha,
+        nombre: d.nombre,
+        tipo: (d.tipo === "Personal" ? t("ty_debt_p") : t("ty_debt_s")) + note,
+        pago: lastPay(d) || "",
+        monto: total(d),
+        pagado: paidOf(d),
+        estado: done ? t("s_cancel") : t("s_pending")
+      });
+    });
+  }
+  if (q === "todo" || q === "gas") {
+    all("g").forEach(g => {
+      if (inR(g.fecha)) {
+        const gtot = gt(g);
+        out.push({
+          fecha: g.fecha,
+          nombre: g.nombre,
+          tipo: t("ty_exp", catLabel(g.categoria).toLowerCase()),
+          pago: g.pagado ? g.fecha : "",
+          monto: gtot,
+          pagado: g.pagado ? gtot : 0,
+          estado: g.pagado ? t("s_paid") : t("s_unpaid")
+        });
+      }
+    });
+  }
+  return {badRange: false, list: out.filter(r => r.nombre.toLowerCase().includes(bus)).sort((a, b) => b.fecha.localeCompare(a.fecha))};
 }
 const HK = ["h_date", "h_name", "h_type", "h_state", "h_last", "h_amount", "h_paid", "h_pend"];
 function renderReport() {
   if (!ready) return;
-  const list = rows(), tt2 = sum(list, r => r.monto), pp = sum(list, r => r.pagado);
+  const {badRange, list} = rows();
+  if (badRange) { $("rOut").replaceChildren(el("div", {class: "note"}, t("rep_bad_range"))); return; }
   if (!list.length) { $("rOut").replaceChildren(el("div", {class: "empty"}, t("rep_none"))); return; }
+  const tt2 = sum(list, r => r.monto), pp = sum(list, r => r.pagado);
   const num = i => i > 4 ? "n" : null;
   $("rOut").replaceChildren(el("div", {class: "card", style: "display:flex;flex-direction:column;gap:10px"},
-    el("h2", null, t("rep_date", fdate(today()))), el("p", {style: "margin:0"}, t("rep_summary", list.length, money(tt2), money(pp), money(tt2 - pp))),
-    el("div", {class: "tablewrap"}, el("table", null, el("thead", null, el("tr", null, ...HK.map((h, i) => el("th", {class: num(i)}, t(h))))),
+    el("h2", null, t("rep_date", fdate(today()))),
+    el("p", {style: "margin:0"}, t("rep_summary", list.length, money(tt2), money(pp), money(tt2 - pp))),
+    el("div", {class: "tablewrap"}, el("table", null,
+      el("thead", null, el("tr", null, ...HK.map((h, i) => el("th", {class: num(i)}, t(h))))),
       el("tbody", null, ...list.map(r => el("tr", null, ...[fdate(r.fecha), r.nombre, r.tipo, r.estado, fdate(r.pago), money(r.monto), money(r.pagado), money(r.monto - r.pagado)].map((v, i) => el("td", {class: num(i)}, i === 3 ? el("span", {class: "tag" + (r.monto === r.pagado ? " ok" : "")}, v) : v))))),
       el("tfoot", null, el("tr", null, el("th", {colspan: 5}, t("total_row")), el("th", {class: "n"}, money(tt2)), el("th", {class: "n"}, money(pp)), el("th", {class: "n"}, money(tt2 - pp)))))),
     el("div", {class: "row"}, el("button", {class: "pri", type: "button", onclick: exportXlsx}, t("dl_xlsx")), el("button", {type: "button", onclick: exportPdf}, t("dl_pdf")))));
 }
 const fname = ext => "reporte-" + today() + "." + ext;
 function csv(list) {
-  const cell = v => { v = String(v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }, n = c => (c / 100).toFixed(2);
+  const cell = v => { v = String(v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+  const n = c => (c / 100).toFixed(2);
   return "\ufeff" + [HK.map(h => t(h)), ...list.map(r => [fdate(r.fecha), r.nombre, r.tipo, r.estado, r.pago ? fdate(r.pago) : "", n(r.monto), n(r.pagado), n(r.monto - r.pagado)])].map(l => l.map(cell).join(",")).join("\r\n");
 }
 async function exportXlsx() {
-  const list = rows();
+  const {list} = rows();
+  if (!list.length) return toast(t("rep_none"));
   try {
     await loadScript(LIBS.xlsx);
     const X = window.XLSX, tt2 = sum(list, r => r.monto), pp = sum(list, r => r.pagado);
-    const aoa = [[t("rep_title") + " — " + t("app_name")], [t("rep_date", fdate(today()))], [], HK.map(h => t(h)),
+    const aoa = [
+      [t("rep_title") + " — " + t("app_name")],
+      [t("rep_date", fdate(today()))], [], HK.map(h => t(h)),
       ...list.map(r => [fdate(r.fecha), r.nombre, r.tipo, r.estado, r.pago ? fdate(r.pago) : "", r.monto / 100, r.pagado / 100, (r.monto - r.pagado) / 100]),
-      [], [t("total_row"), "", "", "", "", tt2 / 100, pp / 100, (tt2 - pp) / 100]];
+      [], [t("total_row"), "", "", "", "", tt2 / 100, pp / 100, (tt2 - pp) / 100]
+    ];
     const ws = X.utils.aoa_to_sheet(aoa);
-    ws["!cols"] = [{wch: 12}, {wch: 30}, {wch: 22}, {wch: 14}, {wch: 14}, {wch: 14}, {wch: 14}, {wch: 14}];
+    ws["!cols"] = [{wch: 12}, {wch: 30}, {wch: 28}, {wch: 14}, {wch: 14}, {wch: 14}, {wch: 14}, {wch: 14}];
     ws["!autofilter"] = {ref: "A4:H" + (4 + list.length)};
     for (let r = 5; r <= 6 + list.length; r++) ["F", "G", "H"].forEach(c => { const cl = ws[c + r]; if (cl && typeof cl.v === "number") cl.z = "#,##0.00"; });
-    const wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, "Reporte"); X.writeFile(wb, fname("xlsx"));
-  } catch { saveBlob(fname("csv"), new Blob([csv(list)], {type: "text/csv"})); toast(t("dl_csv")); }
+    const wb = X.utils.book_new();
+    X.utils.book_append_sheet(wb, ws, "Reporte");
+    X.writeFile(wb, fname("xlsx"));
+  } catch {
+    saveBlob(fname("csv"), new Blob([csv(list)], {type: "text/csv;charset=utf-8"}));
+    toast(t("dl_csv"));
+  }
 }
 async function exportPdf() {
-  const list = rows();
+  const {list} = rows();
+  if (!list.length) return toast(t("rep_none"));
   try {
-    await loadScript(LIBS.pdf); await loadScript(LIBS.atable);
-    const doc = new window.jspdf.jsPDF({orientation: "landscape", unit: "pt", format: "a4"}), tt2 = sum(list, r => r.monto), pp = sum(list, r => r.pagado);
-    doc.setFontSize(16); doc.text(t("rep_title") + " — " + t("app_name"), 40, 40); doc.setFontSize(10); doc.text(t("rep_date", fdate(today())), 40, 58);
-    doc.autoTable({startY: 70, head: [HK.map(h => t(h))], theme: "grid", styles: {fontSize: 9}, headStyles: {fillColor: [21, 34, 56]}, columnStyles: {5: {halign: "right"}, 6: {halign: "right"}, 7: {halign: "right"}},
+    await loadScript(LIBS.pdf);
+    await loadScript(LIBS.atable);
+    const doc = new window.jspdf.jsPDF({orientation: "landscape", unit: "pt", format: "a4"});
+    const tt2 = sum(list, r => r.monto), pp = sum(list, r => r.pagado);
+    doc.setFontSize(16); doc.text(t("rep_title") + " — " + t("app_name"), 40, 40);
+    doc.setFontSize(10); doc.text(t("rep_date", fdate(today())), 40, 58);
+    doc.autoTable({
+      startY: 70, head: [HK.map(h => t(h))], theme: "grid", styles: {fontSize: 9},
+      headStyles: {fillColor: [21, 34, 56]},
+      columnStyles: {5: {halign: "right"}, 6: {halign: "right"}, 7: {halign: "right"}},
       body: list.map(r => [fdate(r.fecha), r.nombre, r.tipo, r.estado, r.pago ? fdate(r.pago) : "", money(r.monto), money(r.pagado), money(r.monto - r.pagado)]),
-      foot: [[{content: t("total_row"), colSpan: 5}, money(tt2), money(pp), money(tt2 - pp)]], footStyles: {fillColor: [216, 239, 229], textColor: 20, halign: "right"}});
+      foot: [[{content: t("total_row"), colSpan: 5}, money(tt2), money(pp), money(tt2 - pp)]],
+      footStyles: {fillColor: [216, 239, 229], textColor: 20, halign: "right"}
+    });
     doc.save(fname("pdf"));
   } catch { toast(t("dl_fail")); }
 }
@@ -960,204 +1555,550 @@ document.querySelectorAll("[data-r]").forEach(b => b.onclick = () => {
   const k = b.dataset.r, [y, m] = today().split("-").map(Number);
   $("rDe").value = k === "mes" ? today().slice(0, 7) + "-01" : k === "anio" ? y + "-01-01" : "";
   $("rHa").value = k === "mes" ? iso(new Date(y, m, 0)) : k === "anio" ? y + "-12-31" : "";
-  reportOn = true; renderReport();
+  reportOn = true;
+  renderReport();
 });
 
 /* ---------- candado (por dispositivo) ---------- */
-const LK = "mf-lock";
 const lockCfg = () => { try { return JSON.parse(localStorage.getItem(LK)) || {}; } catch { return {}; } };
 const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
 const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-async function sha(s) { const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return b64(h); }
-function showLock() {
-  const L = lockCfg(); $("ovLock").hidden = false; $("lockErr").hidden = true; $("lockPin").value = "";
-  $("lockFace").hidden = L.mode !== "face"; $("lockPin").parentElement.hidden = !L.pin;
+async function sha(s) {
+  if (!window.crypto || !crypto.subtle) throw new Error("no-crypto");
+  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+  return b64(h);
 }
-function doUnlock() { unlocked = true; $("ovLock").hidden = true; if ($("ovWelcome").dataset.wait) { delete $("ovWelcome").dataset.wait; welcome(); } }
+function showLock() {
+  const L = lockCfg();
+  $("ovSettings").hidden = true;
+  $("aiPanel").hidden = true;
+  $("aiTease").hidden = true;
+  $("ovWelcome").hidden = true;
+  $("ovLock").hidden = false;
+  $("lockErr").hidden = true;
+  $("lockPin").value = "";
+  $("lockFace").hidden = L.mode !== "face" || !L.cred;
+  $("lockPin").parentElement.hidden = !L.pin;
+  setTimeout(() => { if (!$("ovLock").hidden) $("lockPin").focus(); }, 100);
+}
+function doUnlock() {
+  unlocked = true;
+  hiddenAt = 0;
+  $("ovLock").hidden = true;
+  if ($("ovWelcome").dataset.wait) { delete $("ovWelcome").dataset.wait; welcome(); }
+}
 $("lockPin").oninput = async () => {
-  const L = lockCfg(), v = $("lockPin").value; if (v.length !== 4) return;
-  if (await sha(L.salt + v) === L.pin) doUnlock(); else { $("lockErr").textContent = t("lock_bad"); $("lockErr").hidden = false; $("lockPin").value = ""; }
+  const clean = $("lockPin").value.replace(/\D/g, "").slice(0, 4);
+  if ($("lockPin").value !== clean) $("lockPin").value = clean;
+  if (clean.length !== 4) return;
+  const L = lockCfg();
+  try {
+    if (await sha((L.salt || "") + clean) === L.pin) doUnlock();
+    else { $("lockErr").textContent = t("lock_bad"); $("lockErr").hidden = false; $("lockPin").value = ""; }
+  } catch {
+    $("lockErr").textContent = t("err_crypto");
+    $("lockErr").hidden = false;
+  }
+};
+$("stPin").oninput = () => {
+  const clean = $("stPin").value.replace(/\D/g, "").slice(0, 4);
+  if ($("stPin").value !== clean) $("stPin").value = clean;
 };
 $("lockFace").onclick = async () => {
+  const L = lockCfg();
+  if (!L.cred || !window.PublicKeyCredential || !navigator.credentials) {
+    $("lockErr").textContent = t("lock_face_fail");
+    $("lockErr").hidden = false;
+    return;
+  }
   try {
-    await navigator.credentials.get({publicKey: {challenge: crypto.getRandomValues(new Uint8Array(32)), rpId: location.hostname, allowCredentials: [{type: "public-key", id: unb64(lockCfg().cred), transports: ["internal"]}], userVerification: "required", timeout: 60000}});
+    await navigator.credentials.get({
+      publicKey: {
+        challenge: crypto.getRandomValues(new Uint8Array(32)),
+        rpId: location.hostname,
+        allowCredentials: [{type: "public-key", id: unb64(L.cred), transports: ["internal"]}],
+        userVerification: "required",
+        timeout: 60000
+      }
+    });
     doUnlock();
-  } catch (e) { $("lockErr").textContent = t("lock_face_fail") + " (" + (e && e.name || "error") + ")"; $("lockErr").hidden = false; }
+  } catch (e) {
+    $("lockErr").textContent = t("lock_face_fail") + " (" + (e && e.name || "error") + ")";
+    $("lockErr").hidden = false;
+  }
 };
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) hiddenAt = Date.now();
-  else if (hiddenAt && Date.now() - hiddenAt > 60000 && lockCfg().mode && !$("app").hidden) { unlocked = false; showLock(); }
+  else {
+    if (hiddenAt && Date.now() - hiddenAt > 60000 && lockCfg().mode && !$("app").hidden) {
+      unlocked = false;
+      showLock();
+    }
+    if (loggedIn) checkUpdate(false);
+  }
+});
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape" || !$("ovLock").hidden) return;
+  if (!$("aiPanel").hidden) $("aiPanel").hidden = true;
+  else if (!$("ovSettings").hidden) $("ovSettings").hidden = true;
 });
 $("stLock").onchange = () => { $("stPinBox").hidden = $("stLock").value === "none"; };
 $("stLockSave").onclick = async () => {
   const mode = $("stLock").value;
-  if (mode === "none") { try { localStorage.removeItem(LK); } catch {} return toast(t("sec_off")); }
+  if (mode === "none") {
+    try { localStorage.removeItem(LK); } catch {}
+    return toast(t("sec_off"));
+  }
   const pin = $("stPin").value;
   if (!/^\d{4}$/.test(pin)) return toast(t("sec_pin_bad"));
+  let hash, salt;
+  try {
+    salt = b64(crypto.getRandomValues(new Uint8Array(8)));
+    hash = await sha(salt + pin);
+  } catch {
+    return toast(t("err_crypto"));
+  }
   let credP = null;
   if (mode === "face" && window.PublicKeyCredential && navigator.credentials) {
     try {
-      credP = navigator.credentials.create({publicKey: {challenge: crypto.getRandomValues(new Uint8Array(32)), rp: {name: "Mis finanzas", id: location.hostname}, user: {id: crypto.getRandomValues(new Uint8Array(16)), name: userEmail || "usuario", displayName: C().nombre || "Usuario"},
-        pubKeyCredParams: [{type: "public-key", alg: -7}, {type: "public-key", alg: -257}], authenticatorSelection: {authenticatorAttachment: "platform", userVerification: "required", residentKey: "discouraged"}, timeout: 60000, attestation: "none"}});
+      credP = navigator.credentials.create({
+        publicKey: {
+          challenge: crypto.getRandomValues(new Uint8Array(32)),
+          rp: {name: "Mis finanzas", id: location.hostname},
+          user: {id: crypto.getRandomValues(new Uint8Array(16)), name: userEmail || "usuario", displayName: C().nombre || "Usuario"},
+          pubKeyCredParams: [{type: "public-key", alg: -7}, {type: "public-key", alg: -257}],
+          authenticatorSelection: {authenticatorAttachment: "platform", userVerification: "required", residentKey: "discouraged"},
+          timeout: 60000,
+          attestation: "none"
+        }
+      });
     } catch (e) { credP = Promise.reject(e); }
   }
-  const salt = b64(crypto.getRandomValues(new Uint8Array(8))), nl = {mode, salt, pin: await sha(salt + pin)};
+  const nl = {mode, salt, pin: hash};
   let msg = t("sec_ok");
   if (mode === "face") {
     if (!credP) { nl.mode = "pin"; msg = t("face_unavail"); }
-    else { try { nl.cred = b64((await credP).rawId); } catch (e) { nl.mode = "pin"; msg = t("sec_face_fail") + " (" + (e && e.name || "error") + ")"; } }
+    else {
+      try { nl.cred = b64((await credP).rawId); }
+      catch (e) { nl.mode = "pin"; msg = t("sec_face_fail") + " (" + (e && e.name || "error") + ")"; }
+    }
   }
   try { localStorage.setItem(LK, JSON.stringify(nl)); } catch {}
-  $("stPin").value = ""; $("stLock").value = nl.mode; toast(msg); unlocked = true;
+  $("stPin").value = "";
+  $("stLock").value = nl.mode;
+  toast(msg);
+  unlocked = true;
 };
 
 /* ---------- bienvenida y despedida ---------- */
 function welcome() {
-  const nm = C().nombre; $("wlAsk").hidden = !!nm; $("wlName").value = "";
+  const nm = C().nombre;
+  $("wlAsk").hidden = !!nm;
+  $("wlName").value = "";
   $("wlHi").textContent = nm ? t("wl_hi", nm) : t("wl_hi_anon");
   $("ovWelcome").hidden = false;
 }
-$("wlGo").onclick = () => { const n = $("wlName").value.trim(); if (!C().nombre && n) setCfg({nombre: n}); $("ovWelcome").hidden = true; render(); setTimeout(tease, 700); };
-$("wlName").oninput = () => { const n = $("wlName").value.trim(); $("wlHi").textContent = n ? t("wl_hi", n) : t("wl_hi_anon"); };
+$("wlGo").onclick = () => {
+  const n = $("wlName").value.trim();
+  if (!C().nombre && n) setCfg({nombre: n});
+  $("ovWelcome").hidden = true;
+  render();
+  setTimeout(tease, 700);
+};
+$("wlName").oninput = () => {
+  const n = $("wlName").value.trim();
+  $("wlHi").textContent = n ? t("wl_hi", n) : t("wl_hi_anon");
+};
 function logout() {
-  const nm = C().nombre; $("byeMsg").textContent = nm ? t("bye", nm) : t("bye_anon"); $("ovSettings").hidden = true; $("aiPanel").hidden = true; $("ovBye").hidden = false;
-  setTimeout(() => { $("ovBye").hidden = true; if (authApi) authApi.U.signOut(authApi.auth); else location.reload(); }, 2300);
+  const nm = C().nombre;
+  $("byeMsg").textContent = nm ? t("bye", nm) : t("bye_anon");
+  $("ovSettings").hidden = true;
+  $("aiPanel").hidden = true;
+  $("ovBye").hidden = false;
+  resetAiSession();
+  setTimeout(() => {
+    $("ovBye").hidden = true;
+    if (authApi) authApi.U.signOut(authApi.auth);
+    else location.reload();
+  }, 2000);
 }
 
 /* ---------- configuración ---------- */
 function initStatic() {
-  $("stColors").replaceChildren(...SWATCH.map(c => el("button", {type: "button", "data-c": c, "aria-label": c || "default", style: "background:" + (c || "#2b59c3")})), el("input", {type: "color", id: "stColor", "aria-label": "color", value: "#2b59c3"}));
+  $("stColors").replaceChildren(
+    ...SWATCH.map(c => el("button", {type: "button", "data-c": c, "aria-label": c || "default", style: "background:" + (c || "#2b59c3")})),
+    el("input", {type: "color", id: "stColor", "aria-label": "color", value: "#2b59c3"})
+  );
   $("stColor").oninput = () => { setCfg({color: $("stColor").value}); applyCfg(); };
-  [["stTema", "tema"], ["stIdioma", "idioma"]].forEach(([id, k]) => $(id).onclick = e => { const b = e.target.closest("button"); if (!b) return; setCfg({[k]: b.dataset.v}); applyCfg(); render(); });
-  $("stColors").onclick = e => { const b = e.target.closest("button[data-c]"); if (!b) return; setCfg({color: b.dataset.c}); applyCfg(); };
+  [["stTema", "tema"], ["stIdioma", "idioma"]].forEach(([id, k]) => $(id).onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    setCfg({[k]: b.dataset.v});
+    applyCfg();
+    render();
+  });
+  $("stColors").onclick = e => {
+    const b = e.target.closest("button[data-c]"); if (!b) return;
+    setCfg({color: b.dataset.c});
+    applyCfg();
+  };
 }
 function syncSettings() {
   const c = C(), L = lockCfg();
-  $("stNombre").value = c.nombre || ""; $("stMoneda").value = c.cur || "L";
+  $("stNombre").value = c.nombre || "";
+  $("stMoneda").value = c.cur || "L";
   $("stAvatar").replaceChildren(c.foto ? el("img", {src: c.foto, alt: ""}) : document.createTextNode((c.nombre || "?").charAt(0).toUpperCase()));
   $("stTema").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === (c.tema || "system")));
   $("stIdioma").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === lang));
   $("stColors").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === (c.color || "")));
-  $("stLock").value = L.mode || "none"; $("stPinBox").hidden = !L.mode; $("stAiCtx").checked = !!c.aiCtx;
+  const colorInp = $("stColor");
+  if (colorInp) colorInp.value = /^#[0-9a-f]{6}$/i.test(c.color || "") ? c.color : "#2b59c3";
+  $("stLock").value = L.mode || "none";
+  $("stPinBox").hidden = !L.mode;
+  $("stAiCtx").checked = !!c.aiCtx;
   renderFb();
 }
 $("gear").onclick = () => { syncSettings(); $("ovSettings").hidden = false; $("ovSettings").scrollTop = 0; };
 $("stClose").onclick = () => $("ovSettings").hidden = true;
 $("stHome").onclick = () => { $("ovSettings").hidden = true; setTab("home"); };
-$("stNombre").onchange = () => { if (demo) return; setCfg({nombre: $("stNombre").value.trim()}); };
+$("stNombre").onchange = () => { if (!demo) setCfg({nombre: $("stNombre").value.trim()}); };
 $("stMoneda").onchange = () => { if (!demo) setCfg({cur: $("stMoneda").value}); };
 $("stAiCtx").onchange = () => { if (!demo) setCfg({aiCtx: $("stAiCtx").checked}); };
-$("stQuitar").onclick = () => { setCfg({foto: ""}); syncSettings(); };
+$("stQuitar").onclick = () => { if (demo) return; setCfg({foto: ""}); syncSettings(); };
 $("stFoto").onchange = e => {
-  const f = e.target.files[0]; e.target.value = ""; if (!f || demo) return;
+  const f = e.target.files[0];
+  e.target.value = "";
+  if (!f || demo) return;
+  if (!f.type || !f.type.startsWith("image/")) return toast(t("err_img_type"));
   const img = new Image(), url = URL.createObjectURL(f);
   img.onload = () => {
-    const s = 200, cv = el("canvas", {width: s, height: s}), m = Math.min(img.width, img.height);
-    cv.getContext("2d").drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, s, s); URL.revokeObjectURL(url);
-    setCfg({foto: cv.toDataURL("image/jpeg", 0.82)}); syncSettings();
+    try {
+      const s = 200, cv = el("canvas", {width: s, height: s}), m = Math.min(img.width, img.height);
+      cv.getContext("2d").drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, s, s);
+      setCfg({foto: cv.toDataURL("image/jpeg", 0.82)});
+      syncSettings();
+    } catch {
+      toast(t("err_img"));
+    } finally {
+      URL.revokeObjectURL(url);
+    }
   };
-  img.onerror = () => URL.revokeObjectURL(url); img.src = url;
+  img.onerror = () => { URL.revokeObjectURL(url); toast(t("err_img")); };
+  img.src = url;
 };
 function renderFb() {
-  $("stFbList").replaceChildren(...all("c").sort((a, b) => b.ts - a.ts).slice(0, 8).map(c => el("div", {class: "item", style: "padding:10px"}, el("div", {class: "sub"}, fdate(c.fecha)), el("div", {style: "white-space:pre-wrap;overflow-wrap:anywhere"}, c.texto))));
+  $("stFbList").replaceChildren(...all("c").sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 8).map(c =>
+    el("div", {class: "item", style: "padding:10px"},
+      el("div", {class: "sub"}, fdate(c.fecha)),
+      el("div", {style: "white-space:pre-wrap;overflow-wrap:anywhere"}, c.texto))));
 }
 $("stFbSend").onclick = () => {
-  const tx = $("stFbText").value.trim(); if (!tx) return toast(t("fb_empty")); if (demo) return;
-  write(uid("c"), {kind: "c", texto: tx, fecha: today(), ts: Date.now()}); $("stFbText").value = ""; renderFb(); toast(t("fb_sent"));
+  const tx = $("stFbText").value.trim();
+  if (!tx) return toast(t("fb_empty"));
+  if (demo) return;
+  write(uid("c"), {kind: "c", texto: tx, fecha: today(), ts: Date.now()});
+  $("stFbText").value = "";
+  renderFb();
+  toast(t("fb_sent"));
 };
 $("stLogout").onclick = logout;
 
 /* ---------- ejemplo y copias ---------- */
 $("demoBtn").onclick = () => {
   if (demo) return;
-  real = {data}; demo = true; const d0 = today(), first = d0.slice(0, 8) + "01";
-  data = {cfg: C(), d_1: {kind: "d", tipo: "Personal", nombre: "Carlos (demo)", monto: 500000, fecha: first, abonos: [{monto: 200000, fecha: d0}]}, d_2: {kind: "d", tipo: "Servicio", nombre: "Energía (demo)", monto: 85000, fecha: first, vence: d0, abonos: []}, d_3: {kind: "d", tipo: "Servicio", nombre: "Internet (demo)", monto: 70000, fecha: first, abonos: [{monto: 70000, fecha: d0}]},
-    g_1: {kind: "g", nombre: "Supermercado (demo)", monto: 123050, fecha: d0, categoria: "Comida", pagado: true}, g_2: {kind: "g", nombre: "Transporte (demo)", monto: 30000, fecha: first, categoria: "Transporte", pagado: true}};
-  $("ovSettings").hidden = true; setTab("home");
+  real = {data};
+  demo = true;
+  const d0 = today(), first = d0.slice(0, 8) + "01";
+  data = {
+    cfg: {...C()},
+    d_1: {kind: "d", tipo: "Personal", nombre: "Carlos (demo)", monto: 500000, fecha: first, abonos: [{monto: 200000, fecha: d0}]},
+    d_2: {kind: "d", tipo: "Servicio", nombre: "Energía (demo)", monto: 85000, fecha: first, vence: d0, abonos: []},
+    d_3: {kind: "d", tipo: "Servicio", nombre: "Internet (demo)", monto: 70000, fecha: first, abonos: [{monto: 70000, fecha: d0}]},
+    g_1: {kind: "g", nombre: "Supermercado (demo)", monto: 123050, fecha: d0, categoria: "Comida", pagado: true},
+    g_2: {kind: "g", nombre: "Transporte (demo)", monto: 30000, fecha: first, categoria: "Transporte", pagado: true}
+  };
+  $("ovSettings").hidden = true;
+  setTab("home");
 };
-$("exitdemo").onclick = () => { demo = false; data = real.data; real = null; resetD(); resetG(); render(); };
-$("bkOut").onclick = () => { if (demo) return toast(t("bk_demo")); saveBlob("copia-mis-finanzas-" + today() + ".json", new Blob([JSON.stringify(data)], {type: "application/json"})); };
+$("exitdemo").onclick = () => {
+  demo = false;
+  data = real ? real.data : {};
+  real = null;
+  lastCfgJson = JSON.stringify(data.cfg || {});
+  resetD();
+  resetG();
+  applyCfg();
+  render();
+};
+$("bkOut").onclick = () => {
+  if (demo) return toast(t("bk_demo"));
+  saveBlob("copia-mis-finanzas-" + today() + ".json", new Blob([JSON.stringify(data)], {type: "application/json"}));
+};
 $("bkIn").onclick = () => demo ? toast(t("bk_demo")) : $("bkFile").click();
+
+function validAbonos(arr) {
+  return Array.isArray(arr) && arr.every(a => a && Number.isFinite(a.monto) && a.monto >= 0 && okDate(a.fecha));
+}
+function validSubs(arr) {
+  return Array.isArray(arr) && arr.every(s => s && typeof s.nombre === "string" && Number.isFinite(s.monto) && s.monto >= 0);
+}
+function validRecord(id, v) {
+  if (!v || typeof v !== "object" || !/^[dgfmc]_\w+$/.test(id)) return false;
+  if (v.kind === "d") return typeof v.nombre === "string" && Number.isFinite(v.monto) && v.monto >= 0 && okDate(v.fecha) && validAbonos(v.abonos ?? []) && validSubs(v.subs ?? []);
+  if (v.kind === "g") return typeof v.nombre === "string" && Number.isFinite(v.monto) && v.monto >= 0 && okDate(v.fecha) && typeof v.categoria === "string" && validSubs(v.subs ?? []);
+  if (v.kind === "f") return typeof v.nombre === "string" && Number.isFinite(v.monto) && v.monto > 0 && okYM(v.desde) && Number.isInteger(Number(v.dia)) && Number(v.dia) >= 1 && Number(v.dia) <= 28;
+  if (v.kind === "m") return typeof v.nombre === "string" && Number.isFinite(v.objetivo) && v.objetivo > 0 && validAbonos(v.abonos ?? []);
+  if (v.kind === "c") return typeof v.texto === "string";
+  return false;
+}
 $("bkFile").onchange = async e => {
-  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  const f = e.target.files[0];
+  e.target.value = "";
+  if (!f) return;
   try {
-    const obj = JSON.parse(await f.text()); let n = 0;
+    const obj = JSON.parse(await f.text());
+    if (!obj || typeof obj !== "object") return toast(t("restore_bad"));
+    const entries = [];
     for (const [id, v] of Object.entries(obj)) {
-      if (!v || !/^[dgfmc]_\w+$/.test(id)) continue;
-      const ok = (v.kind === "d" && typeof v.nombre === "string" && Number.isFinite(v.monto) && okDate(v.fecha) && Array.isArray(v.abonos ?? []))
-        || (v.kind === "g" && typeof v.nombre === "string" && Number.isFinite(v.monto) && okDate(v.fecha) && typeof v.categoria === "string")
-        || (v.kind === "f" && typeof v.nombre === "string" && Number.isFinite(v.monto)) || (v.kind === "m" && typeof v.nombre === "string" && Number.isFinite(v.objetivo)) || (v.kind === "c" && typeof v.texto === "string");
-      if (ok) { write(id, v); n++; }
+      if (validRecord(id, v)) entries.push([id, v]);
     }
-    toast(n ? t("restored", n) : t("restore_bad"));
-  } catch { toast(t("restore_read")); }
+    if (entries.length) {
+      await writeMany(entries);
+      genFixed();
+      toast(t("restored", entries.length));
+    } else {
+      toast(t("restore_bad"));
+    }
+  } catch {
+    toast(t("restore_read"));
+  }
 };
 
-/* ---------- asistente ---------- */
-let aiChat = null, aiBusy = false, aiModelIdx = 0;
-function bubble(cls, text) { const b = el("div", {class: "msg " + cls}); b.textContent = text; $("aiLog").append(b); $("aiLog").scrollTop = 1e9; return b; }
+/* ---------- asistente con Gemini (Firebase AI Logic) ---------- */
+let aiMod = null, aiSvc = null, aiChat = null, aiBusy = false;
+let aiCtxSig = "", aiHistory = [], aiActiveModel = "";
+const aiCooldown = new Map(); // model -> timestamp hasta el cual omitir
+
+function resetAiSession() {
+  aiChat = null;
+  aiCtxSig = "";
+  aiHistory = [];
+  aiActiveModel = "";
+  aiBusy = false;
+  $("aiSend").disabled = false;
+  $("aiLog").replaceChildren();
+}
+function bubble(cls, text) {
+  const b = el("div", {class: "msg " + cls});
+  b.textContent = text;
+  $("aiLog").append(b);
+  $("aiLog").scrollTop = $("aiLog").scrollHeight;
+  return b;
+}
 const helloTxt = () => C().nombre ? t("ai_hello", C().nombre) : t("ai_hello0");
-$("aiFab").onclick = () => { $("aiTease").hidden = true; $("aiPanel").hidden = false; if (!$("aiLog").children.length) $("aiLog").append(el("div", {class: "msg a"}, el("span", {class: "wave"}, "👋"), " " + helloTxt())); };
-function tease() { if (teased || $("app").hidden || !$("aiPanel").hidden) return; teased = true; const b = $("aiTease"); b.replaceChildren(el("span", {class: "wave"}, "👋"), " " + helloTxt()); b.hidden = false; setTimeout(() => b.hidden = true, 8000); }
+function setAiGreeting() {
+  $("aiLog").replaceChildren(el("div", {class: "msg a"}, el("span", {class: "wave"}, "👋"), " " + helloTxt()));
+}
+$("aiFab").onclick = () => {
+  $("aiTease").hidden = true;
+  $("aiPanel").hidden = false;
+  if (!$("aiLog").children.length) setAiGreeting();
+  setTimeout(() => $("aiIn").focus(), 100);
+};
+function tease() {
+  if (teased || $("app").hidden || !$("aiPanel").hidden || !$("ovLock").hidden) return;
+  teased = true;
+  const b = $("aiTease");
+  b.replaceChildren(el("span", {class: "wave"}, "👋"), " " + helloTxt());
+  b.hidden = false;
+  setTimeout(() => b.hidden = true, 8000);
+}
 $("aiTease").onclick = () => $("aiFab").click();
 $("aiClose").onclick = () => $("aiPanel").hidden = true;
+$("aiClear").onclick = () => {
+  aiChat = null;
+  aiCtxSig = "";
+  aiHistory = [];
+  aiActiveModel = "";
+  setAiGreeting();
+  $("aiIn").focus();
+};
+
+function buildAiSummary() {
+  const ds = all("d"), gs = all("g"), ms = all("m"), ym = today().slice(0, 7);
+  const totD = sum(ds, total), paidD = sum(ds, paidOf), pendD = Math.max(0, totD - paidD);
+  const activeD = ds.filter(d => !isPaid(d));
+  const overdueD = activeD.filter(d => okDate(d.vence) && d.vence < today()).length;
+  const monthG = gs.filter(g => okDate(g.fecha) && g.fecha.startsWith(ym));
+  const totG = sum(monthG, gt), paidG = sum(monthG.filter(g => g.pagado), gt);
+  const byCat = {};
+  monthG.forEach(g => { byCat[g.categoria] = (byCat[g.categoria] || 0) + gt(g); });
+  const catSummary = Object.entries(byCat).sort((a, b) => b[1] - a[1]).slice(0, 5)
+    .map(([k, v]) => catLabel(k) + ": " + (v / 100).toFixed(2)).join(", ");
+  const goalTot = sum(ms, g => Number(g.objetivo) || 0);
+  const goalGot = sum(ms, g => sum(g.abonos || [], a => Number(a.monto) || 0));
+  return {
+    text: "Fecha actual: " + today() + ". Moneda: " + cur() + ". "
+      + "Deudas: " + ds.length + " total (" + activeD.length + " activas, " + overdueD + " vencidas), "
+      + "monto total " + (totD / 100).toFixed(2) + ", pagado " + (paidD / 100).toFixed(2) + ", pendiente " + (pendD / 100).toFixed(2) + ". "
+      + "Gastos de este mes (" + ym + "): " + monthG.length + " registros, total " + (totG / 100).toFixed(2) + " (pagado " + (paidG / 100).toFixed(2) + ", por pagar " + ((totG - paidG) / 100).toFixed(2) + ")"
+      + (catSummary ? ". Top categorías: " + catSummary : "") + ". "
+      + "Metas de ahorro: " + ms.length + ", ahorrado " + (goalGot / 100).toFixed(2) + " de " + (goalTot / 100).toFixed(2) + "."
+  };
+}
 function sysPrompt() {
-  const ds = all("d"), tot = sum(ds, total), paid = sum(ds, paidOf);
-  let s = "Eres el asistente de ayuda de la app «Mis finanzas» (control de deudas, gastos, gastos fijos, metas de ahorro y reportes). Responde SOLO dudas sobre cómo usar la app y finanzas personales básicas (presupuesto, ahorro, manejo de deudas). Sé breve (máximo 6 líneas), claro y amable. No des asesoría legal, fiscal ni de inversiones; si te piden otra cosa, explica con cortesía que solo puedes ayudar con la app y finanzas personales. Responde en " + (lang === "en" ? "inglés" : "español") + ". Funciones de la app: botón + (abajo) para agregar; deudas con abonos, otras cuentas con la misma persona o servicio y recordatorio al calendario; las pagadas pasan a la lista Pagadas; gastos por día/mes/año con gráfico y otros gastos dentro de una misma cuenta; gastos fijos mensuales; metas de ahorro; reportes en Excel y PDF; configuración con tema, color, idioma, PIN/Face ID y comentarios.";
-  if (C().aiCtx) s += " Datos del usuario (sin nombres): " + ds.length + " deudas, total " + (tot / 100).toFixed(2) + ", pagado " + (paid / 100).toFixed(2) + ", pendiente " + ((tot - paid) / 100).toFixed(2) + " " + cur() + ".";
+  let s = "Eres el asistente integrado de la app «Mis finanzas» (control de deudas, gastos, gastos fijos, metas de ahorro y reportes). "
+    + "Responde SOLO preguntas sobre cómo usar la app y sobre finanzas personales básicas (presupuesto, ahorro, organización y pago de deudas). "
+    + "Sé breve (máximo 6 líneas), claro, práctico y amable. Usa texto plano (sin tablas Markdown). "
+    + "No des asesoría legal, fiscal ni de inversiones específicas; si te piden algo fuera de tema, indícalo con cortesía. "
+    + "Responde siempre en " + (lang === "en" ? "inglés" : "español") + ". "
+    + "Funciones de la app: botón + (abajo a la izquierda) para agregar registros; "
+    + "Deudas con abonos, otras cuentas con la misma persona/servicio y recordatorio al calendario (.ics), al pagarlas pasan a la lista Pagadas; "
+    + "Gastos por día/mes/año con gráfico de dona y sub-gastos dentro de una misma cuenta; "
+    + "Gastos fijos mensuales automáticos; Metas de ahorro con barra de progreso; "
+    + "Reportes filtrables con descarga en Excel/CSV y PDF; "
+    + "Configuración (ícono de engranaje) con perfil, moneda, tema claro/oscuro/auto, color, idioma, bloqueo PIN/Face ID, copia de seguridad JSON y comentarios.";
+  if (C().aiCtx) {
+    s += " Datos agregados del usuario (estrictamente sin nombres ni datos personales): " + buildAiSummary().text;
+  }
   return s;
 }
 function localAnswer(q) {
-  q = q.toLowerCase();
-  const hit = T[lang].faq.find(([ks]) => ks.some(k => q.includes(k)));
+  const nq = normText(q);
+  const hit = T[lang].faq.find(([ks]) => ks.some(k => nq.includes(normText(k))));
   return hit ? hit[1] : t("ai_nofind");
 }
+function isRetryableAiError(e) {
+  const s = String((e && (e.code || "") + " " + (e.message || e)) || "");
+  return /not.?found|404|429|resource.?exhausted|quota|unsupported|invalid.?model|deprecated|retired|unavailable|503|overloaded/i.test(s);
+}
+function friendlyAiHint(e) {
+  const s = String((e && (e.code || "") + " " + (e.message || e)) || "");
+  if (/timeout/i.test(s)) return t("ai_timeout");
+  if (/blocked|safety/i.test(s)) return t("ai_blocked");
+  if (/403|permission|app.?check|api.?key|forbidden|not.?enabled/i.test(s)) return t("ai_hint_auth");
+  if (/429|quota|resource.?exhausted/i.test(s)) return t("ai_hint_quota");
+  if (/network|fetch|offline/i.test(s)) return t("ai_hint_net");
+  return "";
+}
+function withTimeout(promise, ms) {
+  let id;
+  const timeout = new Promise((_, reject) => {
+    id = setTimeout(() => reject(new Error("timeout")), ms);
+  });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(id));
+}
+async function ensureAi() {
+  if (!fbApp) throw new Error("no-firebase");
+  if (!aiMod) aiMod = await import(FB + "ai.js");
+  if (!aiSvc) aiSvc = aiMod.getAI(fbApp, {backend: new aiMod.GoogleAIBackend()});
+  return {M: aiMod, ai: aiSvc};
+}
 async function askAI(q) {
-  if (!fbApp) throw new Error("no-ai");
-  const M = await import(FB + "ai.js"), ai = M.getAI(fbApp, {backend: new M.GoogleAIBackend()});
-  let last;
-  for (let i = aiModelIdx; i < AI_MODELS.length; i++) {
-    const modelName = AI_MODELS[i];
+  const {M, ai} = await ensureAi();
+  const promptText = sysPrompt();
+  const now = Date.now();
+
+  // Reintentar con modelos disponibles; priorizar siempre el modelo principal salvo cooldown temporal.
+  const candidates = AI_MODELS.filter(m => (aiCooldown.get(m) || 0) <= now);
+  const modelsToTry = candidates.length ? candidates : AI_MODELS;
+  let lastErr = null;
+
+  for (const modelName of modelsToTry) {
     try {
-      if (!aiChat || aiModelIdx !== i) {
-        aiModelIdx = i;
-        aiChat = M.getGenerativeModel(ai, {model: modelName, systemInstruction: sysPrompt()}).startChat({history: []});
+      if (!aiChat || aiActiveModel !== modelName || aiCtxSig !== promptText) {
+        aiActiveModel = modelName;
+        aiCtxSig = promptText;
+        const model = M.getGenerativeModel(ai, {
+          model: modelName,
+          systemInstruction: promptText
+        });
+        aiChat = model.startChat({history: aiHistory.slice(-AI_MAX_HISTORY)});
       }
-      const r = await aiChat.sendMessage(q);
-      return r.response.text();
+      const result = await withTimeout(aiChat.sendMessage(q), AI_TIMEOUT_MS);
+      const resp = result && result.response;
+      let text = "";
+      try {
+        text = resp && typeof resp.text === "function" ? resp.text().trim() : "";
+      } catch (te) {
+        throw new Error("blocked: " + (te && te.message || "safety"));
+      }
+      if (!text) throw new Error("blocked: empty response");
+      aiHistory.push(
+        {role: "user", parts: [{text: q}]},
+        {role: "model", parts: [{text}]}
+      );
+      if (aiHistory.length > AI_MAX_HISTORY) aiHistory = aiHistory.slice(-AI_MAX_HISTORY);
+      return text;
     } catch (e) {
-      last = e;
+      lastErr = e;
       aiChat = null;
-      if (!/not.?found|404|429|resource.?exhausted|quota|unsupported|invalid model|is not/i.test(String(e && (e.message || e)))) throw e;
+      aiActiveModel = "";
+      const errStr = String((e && (e.code || "") + " " + (e.message || e)) || "");
+      if (isRetryableAiError(e)) {
+        // 404/deprecated -> cooldown largo; 429/503 -> cooldown corto de 60 s
+        const ms = /not.?found|404|deprecated|retired|invalid.?model/i.test(errStr) ? 30 * 60 * 1000 : 60 * 1000;
+        aiCooldown.set(modelName, Date.now() + ms);
+        continue;
+      }
+      throw e;
     }
   }
-  throw last || new Error("no-model");
+  throw lastErr || new Error("no-model-available");
 }
 $("aiForm").onsubmit = async e => {
-  e.preventDefault(); const q = $("aiIn").value.trim(); if (!q || aiBusy) return;
-  $("aiIn").value = ""; bubble("u", q); aiBusy = true; $("aiSend").disabled = true;
+  e.preventDefault();
+  const q = $("aiIn").value.trim();
+  if (!q || aiBusy) return;
+  $("aiIn").value = "";
+  bubble("u", q);
+  aiBusy = true;
+  $("aiSend").disabled = true;
   const w = bubble("a", t("ai_wait"));
-  try { w.textContent = (await askAI(q)).trim() || t("ai_nofind"); }
-  catch (e) { console.warn("AI error", e); w.textContent = t("ai_off") + "\n" + localAnswer(q); const info = String((e && (e.code ? e.code + ": " : "") + (e && e.message || e)) || "").slice(0, 170); w.append(el("div", {class: "diag"}, t("ai_diag") + ": " + info)); }
-  aiBusy = false; $("aiSend").disabled = false; $("aiLog").scrollTop = 1e9;
+  try {
+    w.textContent = await askAI(q);
+  } catch (err) {
+    console.warn("AI error:", err);
+    const hint = friendlyAiHint(err);
+    const isBlocked = /blocked|safety/i.test(String(err && err.message || ""));
+    w.textContent = isBlocked ? t("ai_blocked") : t("ai_off") + "\n" + localAnswer(q);
+    if (!isBlocked) {
+      const code = String((err && (err.code ? err.code + ": " : "") + (err && err.message || err)) || "").slice(0, 160);
+      const diagText = (hint ? hint + " · " : "") + t("ai_diag") + ": " + code;
+      w.append(el("div", {class: "diag"}, diagText));
+    }
+  } finally {
+    aiBusy = false;
+    $("aiSend").disabled = false;
+    $("aiLog").scrollTop = $("aiLog").scrollHeight;
+  }
 };
 
 /* ---------- actualizaciones ---------- */
 async function checkUpdate(manual) {
-  if (!CONFIG) return;
+  if (!HAS_FIREBASE) return;
   try {
-    const r = await fetch("version.json?t=" + Date.now(), {cache: "no-store"}), j = await r.json();
-    if (j && j.version && j.version !== VERSION) { $("updTxt").textContent = t("upd_new"); $("updBar").hidden = false; if (manual) toast(t("upd_new")); }
-    else if (manual) toast(t("upd_none"));
-  } catch { if (manual) toast(t("upd_fail")); }
+    const r = await fetch("version.json?t=" + Date.now(), {cache: "no-store"});
+    if (!r.ok) { if (manual) toast(t("upd_fail")); return; }
+    const j = await r.json();
+    if (j && j.version && j.version !== VERSION) {
+      $("updTxt").textContent = t("upd_new");
+      $("updBar").hidden = false;
+      if (manual) toast(t("upd_new"));
+    } else if (manual) {
+      toast(t("upd_none"));
+    }
+  } catch {
+    if (manual) toast(t("upd_fail"));
+  }
 }
 $("stUpd").onclick = () => checkUpdate(true);
 $("updGo").onclick = async () => {
   try { if (window.caches) for (const k of await caches.keys()) await caches.delete(k); } catch {}
   location.replace(location.pathname + "?v=" + Date.now());
 };
-if (location.search.startsWith("?v=")) { try { history.replaceState(null, "", location.pathname); } catch {} }
-document.addEventListener("visibilitychange", () => { if (!document.hidden && loggedIn) checkUpdate(false); });
+if (location.search.startsWith("?v=")) {
+  try { history.replaceState(null, "", location.pathname); } catch {}
+}
 
 /* ---------- arranque ---------- */
 init();
